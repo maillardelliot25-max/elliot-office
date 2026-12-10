@@ -17,14 +17,15 @@ export async function getBookedZoneIds(
 ): Promise<Set<string>> {
   const bookings = await prisma.booking.findMany({
     where: { beachId, date, status: { in: ACTIVE_STATUSES } },
-    select: { zoneId: true },
+    select: { zoneId: true, parkingZoneId: true },
   });
-  return new Set(bookings.map((b) => b.zoneId));
+  return new Set(bookings.flatMap((b) => (b.parkingZoneId ? [b.zoneId, b.parkingZoneId] : [b.zoneId])));
 }
 
 export interface CreateBookingInput {
   beachId: string;
   zoneId: string;
+  parkingZoneId?: string | null;
   packageId: string;
   date: string;
   clientName: string;
@@ -63,6 +64,17 @@ export async function createBooking(input: CreateBookingInput) {
       select: { id: true },
     });
     if (clash) throw new ZoneUnavailableError(zone.label);
+    if (zone.kind !== "SAND") throw new ZoneUnavailableError(zone.label);
+
+    if (input.parkingZoneId) {
+      const spot = await tx.zone.findUniqueOrThrow({ where: { id: input.parkingZoneId } });
+      if (spot.kind !== "PARKING" || spot.beachId !== input.beachId) throw new ZoneUnavailableError(spot.label);
+      const taken = await tx.booking.findFirst({
+        where: { parkingZoneId: input.parkingZoneId, date: input.date, status: { in: ACTIVE_STATUSES } },
+        select: { id: true },
+      });
+      if (taken) throw new ZoneUnavailableError(spot.label);
+    }
 
     const { total, deposit } = computeTotals(
       parsePackage(pkg),
@@ -76,6 +88,7 @@ export async function createBooking(input: CreateBookingInput) {
       data: {
         beachId: input.beachId,
         zoneId: input.zoneId,
+        parkingZoneId: input.parkingZoneId || null,
         packageId: input.packageId,
         date: input.date,
         clientName: input.clientName,

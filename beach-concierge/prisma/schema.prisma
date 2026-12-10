@@ -72,6 +72,7 @@ model Zone {
   centroidX  Float // convenience point for labels/pins
   centroidY  Float
   capacity   Int         @default(6)
+  kind       String      @default("SAND") // SAND (beach spot) | PARKING (car space)
   isBookable Boolean     @default(true)
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
@@ -174,6 +175,7 @@ model Booking {
   beachId    String
   zone       Zone    @relation(fields: [zoneId], references: [id])
   zoneId     String
+  parkingZoneId String? // optional reserved car-park box (a Zone with kind PARKING)
   package    Package @relation(fields: [packageId], references: [id])
   packageId  String
   date       String // ISO date (yyyy-mm-dd); a zone is bookable once per date

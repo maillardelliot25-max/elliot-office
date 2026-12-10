@@ -5,6 +5,7 @@ import { createBooking, ZoneUnavailableError } from "@/lib/booking";
 const bookingSchema = z.object({
   beachId: z.string().min(1),
   zoneId: z.string().min(1),
+  parkingZoneId: z.string().min(1).optional().nullable(),
   packageId: z.string().min(1),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   clientName: z.string().trim().min(2).max(120),

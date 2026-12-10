@@ -30,6 +30,7 @@ export interface ZoneMapProps {
   bookedZoneIds: string[];
   selectedZoneId: string | null;
   onSelectZone: (zoneId: string) => void;
+  selectedParkingId?: string | null;
 }
 
 export function ZoneMap({
@@ -40,6 +41,7 @@ export function ZoneMap({
   bookedZoneIds,
   selectedZoneId,
   onSelectZone,
+  selectedParkingId,
 }: ZoneMapProps) {
   const [sectionFilters, setSectionFilters] = useState<ZoneSection[]>([]);
   const [amenityFilters, setAmenityFilters] = useState<AmenityTag[]>([]);
@@ -52,6 +54,7 @@ export function ZoneMap({
   }
 
   function matchesFilters(zone: ParsedZone) {
+    if (zone.kind === "PARKING") return true;
     const sectionOk = sectionFilters.length === 0 || sectionFilters.includes(zone.section);
     const amenityOk =
       amenityFilters.length === 0 || amenityFilters.every((a) => zone.amenities.includes(a));
@@ -59,7 +62,7 @@ export function ZoneMap({
   }
 
   function statusFor(zone: ParsedZone): ZoneStatus {
-    if (zone.id === selectedZoneId) return "selected";
+    if (zone.id === selectedZoneId || zone.id === selectedParkingId) return "selected";
     if (bookedSet.has(zone.id) || !zone.isBookable) return "taken";
     if (!matchesFilters(zone)) return "filtered-out";
     return "available";
@@ -69,7 +72,7 @@ export function ZoneMap({
   const selectedZone = zones.find((z) => z.id === selectedZoneId);
   const detailZone = hoveredZone ?? selectedZone;
   const availableCount = zones.filter(
-    (z) => !bookedSet.has(z.id) && z.isBookable && matchesFilters(z)
+    (z) => z.kind !== "PARKING" && !bookedSet.has(z.id) && z.isBookable && matchesFilters(z)
   ).length;
 
   return (
@@ -184,7 +187,7 @@ export function ZoneMap({
                 >
                   <polygon
                     points={points}
-                    className={clsx(style.fill, style.stroke, "transition-colors")}
+                    className={clsx(zone.kind === "PARKING" && status === "available" ? "fill-sky-500/60 hover:fill-sky-500/85 stroke-sky-800" : clsx(style.fill, style.stroke), "transition-colors")}
                     strokeWidth={status === "selected" ? 2.5 : 1}
                   />
                   {status !== "filtered-out" && (

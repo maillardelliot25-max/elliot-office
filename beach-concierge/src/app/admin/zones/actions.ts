@@ -14,6 +14,7 @@ export type ZoneInput = {
   amenities: string[];
   capacity: number;
   isBookable: boolean;
+  kind?: string;
   rect: { x: number; y: number; w: number; h: number };
   /** Original non-rectangular outline, kept when the shape wasn't moved/resized. */
   polygon?: [number, number][];
@@ -37,6 +38,7 @@ function toData(z: ZoneInput) {
     centroidY: r(y + h / 2),
     capacity: Math.max(1, Math.min(100, Math.round(z.capacity) || 6)),
     isBookable: !!z.isBookable,
+    kind: z.kind === "PARKING" ? "PARKING" : "SAND",
   };
 }
 

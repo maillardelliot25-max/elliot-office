@@ -15,6 +15,7 @@ export type EditorZone = {
   amenities: string[];
   capacity: number;
   isBookable: boolean;
+  kind?: string;
   rect: Rect;
   polygon?: [number, number][]; // original outline; dropped once the shape is moved/resized
 };
@@ -217,7 +218,7 @@ export function ZoneEditor(props: {
                 <polygon
                   points={pts}
                   onPointerDown={(e) => onZoneDown(e, i, "move")}
-                  className={`${zn.isBookable ? (active ? "fill-amber-400/70" : "fill-emerald-400/45") : "fill-slate-400/50"} ${active ? "stroke-amber-700" : "stroke-emerald-800"} cursor-pointer`}
+                  className={`${zn.isBookable ? (active ? "fill-amber-400/70" : zn.kind === "PARKING" ? "fill-sky-500/50" : "fill-emerald-400/45") : "fill-slate-400/50"} ${active ? "stroke-amber-700" : "stroke-emerald-800"} cursor-pointer`}
                   strokeWidth={W / 500}
                 />
                 <text x={zn.rect.x + zn.rect.w / 2} y={zn.rect.y + zn.rect.h / 2} textAnchor="middle" dominantBaseline="middle" fontSize={Math.max(8, Math.min(zn.rect.w, zn.rect.h) / 3)} className="pointer-events-none fill-slate-900 font-semibold">
@@ -250,6 +251,12 @@ export function ZoneEditor(props: {
             <h2 className="font-semibold text-slate-900">Zone {z.label}</h2>
             <label className="flex flex-col gap-1 text-xs text-slate-600">Label
               <input value={z.label} onChange={(e) => update(sel, { label: e.target.value })} className="rounded border border-slate-300 px-2 py-1.5 text-sm" />
+            </label>
+            <label className="flex flex-col gap-1 text-xs text-slate-600">Type
+              <select value={z.kind ?? "SAND"} onChange={(e) => update(sel, { kind: e.target.value })} className="rounded border border-slate-300 px-2 py-1.5 text-sm">
+                <option value="SAND">Beach spot</option>
+                <option value="PARKING">Parking space</option>
+              </select>
             </label>
             <label className="flex flex-col gap-1 text-xs text-slate-600">Section of beach
               <select value={z.section} onChange={(e) => update(sel, { section: e.target.value })} className="rounded border border-slate-300 px-2 py-1.5 text-sm">

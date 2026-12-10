@@ -40,6 +40,7 @@ export default async function BeachDayPage({ params }: { params: Promise<{ booki
         mapImageUrl={b.mapImageUrl}
         zones={b.zones.map(parseZone)}
         myZoneId={booking.zoneId}
+        myParkingId={booking.parkingZoneId}
         bounds={bounds}
         vendors={vendors}
       />

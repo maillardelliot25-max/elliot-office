@@ -20,6 +20,7 @@ export default async function ZonesAdminPage({ searchParams }: { searchParams: P
       amenities: JSON.parse(z.amenities) as string[],
       capacity: z.capacity,
       isBookable: z.isBookable,
+      kind: z.kind,
       rect: { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) },
       polygon: pts,
     };

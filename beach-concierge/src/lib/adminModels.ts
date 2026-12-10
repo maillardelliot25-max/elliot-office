@@ -58,6 +58,7 @@ export const MODELS = {
       { name: "centroidX", type: "float", required: true },
       { name: "centroidY", type: "float", required: true },
       { name: "capacity", type: "int", required: true },
+      { name: "kind", type: "enum", options: ["SAND", "PARKING"], required: true },
       { name: "isBookable", type: "bool" },
     ],
   },
@@ -120,6 +121,7 @@ export const MODELS = {
     fields: [
       { name: "beachId", type: "ref", ref: "beach", required: true },
       { name: "zoneId", type: "ref", ref: "zone", required: true },
+      { name: "parkingZoneId", type: "ref", ref: "zone" },
       { name: "packageId", type: "ref", ref: "package", required: true },
       { name: "date", type: "string", required: true },
       { name: "timeWindow", type: "string", required: true },

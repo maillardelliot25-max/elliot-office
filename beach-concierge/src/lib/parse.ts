@@ -12,6 +12,7 @@ export interface ParsedZone {
   centroidY: number;
   capacity: number;
   isBookable: boolean;
+  kind: string;
 }
 
 export function parseZone(zone: Zone): ParsedZone {
@@ -26,6 +27,7 @@ export function parseZone(zone: Zone): ParsedZone {
     centroidY: zone.centroidY,
     capacity: zone.capacity,
     isBookable: zone.isBookable,
+    kind: zone.kind,
   };
 }
 

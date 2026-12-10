@@ -27,6 +27,7 @@ export function BookingWizard({
 
   const [date, setDate] = useState(nextSaturdayISO());
   const [zoneId, setZoneId] = useState<string | null>(null);
+  const [parkingId, setParkingId] = useState<string | null>(null);
   const [bookedZoneIds, setBookedZoneIds] = useState<string[]>([]);
   const [loadingAvailability, setLoadingAvailability] = useState(false);
 
@@ -64,7 +65,9 @@ export function BookingWizard({
   // treat it as unselected without a separate effect/render round-trip.
   const effectiveZoneId = zoneId && bookedZoneIds.includes(zoneId) ? null : zoneId;
 
+  const effectiveParkingId = parkingId && bookedZoneIds.includes(parkingId) ? null : parkingId;
   const selectedZone = zones.find((z) => z.id === effectiveZoneId) ?? null;
+  const selectedParking = zones.find((z) => z.id === effectiveParkingId) ?? null;
   const selectedPackage = packages.find((p) => p.id === packageId) ?? null;
 
   const addOnSelections: AddOnSelection[] = useMemo(
@@ -101,6 +104,7 @@ export function BookingWizard({
         body: JSON.stringify({
           beachId: beach.id,
           zoneId: effectiveZoneId,
+          parkingZoneId: effectiveParkingId,
           packageId,
           date,
           clientName: clientName.trim(),
@@ -175,12 +179,22 @@ export function BookingWizard({
             zones={zones}
             bookedZoneIds={bookedZoneIds}
             selectedZoneId={effectiveZoneId}
-            onSelectZone={setZoneId}
+            onSelectZone={(id) => {
+              const z = zones.find((q) => q.id === id);
+              if (z?.kind === "PARKING") setParkingId((cur) => (cur === id ? null : id));
+              else setZoneId(id);
+            }}
+            selectedParkingId={effectiveParkingId}
           />
 
           {selectedZone && (
             <p className="text-sm text-emerald-700">
               Zone {selectedZone.label} selected — fits up to {selectedZone.capacity} people.
+            </p>
+          )}
+          {zones.some((z) => z.kind === "PARKING") && (
+            <p className="text-sm text-slate-600">
+              {selectedParking ? `🚗 Parking ${selectedParking.label} reserved for you (tap it again to remove).` : "🚗 Optional: tap a blue box to reserve a parking space."}
             </p>
           )}
         </section>

@@ -20,7 +20,7 @@ function getPos(): Promise<{ lat: number; lng: number } | null> {
 
 export function BeachDayPanel(props: {
   bookingId: string; mapWidth: number; mapHeight: number; mapImageUrl: string | null;
-  zones: ParsedZone[]; myZoneId: string; bounds: Bounds | null; vendors: V[];
+  zones: ParsedZone[]; myZoneId: string; myParkingId?: string | null; bounds: Bounds | null; vendors: V[];
 }) {
   const { mapWidth: W, mapHeight: H, bounds } = props;
   const [me, setMe] = useState<{ x: number; y: number } | null>(null);
@@ -64,7 +64,7 @@ export function BeachDayPanel(props: {
           {props.mapImageUrl && <image href={props.mapImageUrl} width={W} height={H} preserveAspectRatio="xMidYMid slice" />}
           {props.zones.map((z) => (
             <polygon key={z.id} points={z.polygon.map((p) => p.join(",")).join(" ")}
-              className={z.id === props.myZoneId ? "fill-amber-400/90 stroke-amber-800" : "fill-white/25 stroke-white/50"} strokeWidth={z.id === props.myZoneId ? 3 : 1} />
+              className={z.id === props.myZoneId ? "fill-amber-400/90 stroke-amber-800" : z.id === props.myParkingId ? "fill-sky-500/90 stroke-sky-900" : "fill-slate-300/40 stroke-white/60"} strokeWidth={z.id === props.myZoneId ? 3 : 1} />
           ))}
           {mine && <text x={mine.centroidX} y={mine.centroidY - H * 0.04} textAnchor="middle" fontSize={H * 0.035} className="fill-slate-900 font-bold">⭐ Your spot</text>}
           {props.vendors.filter((v) => v.mapX != null && v.mapY != null).map((v) => (
