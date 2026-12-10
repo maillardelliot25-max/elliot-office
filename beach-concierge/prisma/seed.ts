@@ -5,7 +5,8 @@ import { generateZoneGrid } from "../src/lib/zoneGrid";
 if (!process.env.DATABASE_URL) {
   throw new Error("DATABASE_URL is not set");
 }
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+const schema = new URL(process.env.DATABASE_URL!).searchParams.get("schema") || undefined;
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL }, schema ? { schema } : undefined);
 const prisma = new PrismaClient({ adapter });
 
 function nextSaturday(from = new Date()): string {

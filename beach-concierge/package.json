@@ -10,7 +10,8 @@
     "lint": "eslint",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
-    "db:reset": "npm run db:seed"
+    "db:reset": "npm run db:seed",
+    "prebuild": "tsx prisma/seed-if-empty.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.0",
