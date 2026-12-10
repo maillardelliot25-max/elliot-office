@@ -65,7 +65,7 @@
     var b = function (t, fn, cls) { var x = h("button", cls ? { class: cls } : {}, t); x.onclick = fn; bar.appendChild(x); return x; };
     bar.appendChild(label);
     b("✏️ Edit text", editText); b("🖼 Image", replaceImage); b("🔗 Link", editLink); b("➕ Duplicate", dup); b("🗑 Delete", del);
-    saveBtn = b("💾 Save", save, "ea-p"); b("✖ Close", stopEdit);
+    b("↩ Undo", undo); saveBtn = b("💾 Save", save, "ea-p"); b("✖ Close", stopEdit);
     document.body.appendChild(lock); document.body.appendChild(bar);
   }
   function dirty(d) { if (saveBtn) saveBtn.textContent = d ? "💾 Save*" : "💾 Save"; }
@@ -106,7 +106,16 @@
     document.removeEventListener("mouseover", onOver, true); document.removeEventListener("mouseout", onOut, true); document.removeEventListener("click", onClick, true);
     if (current) current.classList.remove("ea-sel"); current = null;
   }
-  function need() { if (!current) { alert("Tap something on the page first."); return false; } return true; }
+  function say(t) { label.textContent = t; }
+  function need() { if (!current) { say("Tap something on the page first."); return false; } return true; }
+  function ask(title, val, done) {
+    var m = h("div", { id: "ea-modal" }), f = h("form"), i = h("input", { value: val || "" });
+    f.appendChild(h("strong", {}, title)); f.appendChild(i);
+    var row = h("div", { style: "display:flex;gap:8px" }), ok = h("button", { type: "submit" }, "OK"), no = h("button", { type: "button", style: "background:#666" }, "Cancel");
+    row.appendChild(ok); row.appendChild(no); f.appendChild(row);
+    no.onclick = function () { m.remove(); }; f.onsubmit = function (e) { e.preventDefault(); m.remove(); done(i.value); };
+    m.appendChild(f); document.body.appendChild(m); i.focus();
+  }
   function finishText() {
     if (current && current.isContentEditable) {
       current.contentEditable = "false"; current.classList.remove("ea-sel");
@@ -122,7 +131,7 @@
   function replaceImage() {
     if (!need()) return;
     var img = current.tagName === "IMG" ? current : current.querySelector("img");
-    if (!img) { alert("That isn't an image. Select the picture itself."); return; }
+    if (!img) { say("That isn't an image. Select the picture itself."); return; }
     var inp = h("input", { type: "file", accept: "image/*" });
     inp.onchange = async function () {
       var file = inp.files[0]; if (!file) return;
@@ -135,24 +144,31 @@
   }
   function editLink() {
     if (!need()) return;
-    var a = current.closest("a"); if (!a) { alert("That isn't a link."); return; }
-    var v = prompt("Link address (https://, mailto:, tel: or #section)", a.getAttribute("href") || "");
-    if (v == null) return; if (!/^(https:\/\/|mailto:|tel:|#)/.test(v)) { alert("Use https://, mailto:, tel: or #"); return; }
-    a.setAttribute("href", v); record({ t: "href", p: pathOf(a), v: v });
+    var a = current.closest("a"); if (!a) { say("That isn't a link."); return; }
+    ask("Link address (https://, mailto:, tel: or #section)", a.getAttribute("href") || "", function (v) {
+      if (!/^(https:\/\/|mailto:|tel:|#)/.test(v)) { say("Use https://, mailto:, tel: or #"); return; }
+      a.setAttribute("href", v); record({ t: "href", p: pathOf(a), v: v }); say("Link updated — tap Save");
+    });
   }
   function dup() { if (!need()) return; var p = pathOf(current); apply({ t: "dup", p: p }); record({ t: "dup", p: p }); label.textContent = "Copy added below — edit it, then Save"; }
   function del() {
     if (!need()) return;
-    if (!confirm("Remove this from the page? (You can undo by deleting the change in the browser console list; saved removals stay until you add it back.)")) return;
+    if (current.dataset.eaDel !== "1") { current.dataset.eaDel = "1"; say("Tap 🗑 Delete again to confirm"); return; }
     var p = pathOf(current); current.style.display = "none"; current.classList.remove("ea-sel"); current = null; record({ t: "del", p: p });
+  }
+  function undo() {
+    if (!ops.length) { say("Nothing to undo"); return; }
+    ops.pop(); say("Undone — reloading page view…"); dirty(true);
+    try { sessionStorage.setItem("ea-pending", JSON.stringify(ops)); } catch (e) {}
+    location.reload();
   }
   async function save() {
     finishText();
-    if (!db) { alert("Saving needs the page's database. Open the page from your Claude account (signed in) and try again."); return; }
+    if (!db) { say("Can't save here: open the page signed in to your Claude account."); return; }
     try {
       await db.doc("admin/edits").set({ ops: ops, savedAt: new Date().toISOString() });
       dirty(false); label.textContent = "Saved ✓ — everyone now sees this version";
-    } catch (e) { alert("Couldn't save: " + (e && e.message ? e.message : e) + "\nOnly the page owner can save changes."); }
+    } catch (e) { say("Couldn't save (only the page owner can save): " + (e && e.message ? e.message : e)); }
   }
 
   async function init() {
@@ -161,7 +177,13 @@
       db = window.claude && window.claude.use ? await window.claude.use("db") : null;
       if (db) {
         var snap = await db.doc("admin/edits").get();
-        if (snap.exists) { ops = (snap.data().ops || []).slice(); ops.forEach(apply); }
+        if (snap.exists) ops = (snap.data().ops || []).slice();
+      }
+      var pend = null; try { pend = sessionStorage.getItem("ea-pending"); sessionStorage.removeItem("ea-pending"); } catch (e) {}
+      if (pend) { ops = JSON.parse(pend); }
+      ops.forEach(apply);
+      if (pend && sessionStorage.getItem("ea-ok")) { startEdit(); dirty(true); }
+      if (false) {
       }
     } catch (e) { /* page still works without saved edits */ }
   }
