@@ -1,0 +1,29 @@
+name: Social Media Team (daily)
+on:
+  schedule:
+    - cron: "17 10 * * *"   # 6:17am Trinidad time
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: social-team
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Research, write and draft posts
+        env:
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python social-team/run.py
+      - name: Save log
+        if: always()
+        run: |
+          git config user.name "social-team-bot"
+          git config user.email "social-team-bot@users.noreply.github.com"
+          git add social-team/log || true
+          git diff --cached --quiet || (git commit -m "Social team log $(date +%F)" && git push)
