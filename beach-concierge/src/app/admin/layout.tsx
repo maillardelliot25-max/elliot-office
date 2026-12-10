@@ -1,13 +1,17 @@
 import Link from "next/link";
+import { logout } from "@/app/admin-login/actions";
 
 const NAV = [
   { href: "/admin", label: "Dashboard" },
+  { href: "/admin/requests", label: "🔔 Live requests" },
   { href: "/admin/manifest", label: "Daily manifest" },
   { href: "/admin/prep", label: "Prep checklist" },
-  { href: "/admin/beaches", label: "Beaches & zones" },
+  { href: "/admin/beaches", label: "Beaches" },
+  { href: "/admin/zones", label: "Draw zones" },
   { href: "/admin/packages", label: "Packages" },
   { href: "/admin/addons", label: "Add-ons" },
   { href: "/admin/vendors", label: "Vendors" },
+  { href: "/admin/data", label: "All data (edit/delete)" },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -24,6 +28,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               {item.label}
             </Link>
           ))}
+          <form action={logout}>
+            <button className="rounded-md px-3 py-2 text-left text-sm text-slate-400 hover:text-red-600">Sign out</button>
+          </form>
         </nav>
       </aside>
       <div className="min-w-0 flex-1">{children}</div>

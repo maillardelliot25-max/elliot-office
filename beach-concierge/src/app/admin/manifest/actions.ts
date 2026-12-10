@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/lib/adminAuth";
+
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 
@@ -10,6 +12,7 @@ async function refresh() {
 }
 
 export async function toggleSetupComplete(bookingId: string) {
+  await requireAdmin();
   const booking = await prisma.booking.findUniqueOrThrow({ where: { id: bookingId } });
   await prisma.booking.update({
     where: { id: bookingId },
@@ -19,6 +22,7 @@ export async function toggleSetupComplete(bookingId: string) {
 }
 
 export async function toggleFoodDelivered(bookingId: string) {
+  await requireAdmin();
   const booking = await prisma.booking.findUniqueOrThrow({ where: { id: bookingId } });
   await prisma.booking.update({
     where: { id: bookingId },
@@ -28,6 +32,7 @@ export async function toggleFoodDelivered(bookingId: string) {
 }
 
 export async function markDepositPaid(bookingId: string) {
+  await requireAdmin();
   const booking = await prisma.booking.findUniqueOrThrow({ where: { id: bookingId } });
   await prisma.booking.update({
     where: { id: bookingId },
@@ -41,6 +46,7 @@ export async function markDepositPaid(bookingId: string) {
 }
 
 export async function markPaidInFull(bookingId: string) {
+  await requireAdmin();
   const booking = await prisma.booking.findUniqueOrThrow({ where: { id: bookingId } });
   await prisma.booking.update({
     where: { id: bookingId },
@@ -54,6 +60,7 @@ export async function markPaidInFull(bookingId: string) {
 }
 
 export async function cancelBooking(bookingId: string) {
+  await requireAdmin();
   await prisma.booking.update({ where: { id: bookingId }, data: { status: "CANCELLED" } });
   await refresh();
 }

@@ -82,6 +82,11 @@ export default async function ConfirmationPage({
         </p>
       </div>
 
+      <Link href={`/day/${booking.id}`} className="mt-6 block rounded-xl bg-emerald-600 px-5 py-4 text-center font-bold text-white">
+        🏖️ Open my beach day page: directions, my spot, food &amp; drinks, ring runner, SOS
+      </Link>
+      <p className="mt-1 text-center text-xs text-slate-500">Bookmark it, you&apos;ll use it on the day.</p>
+
       <Link href="/beaches" className="mt-6 inline-block text-sm font-medium text-sky-700">
         ← Book another day
       </Link>

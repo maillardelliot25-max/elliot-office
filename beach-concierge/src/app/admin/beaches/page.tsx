@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
-import { createBeach, toggleBeachActive, generateZonesForBeach } from "./actions";
+import Link from "next/link";
+import { createBeach, toggleBeachActive, addTTBeaches } from "./actions";
 
 export default async function BeachesAdminPage() {
   const beaches = await prisma.beach.findMany({
@@ -12,8 +13,13 @@ export default async function BeachesAdminPage() {
       <h1 className="text-2xl font-bold text-slate-900">Beaches & zones</h1>
       <p className="mt-1 text-sm text-slate-500">
         Launching a new beach is a data change: add it here, generate its zone
-        grid, then add packages and add-ons — no code changes required.
+        zones on its own map, then add packages and add-ons — no code changes required.
       </p>
+
+      <form action={addTTBeaches} className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-sky-200 bg-sky-50 p-3 text-sm">
+        <span className="text-slate-700">Add every major Trinidad &amp; Tobago beach (hidden until you draw its zones). Packages and add-ons are copied from Maracas as a starting point.</span>
+        <button className="rounded-full bg-sky-600 px-3 py-1 font-semibold text-white">Add T&amp;T beaches</button>
+      </form>
 
       <div className="mt-6 space-y-4">
         {beaches.map((beach) => (
@@ -42,42 +48,15 @@ export default async function BeachesAdminPage() {
               {beach._count.addOns} add-ons · {beach._count.bookings} bookings
             </p>
 
-            {beach._count.zones === 0 && (
-              <form
-                action={generateZonesForBeach.bind(null, beach.id)}
-                className="mt-3 flex flex-wrap items-end gap-2 rounded-md bg-slate-50 p-3"
-              >
-                <p className="w-full text-xs text-slate-500">
-                  No zones yet — generate a curved grid to get started (you can
-                  fine-tune individual zones later).
-                </p>
-                <label className="flex flex-col text-xs text-slate-600">
-                  Rows
-                  <input
-                    type="number"
-                    name="rows"
-                    defaultValue={6}
-                    min={1}
-                    max={30}
-                    className="w-16 rounded border border-slate-300 px-2 py-1"
-                  />
-                </label>
-                <label className="flex flex-col text-xs text-slate-600">
-                  Columns
-                  <input
-                    type="number"
-                    name="cols"
-                    defaultValue={14}
-                    min={1}
-                    max={30}
-                    className="w-16 rounded border border-slate-300 px-2 py-1"
-                  />
-                </label>
-                <button className="rounded-md bg-sky-600 px-3 py-1.5 text-sm font-medium text-white">
-                  Generate zone grid
-                </button>
-              </form>
-            )}
+            <div className="mt-3 flex flex-wrap gap-3 text-sm">
+              <Link href={`/admin/zones?beach=${beach.id}`} className="rounded-full bg-sky-600 px-3 py-1 font-medium text-white">
+                {beach._count.zones === 0 ? "Upload map & draw zones" : "Edit zones on map"}
+              </Link>
+              <Link href={`/admin/data?model=beach&edit=${beach.id}`} className="text-sky-700 underline">Edit details</Link>
+              {beach._count.zones === 0 && !beach.isActive && (
+                <span className="text-xs text-slate-400">Stays hidden from customers until it has zones and is set Active.</span>
+              )}
+            </div>
           </div>
         ))}
       </div>

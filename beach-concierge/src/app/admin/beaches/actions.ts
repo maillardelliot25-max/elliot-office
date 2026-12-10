@@ -1,5 +1,7 @@
 "use server";
 
+import { requireAdmin } from "@/lib/adminAuth";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -14,6 +16,7 @@ function slugify(input: string): string {
 }
 
 export async function createBeach(formData: FormData) {
+  await requireAdmin();
   const name = String(formData.get("name") || "").trim();
   if (!name) return;
 
@@ -40,13 +43,16 @@ export async function createBeach(formData: FormData) {
 }
 
 export async function toggleBeachActive(beachId: string) {
-  const beach = await prisma.beach.findUniqueOrThrow({ where: { id: beachId } });
+  await requireAdmin();
+  const beach = await prisma.beach.findUniqueOrThrow({ where: { id: beachId }, include: { _count: { select: { zones: true } } } });
+  if (!beach.isActive && beach._count.zones === 0) redirect(`/admin/zones?beach=${beachId}`);
   await prisma.beach.update({ where: { id: beachId }, data: { isActive: !beach.isActive } });
   revalidatePath("/admin/beaches");
   redirect("/admin/beaches");
 }
 
 export async function generateZonesForBeach(beachId: string, formData: FormData) {
+  await requireAdmin();
   const beach = await prisma.beach.findUniqueOrThrow({ where: { id: beachId } });
   const existing = await prisma.zone.count({ where: { beachId } });
   if (existing > 0) return; // don't clobber a beach that already has zones
@@ -74,6 +80,64 @@ export async function generateZonesForBeach(beachId: string, formData: FormData)
     })),
   });
 
+  revalidatePath("/admin/beaches");
+  redirect("/admin/beaches");
+}
+
+// Major Trinidad & Tobago beaches. Created inactive with no zones: each beach
+// needs its own aerial image and hand-drawn zones before it goes live.
+const TT_BEACHES = [
+  { name: "Maracas Bay", region: "North Coast, Trinidad" },
+  { name: "Las Cuevas Bay", region: "North Coast, Trinidad" },
+  { name: "Tyrico Bay", region: "North Coast, Trinidad" },
+  { name: "Blanchisseuse Bay", region: "North Coast, Trinidad" },
+  { name: "Macqueripe Bay", region: "Chaguaramas, Trinidad" },
+  { name: "Chagville Beach", region: "Chaguaramas, Trinidad" },
+  { name: "Grande Riviere", region: "North East Coast, Trinidad" },
+  { name: "Toco (Salybia Bay)", region: "North East Coast, Trinidad" },
+  { name: "Balandra Bay", region: "North East Coast, Trinidad" },
+  { name: "Manzanilla Beach", region: "East Coast, Trinidad" },
+  { name: "Mayaro Bay", region: "South East Coast, Trinidad" },
+  { name: "Quinam Beach", region: "South Coast, Trinidad" },
+  { name: "Los Iros Beach", region: "South West, Trinidad" },
+  { name: "Vessigny Beach", region: "South West, Trinidad" },
+  { name: "Store Bay", region: "South West, Tobago" },
+  { name: "Pigeon Point", region: "South West, Tobago" },
+  { name: "Mt. Irvine Bay", region: "West, Tobago" },
+  { name: "Castara Bay", region: "North, Tobago" },
+  { name: "Englishman's Bay", region: "North, Tobago" },
+  { name: "King's Bay", region: "East, Tobago" },
+];
+
+export async function addTTBeaches() {
+  await requireAdmin();
+  const template = await prisma.beach.findFirst({
+    where: { slug: { contains: "maracas" } },
+    include: { packages: true, addOns: true },
+  });
+  for (const b of TT_BEACHES) {
+    const slug = slugify(b.name);
+    const exists = await prisma.beach.findFirst({
+      where: { OR: [{ slug }, { name: { equals: b.name, mode: "insensitive" } }] },
+    });
+    if (exists) continue;
+    await prisma.beach.create({
+      data: {
+        name: b.name,
+        slug,
+        region: b.region,
+        isActive: false,
+        mapWidth: 1000,
+        mapHeight: 600,
+        packages: template
+          ? { create: template.packages.map(({ name, description, pricingModel, price, includes, isActive, sortOrder }) => ({ name, description, pricingModel, price, includes, isActive, sortOrder })) }
+          : undefined,
+        addOns: template
+          ? { create: template.addOns.map(({ category, name, description, price, unit, isActive, sortOrder }) => ({ category, name, description, price, unit, isActive, sortOrder })) }
+          : undefined,
+      },
+    });
+  }
   revalidatePath("/admin/beaches");
   redirect("/admin/beaches");
 }

@@ -27,9 +27,17 @@ model Beach {
   mapWidth    Int      @default(1000) // intrinsic coordinate space for zone polygons
   mapHeight   Int      @default(1000)
   isActive    Boolean  @default(true)
+  // Optional GPS for directions + live "you are here" dot.
+  lat         Float? // car park / entrance, used for Waze & Google Maps (falls back to name search)
+  lng         Float?
+  boundsNorth Float? // GPS edges of the uploaded map image
+  boundsSouth Float?
+  boundsEast  Float?
+  boundsWest  Float?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  serviceRequests ServiceRequest[]
   zones    Zone[]
   packages Package[]
   addOns   AddOn[]
@@ -133,6 +141,12 @@ model Vendor {
   role      String // e.g. "Partner bar", "Local food vendor"
   supplies  String // free text: what they provide
   contact   String?
+  category  String   @default("FOOD") // BAR | FAST_FOOD | RESTAURANT | LOCAL_VENDOR | ICE_CREAM | OTHER
+  menu      String   @default("[]") // JSON [{"name": "Bake & shark", "price": 60}]
+  hours     String?
+  mapX      Float? // position on the beach map image (map coordinate space)
+  mapY      Float?
+  isPublic  Boolean  @default(true) // shown to customers
   createdAt DateTime @default(now())
 }
 
@@ -185,7 +199,8 @@ model Booking {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  addOns BookingAddOn[]
+  addOns          BookingAddOn[]
+  serviceRequests ServiceRequest[]
 
   // A zone can only be claimed once per calendar date, for any non-cancelled booking.
   // Enforced at the application layer (see lib/booking.ts) since Prisma can't
@@ -205,4 +220,25 @@ model BookingAddOn {
   unitPrice Float // snapshot of AddOn.price at time of booking
 
   @@index([bookingId])
+}
+
+// ---------------------------------------------------------------------------
+// On-the-day requests from customers: ring for the runner, orders, SOS.
+// ---------------------------------------------------------------------------
+
+model ServiceRequest {
+  id        String   @id @default(cuid())
+  booking   Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  bookingId String
+  beach     Beach    @relation(fields: [beachId], references: [id], onDelete: Cascade)
+  beachId   String
+  type      String // RING | ORDER | SOS
+  message   String?
+  lat       Float?
+  lng       Float?
+  status    String   @default("OPEN") // OPEN | ON_THE_WAY | DONE
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
 }

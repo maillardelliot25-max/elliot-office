@@ -1,10 +1,13 @@
 "use server";
 
+import { requireAdmin } from "@/lib/adminAuth";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 
 export async function createVendor(formData: FormData) {
+  await requireAdmin();
   const beachId = String(formData.get("beachId") || "");
   const name = String(formData.get("name") || "").trim();
   const role = String(formData.get("role") || "").trim();
@@ -26,6 +29,7 @@ export async function createVendor(formData: FormData) {
 }
 
 export async function deleteVendor(vendorId: string) {
+  await requireAdmin();
   await prisma.vendor.delete({ where: { id: vendorId } });
   revalidatePath("/admin/vendors");
   redirect("/admin/vendors");
