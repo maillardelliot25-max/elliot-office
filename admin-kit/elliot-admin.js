@@ -65,7 +65,7 @@
     var b = function (t, fn, cls) { var x = h("button", cls ? { class: cls } : {}, t); x.onclick = fn; bar.appendChild(x); return x; };
     bar.appendChild(label);
     b("✏️ Edit text", editText); b("🖼 Image", replaceImage); b("🔗 Link", editLink); b("➕ Duplicate", dup); b("🗑 Delete", del);
-    b("↩ Undo", undo); saveBtn = b("💾 Save", save, "ea-p"); b("✖ Close", stopEdit);
+    b("📥 Inbox", inbox); b("↩ Undo", undo); saveBtn = b("💾 Save", save, "ea-p"); b("✖ Close", stopEdit);
     document.body.appendChild(lock); document.body.appendChild(bar);
   }
   function dirty(d) { if (saveBtn) saveBtn.textContent = d ? "💾 Save*" : "💾 Save"; }
@@ -171,10 +171,53 @@
     } catch (e) { say("Couldn't save (only the page owner can save): " + (e && e.message ? e.message : e)); }
   }
 
+  // ---------- Form inbox: every form on the page saves to the database ----------
+  var uid = null;
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  async function onSubmit(e) {
+    var form = e.target; if (!form || form.tagName !== "FORM" || form.closest("#ea-modal") || form.hasAttribute("data-ea-skip")) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var fields = {}; new FormData(form).forEach(function (v, k) { if (typeof v === "string") fields[k] = v.slice(0, 2000); });
+    form.querySelectorAll("input,select,textarea").forEach(function (el, i) {
+      if (!el.name && el.type !== "submit" && el.value) { var lab = (el.labels && el.labels[0] && el.labels[0].textContent.trim()) || el.placeholder || el.id || ("field " + (i + 1)); fields[lab.slice(0, 60)] = String(el.value).slice(0, 2000); }
+    });
+    var note = form.querySelector(".ea-note") || h("p", { class: "ea-note", style: "margin-top:12px;font-weight:600" });
+    form.appendChild(note);
+    if (!db || !uid) { note.textContent = "Please sign in to Claude to send this request."; return; }
+    try {
+      var ref = db.doc("inbox/" + uid), snap = await ref.get(), list = snap.exists ? (snap.data().items || []).slice() : [];
+      list.push({ page: document.title, at: new Date().toISOString(), fields: fields, status: "new" });
+      await ref.set({ items: list.slice(-50) });
+      note.textContent = "Thank you! Your request was sent. We'll be in touch soon.";
+      form.reset();
+    } catch (err) { note.textContent = "Sorry, that didn't send. Please try again."; }
+  }
+  async function inbox() {
+    if (!db) { say("Inbox needs the page opened signed in to Claude."); return; }
+    var m = h("div", { id: "ea-modal" }), box = h("form", { style: "max-height:80vh;overflow:auto;width:min(560px,92vw)" });
+    box.appendChild(h("strong", {}, "Inbox")); m.appendChild(box); document.body.appendChild(m);
+    m.onclick = function (e) { if (e.target === m) m.remove(); };
+    try {
+      var qs = await db.collection("inbox").get(), rows = [];
+      qs.docs.forEach(function (d) { (d.data().items || []).forEach(function (it) { rows.push(it); }); });
+      rows.sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+      if (!rows.length) box.appendChild(h("p", {}, "No requests yet."));
+      rows.forEach(function (it) {
+        var card = h("div", { style: "border:1px solid #ddd;border-radius:10px;padding:10px" });
+        card.appendChild(h("small", {}, new Date(it.at).toLocaleString() + " · " + (it.page || "")));
+        Object.keys(it.fields || {}).forEach(function (k) { var p = h("div"); p.innerHTML = "<b>" + esc(k) + ":</b> " + esc(it.fields[k]); card.appendChild(p); });
+        box.appendChild(card);
+      });
+    } catch (e) { box.appendChild(h("p", {}, "Couldn't load the inbox: " + (e && e.message ? e.message : e))); }
+    var close = h("button", { type: "button" }, "Close"); close.onclick = function () { m.remove(); }; box.appendChild(close);
+  }
+
   async function init() {
     buildUI();
+    document.addEventListener("submit", onSubmit, true);
     try {
       db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+      try { var us = window.claude && window.claude.use ? await window.claude.use("user") : null; uid = us ? await us.id() : null; } catch (e) {}
       if (db) {
         var snap = await db.doc("admin/edits").get();
         if (snap.exists) ops = (snap.data().ops || []).slice();
