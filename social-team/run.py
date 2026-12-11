@@ -59,28 +59,68 @@ def err(msg):
 
 # ---------------- Ollama ----------------
 def search(q, n=5):
+    if not OKEY or "search" in dead:
+        return []
     code, res = http(f"{OLLAMA}/web_search", {"query": q, "max_results": n}, {"Authorization": f"Bearer {OKEY}"}, 60)
     if code != 200 or not isinstance(res, dict):
         err(f"search '{q}': {code} {str(res)[:120]}")
+        if code in (401, 402, 403, 429):
+            dead.add("search")  # out of free searches: writers use their own knowledge
         return []
     return [{"q": q, "title": r.get("title", ""), "url": r.get("url", ""), "text": (r.get("content") or "")[:600]}
             for r in res.get("results", [])]
 
 
-def ask_json(system, user):
-    payload = {"model": MODEL, "stream": False, "format": "json",
-               "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-               "options": {"temperature": 0.8}}
-    code, res = http(f"{OLLAMA}/chat", payload, {"Authorization": f"Bearer {OKEY}"}, 600)
-    if code != 200 or not isinstance(res, dict):
-        err(f"model: {code} {str(res)[:200]}")
-        return None
-    text = res.get("message", {}).get("content", "")
+# Writers, tried in order. A provider without a key is skipped; when one hits its free
+# limit or fails, the next takes over. Model names can be changed with env vars.
+OPENAI_STYLE = [
+    ("Gemini", "GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+     os.environ.get("GEMINI_MODEL", "gemini-flash-latest")),
+    ("Groq", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions",
+     os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")),
+    ("OpenRouter", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions",
+     os.environ.get("OPENROUTER_MODEL", "openrouter/free")),
+]
+dead = set()  # providers out of quota this run
+
+
+def parse_json(text):
     try:
         return json.loads(text[text.find("{"): text.rfind("}") + 1])
     except Exception:
-        err("model returned non-JSON")
         return None
+
+
+def ask_json(system, user):
+    msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    if OKEY and "Ollama" not in dead:
+        code, res = http(f"{OLLAMA}/chat", {"model": MODEL, "stream": False, "format": "json", "messages": msgs,
+                                             "options": {"temperature": 0.8}}, {"Authorization": f"Bearer {OKEY}"}, 600)
+        out = parse_json(res.get("message", {}).get("content", "")) if code == 200 and isinstance(res, dict) else None
+        if out:
+            report.setdefault("writers", []).append("Ollama")
+            return out
+        err(f"Ollama writer failed ({code}); trying next")
+        if code in (401, 402, 403, 429):
+            dead.add("Ollama")
+    for name, env, url, model in OPENAI_STYLE:
+        key = os.environ.get(env, "")
+        if not key or name in dead:
+            continue
+        code, res = http(url, {"model": model, "messages": msgs, "temperature": 0.8,
+                               "response_format": {"type": "json_object"}}, {"Authorization": f"Bearer {key}"}, 600)
+        text = ""
+        if code == 200 and isinstance(res, dict):
+            text = ((res.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+        out = parse_json(text)
+        if out:
+            report.setdefault("writers", []).append(name)
+            return out
+        err(f"{name} writer failed ({code}: {str(res)[:120]}); trying next")
+        if code in (401, 402, 403, 429):
+            dead.add(name)
+    err("all writers failed")
+    return None
 
 
 # ---------------- Buffer ----------------
@@ -185,6 +225,7 @@ def research(clients, used):
 or remixable formats a business could join this week. Skip anything unsafe. Recently used (avoid): {used[:40]}.
 For each give: name, what (1 line), mechanic (the copyable template/format), source_url (from the results),
 platform, velocity 1-5, shelf_life 1-5, safety 1-5, local 1-5, funny 1-5.
+If RESULTS is empty, use evergreen and seasonal T&T formats you know are safe, with source_url "".
 Return {{"trends": [...]}}.
 
 RESULTS:
@@ -220,8 +261,8 @@ Return {{"posts": [...]}}.""")
 
 
 def main():
-    if not OKEY:
-        sys.exit("Missing OLLAMA_API_KEY secret")
+    if not (OKEY or any(os.environ.get(p[1]) for p in OPENAI_STYLE)):
+        sys.exit("Add at least one key: OLLAMA_API_KEY, GEMINI_API_KEY, GROQ_API_KEY or OPENROUTER_API_KEY")
     clients = [c for c in json.loads((HERE / "clients.json").read_text()) if c.get("active")]
     LOG_DIR.mkdir(exist_ok=True)
     recent = []
