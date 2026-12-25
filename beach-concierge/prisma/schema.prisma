@@ -244,3 +244,10 @@ model ServiceRequest {
 
   @@index([status, createdAt])
 }
+
+// Owner-editable site look and wording (one row per setting key)
+model SiteSetting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

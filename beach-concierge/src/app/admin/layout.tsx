@@ -3,6 +3,7 @@ import { logout } from "@/app/admin-login/actions";
 
 const NAV = [
   { href: "/admin", label: "Dashboard" },
+  { href: "/admin/site", label: "🎨 Site look & text" },
   { href: "/admin/requests", label: "🔔 Live requests" },
   { href: "/admin/manifest", label: "Daily manifest" },
   { href: "/admin/prep", label: "Prep checklist" },
