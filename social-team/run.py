@@ -10,6 +10,7 @@ import json
 import os
 import pathlib
 import random
+import subprocess
 import sys
 import time
 import urllib.error
@@ -146,9 +147,61 @@ def buffer_setup():
     return org, d.get("channels") or []
 
 
-def upload_image(org, prompt, name):
-    url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900]) +
-           f"?width=1080&height=1350&nologo=true&seed={random.randint(1, 99999)}")
+def pollinations_url(prompt):
+    return ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt[:900]) +
+            f"?width=1080&height=1350&nologo=true&seed={random.randint(1, 99999)}")
+
+
+_last_img = [0.0]
+
+
+def branded_image(c, p, i):
+    """Brands with a template (Barback) get the photo with their headline layout on top.
+    The free image service allows one image every ~45 s, so calls are spaced out.
+    Returns a public URL of the finished image (pushed to this public repo), or None."""
+    if c.get("template") != "barback":
+        return None
+    try:
+        from brand_post import render_post
+        wait = 47 - (time.time() - _last_img[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last_img[0] = time.time()
+        out = HERE / "out" / TODAY
+        out.mkdir(parents=True, exist_ok=True)
+        photo = out / f"{c['slug']}-{i}-photo.jpg"
+        req = urllib.request.Request(pollinations_url(p.get("image_prompt", c["name"])), headers={"User-Agent": "Mozilla/5.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                data = r.read()
+            if data[:3] != b"\xff\xd8\xff" and data[:4] != b"\x89PNG":
+                raise ValueError("not an image")
+            photo.write_bytes(data)
+            src = str(photo)
+        except Exception as e:
+            err(f"photo for {c['slug']} #{i} failed ({e}); using the white card layout")
+            src = None
+        final = out / f"{c['slug']}-{i}.jpg"
+        render_post(str(final), p.get("headline") or p.get("hook") or c["name"], p.get("label") or "Barback",
+                    photo=src, pill=p.get("pill") or "Swipe \u2192", icon=p.get("icon") or "cocktail")
+        if src:
+            photo.unlink(missing_ok=True)
+        rel = final.relative_to(HERE.parent).as_posix()
+        subprocess.run(["git", "add", rel], cwd=HERE.parent, check=False)
+        subprocess.run(["git", "-c", "user.name=social-team-bot", "-c", "user.email=social-team-bot@users.noreply.github.com",
+                        "commit", "-q", "-m", f"Post image {final.name}"], cwd=HERE.parent, check=False)
+        subprocess.run(["git", "push", "-q"], cwd=HERE.parent, check=False)
+        repo = os.environ.get("GITHUB_REPOSITORY", "maillardelliot25-max/elliot-office")
+        ref = os.environ.get("GITHUB_REF_NAME", "feature/ai-empire")
+        time.sleep(5)
+        return f"https://raw.githubusercontent.com/{repo}/{ref}/{rel}"
+    except Exception as e:
+        err(f"branded image {c['slug']} #{i}: {e}")
+        return None
+
+
+def upload_image(org, prompt, name, url=None):
+    url = url or pollinations_url(prompt)
     code, res = http("https://uploads.buffer.com/uploads/url",
                      {"url": url, "metadata": {"name": f"{name}.jpg", "organizationId": org}},
                      {"Authorization": f"Bearer {BKEY}", "Prefer": "wait=55"}, 90)
@@ -257,6 +310,7 @@ For EACH post return:
  engagement_prompt (a question or "tag someone who..." to trigger comments and DM sends),
  collab_idea (a type of local page this could be a Collab post with, no real names),
  qa (list the checks passed).
+{('For this brand ALSO return for each post: headline (the cover text, max 8 words, wrap exactly ONE word in *stars* for the gold italic accent, e.g. "Pre-chill the *night* before"), label (2-3 word category such as "Behind the bar", "Christmas Eve", "Carnival 2027", "Bar tips"), pill (short button text such as "Swipe →" or "Link in bio →"), icon (cocktail, glasses or calculator; used only if no photo). Make image_prompt a photoreal scene with empty space in the lower half for text. Brand post style to follow: ' + c['style']) if c.get('template') else ''}
 Return {{"posts": [...]}}.""")
 
 
@@ -291,7 +345,7 @@ def main():
                      f"COLLAB IDEA: {p.get('collab_idea')}")
             p["buffer"] = []
             if org and chans:
-                aid = upload_image(org, p.get("image_prompt", c["name"]), f"{c['slug']}-{TODAY}-{i}")
+                aid = upload_image(org, p.get("image_prompt", c["name"]), f"{c['slug']}-{TODAY}-{i}", branded_image(c, p, i))
                 for ch in chans:
                     pid = draft(ch, text, aid)
                     p["buffer"].append({"channel": ch["name"], "draft_id": pid, "image": bool(aid)})
