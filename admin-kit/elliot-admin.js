@@ -33,16 +33,36 @@
     return el;
   }
   function apply(op) {
+    if (applyGlobal(op)) return;
     var el = find(op.p); if (!el) return;
     if (op.t === "html") el.innerHTML = op.v;
     else if (op.t === "src") el.setAttribute("src", op.v);
     else if (op.t === "href") el.setAttribute("href", op.v);
     else if (op.t === "del") el.style.display = "none";
     else if (op.t === "dup") { var c = el.cloneNode(true); c.removeAttribute("id"); el.after(c); }
+    else if (op.t === "style") { for (var k in op.v) el.style.setProperty(k, op.v[k], "important"); }
+  }
+  // page-wide changes that are not tied to one element
+  function applyGlobal(op) {
+    var r = document.documentElement;
+    if (op.t === "vars") { for (var k in op.v) r.style.setProperty(k, op.v[k]); return true; }
+    if (op.t === "font") {
+      if (op.v.url && !document.querySelector('link[data-ea-font]')) { var l = h("link", { rel: "stylesheet", href: op.v.url, "data-ea-font": "1" }); document.head.appendChild(l); }
+      var st = document.getElementById("ea-font-style") || document.head.appendChild(h("style", { id: "ea-font-style" }));
+      st.textContent = (op.v.body ? "body,p,li,a,button,input,textarea,select{font-family:" + op.v.body + "!important}" : "") + (op.v.head ? "h1,h2,h3,h4,h5,h6{font-family:" + op.v.head + "!important}" : "");
+      return true;
+    }
+    if (op.t === "title") {
+      if (op.v.title) document.title = op.v.title;
+      if (op.v.icon) { document.querySelectorAll('link[rel~="icon"]').forEach(function (x) { x.remove(); }); document.head.appendChild(h("link", { rel: "icon", href: op.v.icon })); }
+      return true;
+    }
+    return false;
   }
   function record(op) {
     // keep only the latest html/src/href op per element
-    if (op.t === "html" || op.t === "src" || op.t === "href") ops = ops.filter(function (o) { return !(o.p === op.p && o.t === op.t); });
+    if (op.t === "html" || op.t === "src" || op.t === "href" || op.t === "style") ops = ops.filter(function (o) { return !(o.p === op.p && o.t === op.t); });
+    if (op.t === "vars" || op.t === "font" || op.t === "title") ops = ops.filter(function (o) { return o.t !== op.t; });
     ops.push(op); dirty(true);
   }
 
@@ -64,7 +84,7 @@
     label = h("span", {}, "Tap anything to select it");
     var b = function (t, fn, cls) { var x = h("button", cls ? { class: cls } : {}, t); x.onclick = fn; bar.appendChild(x); return x; };
     bar.appendChild(label);
-    b("✏️ Edit text", editText); b("🖼 Image", replaceImage); b("🔗 Link", editLink); b("➕ Duplicate", dup); b("🗑 Delete", del);
+    b("✏️ Edit text", editText); b("🖼 Image", replaceImage); b("🔗 Link", editLink); b("➕ Duplicate", dup); b("🗑 Delete", del); b("🖌 Style", styleEl); b("🎨 Colours", colours); b("🔤 Fonts", fonts); b("🏷 Title & icon", titleIcon);
     b("📥 Inbox", inbox); b("↩ Undo", undo); saveBtn = b("💾 Save", save, "ea-p"); b("✖ Close", stopEdit);
     document.body.appendChild(lock); document.body.appendChild(bar);
   }
@@ -141,6 +161,106 @@
       var url = c.toDataURL("image/jpeg", 0.8); img.src = url; record({ t: "src", p: pathOf(img), v: url });
     };
     inp.click();
+  }
+
+  // ---------- Full customisation: element style, site colours, fonts, title and icon ----------
+  function panel(title, build, onSave) {
+    var m = h("div", { id: "ea-modal" }), f = h("form"); f.style.width = "min(380px,92vw)"; f.style.maxHeight = "86vh"; f.style.overflow = "auto";
+    f.appendChild(h("b", {}, title)); var get = build(f);
+    var row = h("div"); row.style.display = "flex"; row.style.gap = "8px";
+    var ok = h("button", { type: "submit" }, "Apply"); var no = h("button", { type: "button" }, "Cancel"); no.style.background = "#666";
+    row.appendChild(ok); row.appendChild(no); f.appendChild(row); m.appendChild(f); document.body.appendChild(m);
+    no.onclick = function () { m.remove(); }; f.onsubmit = function (e) { e.preventDefault(); onSave(get()); m.remove(); };
+  }
+  function field(f, labelText, type, val) {
+    var l = h("label", {}, labelText); l.style.display = "flex"; l.style.justifyContent = "space-between"; l.style.alignItems = "center"; l.style.gap = "8px";
+    var i = h("input", { type: type }); if (val != null) i.value = val; if (type === "color") { i.style.width = "56px"; i.style.height = "36px"; i.style.padding = "2px"; }
+    l.appendChild(i); f.appendChild(l); return i;
+  }
+  function toHex(c) {
+    var m = String(c).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); if (m) return "#" + [m[1], m[2], m[3]].map(function (x) { return (+x).toString(16).padStart(2, "0"); }).join("");
+    if (/^#[0-9a-f]{6}$/i.test(c.trim())) return c.trim(); if (/^#[0-9a-f]{3}$/i.test(c.trim())) return "#" + c.trim().slice(1).split("").map(function (x) { return x + x; }).join(""); return null;
+  }
+  function readFile(cb, max) {
+    var inp = h("input", { type: "file", accept: "image/*" });
+    inp.onchange = async function () {
+      var file = inp.files[0]; if (!file) return;
+      var bmp = await createImageBitmap(file), sc = Math.min(1, (max || 1400) / Math.max(bmp.width, bmp.height));
+      var c = h("canvas"); c.width = Math.round(bmp.width * sc); c.height = Math.round(bmp.height * sc);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height); cb(c.toDataURL(file.type === "image/png" ? "image/png" : "image/jpeg", 0.82));
+    };
+    inp.click();
+  }
+  function styleEl() {
+    if (!need()) return;
+    var el = current, cs = getComputedStyle(el), bgImg = null;
+    panel("Style of the selected item", function (f) {
+      var tc = field(f, "Text colour", "color", toHex(cs.color) || "#000000");
+      var bc = field(f, "Background colour", "color", toHex(cs.backgroundColor) || "#ffffff");
+      var clr = field(f, "No background colour", "checkbox"); clr.checked = cs.backgroundColor === "rgba(0, 0, 0, 0)";
+      var fs = field(f, "Text size (px)", "number", parseInt(cs.fontSize, 10));
+      var fw = field(f, "Bold", "checkbox"); fw.checked = +cs.fontWeight >= 600;
+      var rad = field(f, "Rounded corners (px)", "number", parseInt(cs.borderTopLeftRadius, 10) || 0);
+      var bi = h("button", { type: "button" }, "Background picture…"); bi.style.background = "#333";
+      bi.onclick = function () { readFile(function (u) { bgImg = u; bi.textContent = "Picture chosen ✓"; }); }; f.appendChild(bi);
+      return function () {
+        var v = { color: tc.value, "font-size": (+fs.value || parseInt(cs.fontSize, 10)) + "px", "font-weight": fw.checked ? "700" : "400", "border-radius": (+rad.value || 0) + "px" };
+        v["background-color"] = clr.checked ? "transparent" : bc.value;
+        if (bgImg) { v["background-image"] = "url(" + bgImg + ")"; v["background-size"] = "cover"; v["background-position"] = "center"; }
+        return v;
+      };
+    }, function (v) { var op = { t: "style", p: pathOf(el), v: v }; apply(op); record(op); say("Style changed — Save to keep it"); });
+  }
+  function colourVars() {
+    var out = {}, root = getComputedStyle(document.documentElement);
+    for (var i = 0; i < document.styleSheets.length; i++) {
+      var rules; try { rules = document.styleSheets[i].cssRules; } catch (e) { continue; }
+      for (var j = 0; rules && j < rules.length; j++) {
+        var r = rules[j]; if (!r.style || !/(^|,)\s*(:root|html)\b/.test(r.selectorText || "")) continue;
+        for (var k = 0; k < r.style.length; k++) { var n = r.style[k]; if (n.indexOf("--") === 0) { var hx = toHex(root.getPropertyValue(n)); if (hx) out[n] = hx; } }
+      }
+    }
+    return out;
+  }
+  function colours() {
+    var vars = colourVars(), names = Object.keys(vars), inputs = {};
+    var b = getComputedStyle(document.body);
+    panel("Site colours", function (f) {
+      if (!names.length) f.appendChild(h("small", {}, "This page has no colour settings, so these change the page background and text."));
+      names.forEach(function (n) { inputs[n] = field(f, n.replace(/^--/, "").replace(/-/g, " "), "color", vars[n]); });
+      inputs["--ea-bg"] = field(f, "Page background", "color", toHex(b.backgroundColor) || "#ffffff");
+      inputs["--ea-ink"] = field(f, "Page text", "color", toHex(b.color) || "#111111");
+      var start = {}; for (var n0 in inputs) start[n0] = inputs[n0].value;
+      return function () { var v = {}; for (var n in inputs) if (n.indexOf("--ea-") !== 0 || inputs[n].value !== start[n]) v[n] = inputs[n].value; return v; };
+    }, function (v) {
+      var st = document.getElementById("ea-base") || document.head.appendChild(h("style", { id: "ea-base" }));
+      st.textContent = (v["--ea-bg"] ? "body{background-color:var(--ea-bg)!important}" : "") + (v["--ea-ink"] ? "body{color:var(--ea-ink)!important}" : "");
+      var op = { t: "vars", v: v }; apply(op); record(op); say("Colours changed — Save to keep them");
+    });
+  }
+  var FONTS = ["Inter", "Montserrat", "Poppins", "Playfair Display", "Lora", "DM Sans", "Raleway", "Oswald", "Bebas Neue", "Nunito Sans", "Baloo 2", "Cormorant Garamond"];
+  function fonts() {
+    panel("Fonts", function (f) {
+      function sel(lbl) { var l = h("label", {}, lbl); l.style.display = "flex"; l.style.flexDirection = "column"; var s = h("select"); s.appendChild(h("option", { value: "" }, "Keep current")); FONTS.forEach(function (n) { s.appendChild(h("option", { value: n }, n)); }); l.appendChild(s); f.appendChild(l); return s; }
+      var hd = sel("Headings font"), bd = sel("Body text font");
+      return function () { return { head: hd.value, body: bd.value }; };
+    }, function (v) {
+      var fam = [v.head, v.body].filter(Boolean); if (!fam.length) return;
+      var url = "https://fonts.googleapis.com/css2?" + fam.map(function (n) { return "family=" + n.replace(/ /g, "+") + ":wght@400;600;700;800"; }).join("&") + "&display=swap";
+      var op = { t: "font", v: { url: url, head: v.head ? "'" + v.head + "',sans-serif" : "", body: v.body ? "'" + v.body + "',sans-serif" : "" } };
+      var old = document.querySelector('link[data-ea-font]'); if (old) old.remove();
+      apply(op); record(op); say("Fonts changed — Save to keep them");
+    });
+  }
+  function titleIcon() {
+    var icon = null;
+    panel("Page title and browser icon", function (f) {
+      var t = field(f, "Page title", "text", document.title); t.style.flex = "1";
+      var bi = h("button", { type: "button" }, "Upload icon / logo…"); bi.style.background = "#333";
+      bi.onclick = function () { readFile(function (u) { icon = u; bi.textContent = "Icon chosen ✓"; }, 256); }; f.appendChild(bi);
+      f.appendChild(h("small", {}, "To change a logo shown on the page, tap it and use 🖼 Image (pictures) or ✏️ Edit text (text logos)."));
+      return function () { return { title: t.value, icon: icon }; };
+    }, function (v) { var op = { t: "title", v: v }; apply(op); record(op); say("Title and icon changed — Save to keep them"); });
   }
   function editLink() {
     if (!need()) return;
@@ -224,6 +344,7 @@
       }
       var pend = null; try { pend = sessionStorage.getItem("ea-pending"); sessionStorage.removeItem("ea-pending"); } catch (e) {}
       if (pend) { ops = JSON.parse(pend); }
+      ops.forEach(function (o) { if (o.t === "vars" && (o.v["--ea-bg"] || o.v["--ea-ink"])) { var bs = h("style", { id: "ea-base" }); bs.textContent = (o.v["--ea-bg"] ? "body{background-color:var(--ea-bg)!important}" : "") + (o.v["--ea-ink"] ? "body{color:var(--ea-ink)!important}" : ""); document.head.appendChild(bs); } });
       ops.forEach(apply);
       if (pend && sessionStorage.getItem("ea-ok")) { startEdit(); dirty(true); }
       if (false) {
