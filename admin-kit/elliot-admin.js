@@ -84,7 +84,7 @@
     label = h("span", {}, "Tap anything to select it");
     var b = function (t, fn, cls) { var x = h("button", cls ? { class: cls } : {}, t); x.onclick = fn; bar.appendChild(x); return x; };
     bar.appendChild(label);
-    b("✏️ Edit text", editText); b("🖼 Image", replaceImage); b("🔗 Link", editLink); b("➕ Duplicate", dup); b("🗑 Delete", del); b("🖌 Style", styleEl); b("🎨 Colours", colours); b("🔤 Fonts", fonts); b("🏷 Title & icon", titleIcon);
+    b("✏️ Edit text", editText); b("🖼 Image", replaceImage); b("🔗 Link", editLink); b("➕ Duplicate", dup); b("🗑 Delete", del); b("🖌 Style", styleEl); b("🎨 Colours", colours); b("🔤 Fonts", fonts); b("🏷 Title & icon", titleIcon); b("🤖 Ask AI", askAI);
     b("📥 Inbox", inbox); b("↩ Undo", undo); saveBtn = b("💾 Save", save, "ea-p"); b("✖ Close", stopEdit);
     document.body.appendChild(lock); document.body.appendChild(bar);
   }
@@ -261,6 +261,63 @@
       f.appendChild(h("small", {}, "To change a logo shown on the page, tap it and use 🖼 Image (pictures) or ✏️ Edit text (text logos)."));
       return function () { return { title: t.value, icon: icon }; };
     }, function (v) { var op = { t: "title", v: v }; apply(op); record(op); say("Title and icon changed — Save to keep them"); });
+  }
+
+  // ---------- AI editor: describe a change in plain words, Claude makes it ----------
+  function outline() {
+    var out = [], seen = 0;
+    document.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,a,button,span,label,small,strong,em,td,th,figcaption,blockquote,img,section,header,footer,nav").forEach(function (el) {
+      if (seen > 260 || isUI(el)) return;
+      var r = el.getBoundingClientRect(); if (!r.width || !r.height) return;
+      var t = el.tagName === "IMG" ? "[image: " + (el.getAttribute("alt") || "") + "]" : Array.from(el.childNodes).filter(function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join(" ").replace(/\s+/g, " ").trim();
+      if (!t && !/^(SECTION|HEADER|FOOTER|NAV)$/.test(el.tagName)) return;
+      out.push(pathOf(el) + " | " + el.tagName.toLowerCase() + " | " + t.slice(0, 120)); seen++;
+    });
+    return out.join("\n");
+  }
+  async function askAI() {
+    var sample = window.claude && window.claude.use ? await window.claude.use("sample") : null;
+    if (!sample) { say("AI editing isn't available on this page yet."); return; }
+    var req = null;
+    panel("Ask AI to change this page", function (f) {
+      var t = h("textarea"); t.rows = 5; t.placeholder = "e.g. Make the headline say 'Book your bar for Carnival', change the main colour to gold and make the buttons rounder"; t.style.font = "inherit"; t.style.padding = "9px"; t.style.border = "1px solid #ccc"; t.style.borderRadius = "8px";
+      f.appendChild(t); f.appendChild(h("small", {}, "Changes appear right away. Review them, then 💾 Save, or ↩ Undo."));
+      return function () { return t.value; };
+    }, async function (v) {
+      req = String(v || "").trim(); if (!req) return;
+      say("🤖 Working on it…");
+      var vars = colourVars();
+      var prompt = "You edit a live website for its owner. Make exactly the change they ask for, nothing else.\n\nOWNER'S REQUEST:\n" + req +
+        "\n\nPAGE OUTLINE (one element per line: path | tag | its own text):\n" + outline() +
+        "\n\nCOLOUR SETTINGS (CSS variables):\n" + JSON.stringify(vars) +
+        "\n\nReturn ONLY JSON: {\"summary\": \"one short sentence of what you changed\", \"ops\": [ ... ]}. Allowed ops:\n" +
+        "{\"t\":\"html\",\"p\":PATH,\"v\":\"new plain text\"}  (replace an element's text; plain text only)\n" +
+        "{\"t\":\"style\",\"p\":PATH,\"v\":{\"css-property\":\"value\"}}  (colours, font-size, font-weight, border-radius, background-color, padding, text-align)\n" +
+        "{\"t\":\"vars\",\"v\":{\"--name\":\"#rrggbb\"}}  (change site colour settings; only names listed above)\n" +
+        "{\"t\":\"font\",\"v\":{\"head\":FONT,\"body\":FONT}}  (FONT one of: " + FONTS.join(", ") + ", or \"\")\n" +
+        "{\"t\":\"del\",\"p\":PATH}  (hide an element)   {\"t\":\"dup\",\"p\":PATH}  (copy an element below itself)\n" +
+        "Use only paths from the outline. If the request can't be done with these ops, return no ops and explain in summary.";
+      try {
+        var res = await sample.json(prompt, { modelTier: "default" });
+        var list = (res && res.ops) || [];
+        list.forEach(function (op) {
+          if (!op || !op.t) return;
+          if (op.t === "html") op.v = esc(op.v);
+          if (op.t === "vars") { var prev = {}; ops.forEach(function (o) { if (o.t === "vars") prev = o.v; }); op.v = Object.assign({}, prev, op.v); }
+          if (op.t === "font") {
+            var fam = [op.v.head, op.v.body].filter(function (n) { return FONTS.indexOf(n) > -1; }); if (!fam.length) return;
+            op.v = { url: "https://fonts.googleapis.com/css2?" + fam.map(function (n) { return "family=" + n.replace(/ /g, "+") + ":wght@400;600;700;800"; }).join("&") + "&display=swap", head: FONTS.indexOf(op.v.head) > -1 ? "'" + op.v.head + "',sans-serif" : "", body: FONTS.indexOf(op.v.body) > -1 ? "'" + op.v.body + "',sans-serif" : "" };
+            var old = document.querySelector('link[data-ea-font]'); if (old) old.remove();
+          }
+          if (["html", "style", "del", "dup"].indexOf(op.t) > -1 && !find(op.p)) return;
+          if (["html", "style", "vars", "font", "del", "dup"].indexOf(op.t) < 0) return;
+          apply(op); record(op);
+        });
+        say("🤖 " + ((res && res.summary) || "Done") + (list.length ? " — review, then 💾 Save" : ""));
+      } catch (e) {
+        say(e && e.code === "rate_limited" ? "AI is busy, try again in a minute." : "AI couldn't do that: " + (e && e.message ? e.message : e));
+      }
+    });
   }
   function editLink() {
     if (!need()) return;
