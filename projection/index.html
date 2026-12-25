@@ -1,0 +1,3103 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Project</title><meta name="claude:search" content="A projection mapping app for events: fullscreen output, corner fitting, masking shapes on a live stage and picking visual styles, with advanced multi-zone and multi-projector options. Includes an owner sign-in to edit the page."><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111111"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0b10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Project">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACvUlEQVR42u3csVEEQRAEQSQUFAIRW3AY97AADECAu/+/7pmMKAdmO+V9enl5lX7tyRMIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4PhDX58fP3kHOOCA458y+IADDjgOyeADDjjgOCSDDzjggOOQDD7ggAOOQzL4gAMOOA7JWO4DDjjgOCpjsw844IDjhIy1PuCAA45zMnb6gAMOOE7LWOgDDjjguIWMbT7ggGM9jlvJWOUDDjh247itjD0+4IBjMY57yFjiAw44tuK4n4wNPuCAYyWOe8sY7wMOOPbheIyM2T7ggGMZjkfKGOwDDjg24Xi8jKk+4IBjDY6rZIz0AQccO3BcK2OeDzjgWIAjQcYwH3DAMR1HjoxJPuCAYzSONBljfMABx1wcmTJm+IADjqE4kmUM8AEHHBNx5Mto9wEHHONwtMio9gEHHLNwdMno9QEHHINwNMoo9QEHHFNw9Mpo9AEHHCNwtMuo8wEHHP04Zsjo8gEHHOU4Jsko8gEHHM045slo8QEHHLU4psqo8AEHHJ04ZsvI9wEHHIU4NsgI9wEHHG049shI9gEHHFU4tsmI9QEHHD04dsrI9AEHHCU4NssI9AEHHA04yEjzAQcc8TiYCPQBBxzZOGjI9AEHHME4OIj1AQccqTgISPYBBxyROGwf7gMOOPJwWD3fBxxwhOGwd4UPOOBIwmHpFh9wwBGDw8ZFPuCAIwOHdbt8wAFHAA671vmAA46rcVi00QcccFyKw5alPuCA4zocxy5/f3veU6wPOOC4CMfhs+FI8AEHHFfgOHMzHAk+4IDj4ThOHgxHgg844Gj73noVDh/jwwEHHHDAAQcccMABBxxwTMAhOASH4BAcgkNweALBITgEh+AQHIJDcAgOwSE4JDj0574Bv3zRgSL7zUwAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACvUlEQVR42u3csVEEQRAEQSQUFAIRW3AY97AADECAu/+/7pmMKAdmO+V9enl5lX7tyRMIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4PhDX58fP3kHOOCA458y+IADDjgOyeADDjjgOCSDDzjggOOQDD7ggAOOQzL4gAMOOA7JWO4DDjjgOCpjsw844IDjhIy1PuCAA45zMnb6gAMOOE7LWOgDDjjguIWMbT7ggGM9jlvJWOUDDjh247itjD0+4IBjMY57yFjiAw44tuK4n4wNPuCAYyWOe8sY7wMOOPbheIyM2T7ggGMZjkfKGOwDDjg24Xi8jKk+4IBjDY6rZIz0AQccO3BcK2OeDzjgWIAjQcYwH3DAMR1HjoxJPuCAYzSONBljfMABx1wcmTJm+IADjqE4kmUM8AEHHBNx5Mto9wEHHONwtMio9gEHHLNwdMno9QEHHINwNMoo9QEHHFNw9Mpo9AEHHCNwtMuo8wEHHP04Zsjo8gEHHOU4Jsko8gEHHM045slo8QEHHLU4psqo8AEHHJ04ZsvI9wEHHIU4NsgI9wEHHG049shI9gEHHFU4tsmI9QEHHD04dsrI9AEHHCU4NssI9AEHHA04yEjzAQcc8TiYCPQBBxzZOGjI9AEHHME4OIj1AQccqTgISPYBBxyROGwf7gMOOPJwWD3fBxxwhOGwd4UPOOBIwmHpFh9wwBGDw8ZFPuCAIwOHdbt8wAFHAA671vmAA46rcVi00QcccFyKw5alPuCA4zocxy5/f3veU6wPOOC4CMfhs+FI8AEHHFfgOHMzHAk+4IDj4ThOHgxHgg844Gj73noVDh/jwwEHHHDAAQcccMABBxxwTMAhOASH4BAcgkNweALBITgEh+AQHIJDcAgOwSE4JDj0574Bv3zRgSL7zUwAAAAASUVORK5CYII=">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Project%20%5Cu2014%20Projection%20Console%22%2C%20%22short_name%22%3A%20%22Project%22%2C%20%22description%22%3A%20%22Draft%2C%20calibrate%2C%20and%20push%20live%20projection-mapped%20visuals%20across%20multiple%20projectors%20and%20devices.%20Drafting%20and%20pushing%20work%20fully%20offline%3B%20syncing%20to%20your%20other%20devices%20needs%20an%20internet%20connection.%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22orientation%22%3A%20%22any%22%2C%20%22background_color%22%3A%20%22%230b0b10%22%2C%20%22theme_color%22%3A%20%22%230b0b10%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAJj0lEQVR42u3dsQ1AUBhG0VdpNKI0i4WtZwJKIzy5JzkT%2FOG7HWNdNwCChhMACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAACIArAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAB%2F3db7cAQEAAQABgMz6awACAAIAAgCx9dcABAAEAAQAYuuvAQgACAAIAMTWXwMQABAAEACIrb8GIAAgACAAEFt%2FDUAAQABAACC2%2FhqAAIAAgABAbP01AAEAAQABgNj6awACAAIAAgCx9dcABAAEAAQAYuuvAQgACAAIAMTWXwMQABAAEACIrb8GIAAgACAAEFt%2FDUAAQABAACC2%2FhqAAIAAgABAbP01AAEAAQABgNj6awACAAIAAgCx9dcABAAEAAQAYuuvAQgACAAIAMTWXwMQABAAEACIrb8GIAAgACAAEFt%2FDUAAQABAACC2%2FhqAAIAAgABAbP01AAEAAQABgNj6awACAAIAAgCx9dcABAAEAAQAYuuvAQgACAAIAMTWXwMQABAAEACIrb8GIAAgACAAEFt%2FDUAAQABAACC2%2FhqAAIAAgABAbP01AAEAAQABgNj6awACAAIAAgCx9dcABAAEAAQAYuuvAQgACAAIAMTWXwMQABAAEACIrb8GIAAgACAAEFt%2FDUAAQABAACC2%2FhqAAIAAgABg%2FWPrrwEIAAgACADWXwNAABAAAQABwPprAAgAAiAAIABYfw0AAUAABAAEAOuvASAACIAAgABg%2FTUABAABEAAQAKy%2FBoAAIAACgACA9dcABAAEQAAQALD%2BGoAAgAAIAAIA1l8DEAAQAAFAAMD6awACAAIgAAgAWH8NQAAQAAQAAcD6owEIAAKAACAAWH80AAFAABAABADrrwEeJwQAARAAEACsvwaAACAAAgACgPXXABAABEAAQACw%2FhoAAoAACAAIANZfAxAAV0AABAABAOuvAQgACIAAIABg%2FTUAAQABEAAEAKy%2FBiAACIBFFgAEAOuPBiAACAACgABg%2FdEABAABQAAQAKw%2FGoAAIAAIAAKA9UcDEAAEAAFAALD%2BaAACgAAgAAgA1h8NQAAQAAHwcCIAWH8NAAFAAAQABADrrwEgAAiAAIAAYP01AAEAARAABACsvwYgACAAAoAAYP3RAAQAAUAAEACsPxqAACAACAACgPVHAxAABAABQACw%2FmgAAoAAIAAIANYfDUAAEAAEAAHA%2BqMBCAACgAAgAFh%2FNAABQAAQAAQA648GIAAIAAKAAGD90QAEAAFAABAArD8agAAgAAKAAIBN1AAEAAFAABAArD8agAAgAAgAAoD1RwMQAAQAAUAAsP5oAAKAACAACADWHw1AABAABAABwPqjAQgAAoAAIABYfzQAAUAAEAAEAOuPBiAACAACgABg%2FdEABAABQAAQAKw%2FGoAAIAAIAAKA9UcDEAABAAFAAKw%2FaAACIAAgAAKA9QcNEAAEAARAALD%2BaAACgAAgAAgA1h8NQAAQAAQAAcD6owEIAAKAACAAWH80AAFAABAABADrjwYgAAgAAoAAYP3RAAQAAUAAEACsPxqAACAACAACgPVHAxAABAABQACsP2gAAiAAIAAIgPUHDUAABAAEAAGw%2FqABAoAAgAAIANYfNEAAEAAQAAHA%2BoMGCAACAAIgAFh%2F0AABQAAQAAQA648GIAAIAAKAAGD90QAEAAFAABAArD8agAAgAAgAAoD1RwMQAAQAAUAArL9xQQMQAAEAAUAArD9oAAIgACAACID1Bw1AAAQABAABsP6gAQiAAIAAIADWHzRAABAAEAABwPqDBggAAgACIABYf9AAAUAAQAAEAOsPGiAACAAIgABg%2FUEDBAABAAEQAKw%2FGoAAIAAIAAKA9UcDEAABAAFAAKw%2FaAACIAAgAAiA9QcNQAAEAAQAAbD%2BoAEIgACAACAA1h80AAEQABAABMD6gwYgAAIAAiAAWH%2FQAAFAAEAABADrDxogAAgACIAAYP1BAwQAAQABEACsP2iAACAAIAACgPUHDRAABAAEQACsP6ABAiAAgAAIgPUHNEAABAAEAAGw%2FqABCIAAgAAgANYfNAABEAAQAATA%2BoMGIAACAAKAAFh%2F0AAEQABAABAA6w8aIABOIAAgAAKA9QcNEAAEAARAALD%2BoAECgACAAAgA1h80QAAQABAAAbD%2BXlHQAAEQAEAABMD6AxogAAIACIAAWH9AAwRAAAABEADrD2iAAAgAIAACYP0BDRAAAQAEQACsP2iAIRIAAQABQACsP2gAAiAAIAAIgPUHDUAABAAEAAGw%2FqABAoAAgAAIANYfNEAAEAAQAAHA%2BoMGCIAAAAIgANYf0AABEABAAATA%2BgMaIAACAAiAAFh%2FQAMEQAAAARAA6w9ogAAIACAAAmD9AQ0QAAEABEAArD%2BgAQIgAIAACID1BzRAAAQAEAABsP6ABgiAAIAAmDUB%2BPv6H%2FsCM9MAARAAAUAABEAArL8AIAAaIAACIAAIgAAIgPUXAARAAwRAAAQAARAAAbD%2BAoAAaIAACIAAIAACIADWXwAQAA0QAAGwLwiAAAhA9MMP9gUB0AABEAAQAAEQgNJ33%2BwLAqABAiAAIAACIAClzz7bFwRAAwRAAEAABEAASn99sS8IgAYIgACAAAiAAJR%2B%2BmhfEAANEAABAAEQAAEo%2FfPdviAAGiAAAgACIAACUGJfmJyXVAAQAAQAAUAAEAAEAAFAABAABAABQAAQAAQAAUAAEAAEAAFAABAABAABQACwLwgAAiAAIAAIgACAACAAAgACgAAIAAgAAiAAIAAIgACAACAAAgACIACuIAAgAAKAAIAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAIACuACAAAAgAAAIAgAAAIAAACAAA%2F%2FMAAaB5QCvVSjIAAAAASUVORK5CYII%3D%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image%2Fpng%22%2C%20%22purpose%22%3A%20%22any%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACvUlEQVR42u3csVEEQRAEQSQUFAIRW3AY97AADECAu%2F%2B%2F7pmMKAdmO%2BV9enl5lX7tyRMIDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4PhDX58fP3kHOOCA458y%2BIADDjgOyeADDjjgOCSDDzjggOOQDD7ggAOOQzL4gAMOOA7JWO4DDjjgOCpjsw844IDjhIy1PuCAA45zMnb6gAMOOE7LWOgDDjjguIWMbT7ggGM9jlvJWOUDDjh247itjD0%2B4IBjMY57yFjiAw44tuK4n4wNPuCAYyWOe8sY7wMOOPbheIyM2T7ggGMZjkfKGOwDDjg24Xi8jKk%2B4IBjDY6rZIz0AQccO3BcK2OeDzjgWIAjQcYwH3DAMR1HjoxJPuCAYzSONBljfMABx1wcmTJm%2BIADjqE4kmUM8AEHHBNx5Mto9wEHHONwtMio9gEHHLNwdMno9QEHHINwNMoo9QEHHFNw9Mpo9AEHHCNwtMuo8wEHHP04Zsjo8gEHHOU4Jsko8gEHHM045slo8QEHHLU4psqo8AEHHJ04ZsvI9wEHHIU4NsgI9wEHHG049shI9gEHHFU4tsmI9QEHHD04dsrI9AEHHCU4NssI9AEHHA04yEjzAQcc8TiYCPQBBxzZOGjI9AEHHME4OIj1AQccqTgISPYBBxyROGwf7gMOOPJwWD3fBxxwhOGwd4UPOOBIwmHpFh9wwBGDw8ZFPuCAIwOHdbt8wAFHAA671vmAA46rcVi00QcccFyKw5alPuCA4zocxy5%2Ff3veU6wPOOC4CMfhs%2BFI8AEHHFfgOHMzHAk%2B4IDj4ThOHgxHgg844Gj73noVDh%2FjwwEHHHDAAQcccMABBxxwTMAhOASH4BAcgkNweALBITgEh%2BAQHIJDcAgOwSE4JDj0574Bv3zRgSL7zUwAAAAASUVORK5CYII%3D%22%2C%20%22sizes%22%3A%20%22180x180%22%2C%20%22type%22%3A%20%22image%2Fpng%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  /* Project is a backstage instrument, not a document — it commits to one
+     visual world (a blacked-out AV control booth) on purpose, the same way
+     the hardware it evokes (lighting desks, VJ mixers) never ships a "light
+     mode". Tokens are still declared explicitly so the page holds on any
+     host ground. */
+  :root{
+    --bg:#0b0b10;
+    --surface:#15151f;
+    --surface-2:#1d1d2a;
+    --surface-3:#252534;
+    --border:#2b2b3b;
+    --border-bright:#3a3a4f;
+    --text:#edecf3;
+    --text-dim:#9997ab;
+    --text-faint:#68667a;
+    --accent:#f2a93c;      /* lamp amber — Focus, primary actions */
+    --accent-ink:#1a1206;
+    --accent-2:#45d4e0;    /* calibration cyan — Cutout, secondary */
+    --accent-2-ink:#04191b;
+    --danger:#ff5c6c;      /* Mute */
+    --danger-ink:#210608;
+    --font-display:'Big Shoulders Display','Arial Narrow',sans-serif;
+    --font-body:'IBM Plex Sans',-apple-system,'Segoe UI',sans-serif;
+    --font-mono:'IBM Plex Mono','SFMono-Regular',Consolas,monospace;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:15px;
+    line-height:1.5;
+    -webkit-tap-highlight-color:transparent;
+  }
+  h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;}
+  ::selection{background:var(--accent);color:var(--accent-ink);}
+  button{font-family:inherit;}
+  :focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  #app{
+    max-width:1400px;
+    margin:0 auto;
+    padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 24px);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  /* ---------- Header / status bar ---------- */
+  .statusbar{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px 16px;
+    padding:10px 16px;
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--border);
+    border-radius:8px;
+  }
+  .wordmark{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    margin-right:auto;
+  }
+  .wordmark .mark{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:26px;
+    letter-spacing:0.02em;
+    color:var(--text);
+    line-height:1;
+  }
+  .wordmark .mark em{
+    font-style:normal;
+    color:var(--accent);
+  }
+  .wordmark .tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  .readout{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-dim);
+    letter-spacing:0.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--text-faint);flex:none;}
+  .dot.live{background:var(--accent-2);box-shadow:0 0 8px var(--accent-2);}
+  .dot.idle{background:var(--text-faint);}
+  .dot.danger{background:var(--danger);}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 12px;
+    background:var(--surface-3);
+    border:1px solid var(--border-bright);
+    border-radius:5px;
+    color:var(--text);
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:border-color .12s ease, background .12s ease;
+  }
+  .btn:hover{border-color:var(--accent-2);}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;}
+  .btn.primary:hover{background:#ffb654;border-color:#ffb654;}
+  .btn.locked{background:var(--danger);border-color:var(--danger);color:var(--danger-ink);font-weight:600;}
+  .btn.locked:hover{background:#ff7885;border-color:#ff7885;}
+  .btn.ghost{background:transparent;}
+  .btn.small{padding:6px 9px;font-size:12px;}
+  .btn:disabled{opacity:0.4;cursor:not-allowed;}
+  .btn:disabled:hover{border-color:var(--border-bright);}
+  .icon-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:5px;
+    background:var(--surface-3);border:1px solid var(--border-bright);
+    color:var(--text);cursor:pointer;flex:none;
+  }
+  .icon-btn:hover{border-color:var(--accent-2);}
+  .icon-btn.on{background:var(--accent-2);border-color:var(--accent-2);color:var(--accent-2-ink);}
+
+  /* ---------- Main grid: stage + inspector ---------- */
+  .workspace{
+    display:grid;
+    grid-template-columns:minmax(0,1.55fr) minmax(280px,0.9fr);
+    gap:14px;
+    align-items:start;
+  }
+  @media (max-width:880px){
+    /* minmax(0,1fr), not bare 1fr — a plain 1fr track keeps the implicit
+       min-width:auto, so the #stage canvas's 1280px intrinsic size (its
+       width/height attributes, not its CSS width) bleeds through as a
+       minimum content size and forces the whole layout wider than the
+       phone viewport underneath it. The 0 floor is what lets it shrink. */
+    .workspace{grid-template-columns:minmax(0,1fr);}
+  }
+
+  .stage-panel{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .stage-panel-head{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 12px;border-bottom:1px solid var(--border);
+    font-family:var(--font-mono);font-size:11px;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--text-faint);
+  }
+  .draft-badge{
+    display:inline-block;background:var(--accent-2);color:var(--accent-2-ink);
+    font-weight:700;padding:1px 6px;border-radius:3px;letter-spacing:.05em;margin-right:6px;
+  }
+  .waiting-overlay{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:#000;color:var(--text-faint);font-family:var(--font-mono);font-size:12.5px;
+    text-align:center;padding:20px;z-index:3;
+  }
+  .waiting-overlay[hidden]{display:none;}
+  .output-badge{
+    position:absolute;top:10px;left:10px;
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+    background:rgba(10,10,14,.8);border:1px solid var(--border-bright);color:var(--accent-2);
+    padding:3px 9px;border-radius:4px;z-index:4;
+  }
+  .fullscreen-exit-btn{
+    position:absolute;top:10px;right:10px;z-index:5;
+    display:flex;align-items:center;justify-content:center;
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(10,10,14,.7);border:1px solid var(--border-bright);color:var(--text);
+    font-size:16px;line-height:1;cursor:pointer;
+  }
+  .fullscreen-exit-btn:hover{background:rgba(10,10,14,.9);border-color:var(--accent-2);}
+  .fullscreen-exit-btn[hidden]{display:none;}
+  .stage-wrap{
+    position:relative;
+    width:100%;
+    aspect-ratio:16/9;
+    background:#000;
+    touch-action:none;
+  }
+  #stage{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    display:block;
+  }
+  #stage:fullscreen{width:100vw;height:100vh;object-fit:contain;background:#000;}
+  #nudgeLayer{position:absolute;inset:0;display:none;}
+  #nudgeLayer.active{display:block;}
+  .nudge-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  #calibLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;}
+  #calibLayer[hidden]{display:none;}
+  #calibLayer .calib-grid{stroke:rgba(242,169,60,.55);stroke-width:.25;}
+  #calibLayer .calib-cross{stroke:#45d4e0;stroke-width:.4;}
+  #calibLayer .calib-label{font-family:var(--font-mono);font-size:2.6px;fill:#45d4e0;}
+  .qf-mask-layer{position:absolute;inset:0;}
+  .qf-mask-layer[hidden]{display:none;}
+  /* Floats on top of #stageWrap itself (not .stage-foot below it) so it's
+     still reachable once the Fullscreen API makes #stageWrap the only
+     thing rendered on screen — everything outside it, including the
+     normal stage-foot toolbar, stops being clickable while fullscreen. */
+  .qf-float-btn{position:absolute;left:50%;transform:translateX(-50%);z-index:6;}
+  .qf-float-btn.qf-float-top{top:14px;}
+  .qf-float-btn.qf-float-bottom{bottom:14px;}
+  .qf-float-btn[hidden]{display:none;}
+  .handle{
+    position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;
+    border-radius:50%;background:var(--accent);border:2px solid #fff;
+    box-shadow:0 0 0 1px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.5);
+    cursor:grab;touch-action:none;
+  }
+  .handle:active{cursor:grabbing;background:var(--accent-2);}
+
+  .stage-foot{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:10px 12px;border-top:1px solid var(--border);
+  }
+  .stage-foot .spacer{flex:1;}
+
+  /* ---------- Zone deck (channel strip) ---------- */
+  .deck-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .deck-head h2{font-size:20px;letter-spacing:0.01em;}
+  .deck-head .sub{font-family:var(--font-mono);font-size:11px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.06em;}
+  .deck{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    padding:4px 2px 10px;
+    scroll-snap-type:x proximity;
+  }
+  .zone-card{
+    flex:0 0 218px;
+    scroll-snap-align:start;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .zone-card.selected{border-color:var(--accent-2);}
+  .zone-thumb{
+    position:relative;
+    aspect-ratio:16/9;
+    background:#000;
+    overflow:hidden;
+  }
+  .zone-thumb canvas{width:100%;height:100%;display:block;}
+  .zone-thumb .touch{
+    position:absolute;top:6px;right:6px;
+    width:28px;height:28px;border-radius:50%;
+    background:rgba(10,10,14,.72);border:1px solid var(--border-bright);
+    display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;
+  }
+  .zone-thumb .touch:disabled{opacity:.35;cursor:not-allowed;}
+  .zone-thumb .style-tag{
+    position:absolute;left:6px;bottom:6px;
+    font-family:var(--font-mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;
+    background:rgba(10,10,14,.72);border:1px solid var(--border-bright);
+    padding:2px 6px;border-radius:3px;color:var(--text-dim);
+  }
+  .zone-body{padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;}
+  .zone-name{
+    font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:0.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .mode-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;}
+  .mode-btn{
+    padding:7px 0;border-radius:4px;border:1px solid var(--border-bright);
+    background:var(--surface-3);color:var(--text-dim);font-size:11.5px;font-weight:600;
+    letter-spacing:0.04em;text-transform:uppercase;cursor:pointer;
+  }
+  .mode-btn[data-mode="focus"].active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .mode-btn[data-mode="cutout"].active{background:var(--accent-2);border-color:var(--accent-2);color:var(--accent-2-ink);}
+  .mode-btn[data-mode="mute"].active{background:var(--danger);border-color:var(--danger);color:var(--danger-ink);}
+  .zone-actions{display:flex;gap:6px;}
+  .zone-actions .btn{flex:1;justify-content:center;}
+  .add-zone{
+    flex:0 0 128px;
+    border:1px dashed var(--border-bright);
+    border-radius:8px;
+    background:transparent;
+    color:var(--text-faint);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    cursor:pointer;font-size:12px;font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.05em;
+  }
+  .add-zone:hover{border-color:var(--accent-2);color:var(--accent-2);}
+
+  /* ---------- Inspector ---------- */
+  .inspector{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    display:flex;flex-direction:column;
+    min-height:420px;
+  }
+  .tabs, .subtabs{
+    display:flex;
+    border-bottom:1px solid var(--border);
+    overflow-x:auto;
+  }
+  .tab, .subtab{
+    padding:10px 12px;
+    font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;
+    color:var(--text-faint);background:transparent;border:none;border-bottom:2px solid transparent;
+    cursor:pointer;white-space:nowrap;
+  }
+  .tab.active, .subtab.active{color:var(--text);border-bottom-color:var(--accent);}
+  /* Sub-tabs sit one level in, under the "Advanced" tab — slightly smaller
+     and dimmer than the top-level tabs so the nesting reads at a glance. */
+  .subtabs{border-bottom-color:var(--border-bright);margin:0 -14px 2px;padding:0 14px;}
+  .subtab{padding:8px 10px;font-size:11px;}
+  .tab-panel, .subtab-panel{padding:14px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .tab-panel[hidden], .subtab-panel[hidden]{display:none;}
+  .subtab-panel{padding:14px 0 0;}
+  .field-label{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  .hint{font-size:12.5px;color:var(--text-dim);line-height:1.5;}
+  .photo-drop{
+    border:1px dashed var(--border-bright);border-radius:6px;
+    padding:16px;text-align:center;color:var(--text-faint);font-size:12.5px;
+  }
+  .photo-frame{
+    position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden;border:1px solid var(--border);
+  }
+  .photo-frame img{width:100%;height:100%;object-fit:fill;display:block;}
+  .photo-frame svg{position:absolute;inset:0;width:100%;height:100%;}
+  /* ---------- Rectangle crop tool (standard photo-crop UX) ---------- */
+  .crop-mode-row{display:flex;gap:8px;margin-bottom:8px;}
+  .crop-mode-row .btn.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .crop-box{
+    position:absolute;border:2px solid var(--accent);
+    /* the box-shadow spread trick: a huge shadow the size of the whole
+       viewport, clipped by the frame's own overflow:hidden, dims
+       everything OUTSIDE the box without any clip-path/SVG-mask math. */
+    box-shadow:0 0 0 9999px rgba(0,0,0,.55);
+    touch-action:none;cursor:move;
+  }
+  .crop-handle{
+    position:absolute;width:22px;height:22px;margin:-11px;
+    background:var(--accent);border:2px solid var(--accent-ink);border-radius:50%;
+    touch-action:none;z-index:2;
+  }
+  .crop-handle.nw{top:0;left:0;cursor:nwse-resize;}
+  .crop-handle.ne{top:0;left:100%;cursor:nesw-resize;}
+  .crop-handle.se{top:100%;left:100%;cursor:nwse-resize;}
+  .crop-handle.sw{top:100%;left:0;cursor:nesw-resize;}
+  .row{display:flex;gap:8px;flex-wrap:wrap;}
+  select, input[type=text]{
+    background:var(--surface-3);border:1px solid var(--border-bright);border-radius:5px;
+    color:var(--text);padding:8px 10px;font-family:var(--font-body);font-size:13px;
+  }
+  .code-box{
+    width:100%;background:var(--surface-3);border:1px solid var(--border-bright);border-radius:5px;
+    color:var(--accent-2);padding:8px 10px;font-family:var(--font-mono);font-size:11.5px;
+    resize:vertical;word-break:break-all;
+  }
+  input[type=text]{width:100%;}
+  .swatch-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .swatch{
+    aspect-ratio:1;border-radius:6px;border:2px solid var(--border-bright);cursor:pointer;
+    display:flex;align-items:flex-end;padding:5px;
+    font-family:var(--font-mono);font-size:9.5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);
+    text-transform:uppercase;letter-spacing:.03em;
+  }
+  .swatch.active{border-color:#fff;}
+  .swatch.pulse{background:radial-gradient(circle at 40% 35%,#ffd48a,#f2a93c 60%,#7a4d0f);}
+  .swatch.plasma{background:conic-gradient(from 200deg,#f2a93c,#45d4e0,#8a5cf6,#f2a93c);}
+  .swatch.scan{background:repeating-linear-gradient(0deg,#12323a 0 3px,#1c4650 3px 6px);}
+  .swatch.chroma{background:linear-gradient(120deg,#f2a93c,#45d4e0,#8a5cf6);}
+  .swatch.sweep{background:linear-gradient(100deg,#0a1f24 0%,#0a1f24 38%,#45d4e0 50%,#0a1f24 62%,#0a1f24 100%);}
+  .venue-list{display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto;}
+  .venue-row{
+    display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--border);
+    border-radius:5px;background:var(--surface-2);font-size:12.5px;
+  }
+  .venue-row .name{flex:1;font-family:var(--font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  /* ---------- Outputs (multi-projector) ---------- */
+  .output-card{
+    border:1px solid var(--border);border-radius:8px;background:var(--surface-2);
+    padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px;
+  }
+  .output-card.editing{border-color:var(--accent-2);}
+  .output-card-head{display:flex;align-items:center;gap:8px;}
+  .output-name-input{flex:1;font-family:var(--font-display);font-size:15px;font-weight:600;}
+  .output-status{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;
+    padding:3px 7px;border-radius:4px;white-space:nowrap;
+  }
+  .output-status.pending{background:rgba(242,169,60,.15);color:var(--accent);border:1px solid rgba(242,169,60,.35);}
+  .output-status.live{background:rgba(69,212,224,.15);color:var(--accent-2);border:1px solid rgba(69,212,224,.35);}
+  .output-status.none{background:var(--surface-3);color:var(--text-faint);border:1px solid var(--border-bright);}
+  .output-zones{display:flex;flex-wrap:wrap;gap:6px;}
+  .output-zone-chip{
+    display:flex;align-items:center;gap:5px;font-size:12px;
+    background:var(--surface-3);border:1px solid var(--border-bright);border-radius:5px;padding:4px 8px;cursor:pointer;
+  }
+  .output-zone-chip input{margin:0;}
+  .output-card-actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .output-card-actions .btn{flex:1;}
+  .empty-state{color:var(--text-faint);font-size:12.5px;padding:8px 0;}
+  .placeholder-tab{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;color:var(--text-faint);text-align:center;padding:24px 14px;
+  }
+  .placeholder-tab .big{font-family:var(--font-display);font-size:22px;color:var(--text-dim);}
+
+  /* ---------- Gallery ---------- */
+  .gallery-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .gallery-status{
+    font-family:var(--font-mono);font-size:11px;color:var(--text-faint);
+    display:flex;align-items:center;gap:6px;
+  }
+  .gallery-label-input{width:auto;flex:1;min-width:120px;}
+  .gallery-sections{display:flex;flex-direction:column;gap:18px;max-height:520px;overflow-y:auto;padding-right:2px;margin-top:4px;}
+  .gallery-date{
+    position:sticky;top:0;background:var(--surface);
+    font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--text-faint);padding-bottom:6px;border-bottom:1px solid var(--border);
+  }
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px;}
+  .gallery-tile{background:var(--surface-2);border:1px solid var(--border);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;}
+  .gallery-thumb{position:relative;aspect-ratio:1;background:#000;}
+  .gallery-thumb img,.gallery-thumb video{width:100%;height:100%;object-fit:cover;display:block;}
+  .gallery-thumb .kind{
+    position:absolute;left:4px;bottom:4px;font-family:var(--font-mono);font-size:9px;
+    background:rgba(10,10,14,.75);border:1px solid var(--border-bright);padding:1px 5px;border-radius:3px;
+    color:var(--text-dim);text-transform:uppercase;
+  }
+  .gallery-thumb .label{
+    position:absolute;top:4px;left:4px;right:4px;font-size:10px;color:#fff;
+    text-shadow:0 1px 2px rgba(0,0,0,.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .gallery-actions{display:flex;gap:4px;padding:5px;}
+  .gallery-actions button{
+    flex:1;padding:5px 2px;font-size:10px;border-radius:4px;border:1px solid var(--border-bright);
+    background:var(--surface-3);color:var(--text-dim);cursor:pointer;font-family:var(--font-body);
+  }
+  .gallery-actions button:hover{border-color:var(--accent-2);color:var(--text);}
+  .gallery-actions button.danger:hover{border-color:var(--danger);color:var(--danger);}
+  .gallery-empty{color:var(--text-faint);font-size:12.5px;padding:16px 0;text-align:center;}
+
+  footer{
+    text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--text-faint);
+    padding:6px 0 2px;
+  }
+  footer a{color:var(--text-dim);}
+
+  .toast-host{
+    position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);
+    display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:50;
+  }
+  .toast{
+    background:var(--surface-3);border:1px solid var(--border-bright);color:var(--text);
+    padding:9px 14px;border-radius:6px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.45);
+    animation:toast-in .18s ease-out;
+  }
+  @keyframes toast-in{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+</style>
+
+<div id="app">
+
+  <div class="statusbar">
+    <div class="wordmark">
+      <span class="mark">PROJECT<em>:</em></span>
+      <span class="tag">Projection Console</span>
+    </div>
+    <div class="readout"><span class="dot idle" id="micDot"></span><span id="micReadout">Mic off</span></div>
+    <div class="readout"><span id="resReadout">1280×720</span></div>
+    <a class="btn" href="https://claude.ai/code/artifact/bc148873-167f-4abe-9d8f-df5a4981a7ce" target="_blank" rel="noopener" style="text-decoration:none">📖 Guide</a>
+    <button class="btn" id="micToggleBtn" type="button" title="Toggle microphone for audio-reactive visuals">🎙️ Enable Mic</button>
+    <button class="btn" id="lockToggleBtn" type="button" title="Freeze crop, warp corners and zone shapes so nothing shifts by accident — modes, style, color and Push stay live">🔒 Lock Layout</button>
+    <button class="btn primary" id="fullscreenBtn" type="button">⛶ Fullscreen Stage</button>
+    <button class="btn" id="outputWinBtn" type="button">↗ Open Output Window</button>
+  </div>
+
+  <div class="workspace">
+
+    <div class="stage-panel">
+      <div class="stage-panel-head">
+        <span><span class="draft-badge">DRAFT</span> Editing: <span id="editingOutputName">Projector 1</span></span>
+        <span id="stageStatus">3 zones · warp off</span>
+      </div>
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="stage" width="1280" height="720"></canvas>
+        <div id="nudgeLayer">
+          <svg class="nudge-line" id="nudgeSvg"></svg>
+        </div>
+        <svg id="calibLayer" viewBox="0 0 100 100" preserveAspectRatio="none" hidden></svg>
+        <div id="quickMaskLayer" class="qf-mask-layer" hidden>
+          <div id="qfCropBox" class="crop-box">
+            <div class="crop-handle nw" data-corner="nw"></div>
+            <div class="crop-handle ne" data-corner="ne"></div>
+            <div class="crop-handle se" data-corner="se"></div>
+            <div class="crop-handle sw" data-corner="sw"></div>
+          </div>
+        </div>
+        <button id="qfMaskDoneBtn" class="btn primary small qf-float-btn qf-float-bottom" type="button" hidden>✓ Done Masking</button>
+        <button id="qfMaskToggleBtn" class="btn small qf-float-btn qf-float-top" type="button">✂️ Mask Shape</button>
+        <div id="waitingOverlay" class="waiting-overlay" hidden>
+          <div class="waiting-text">Waiting for a Push from the control window…</div>
+        </div>
+        <div id="outputBadge" class="output-badge" hidden></div>
+        <button id="fullscreenExitBtn" class="fullscreen-exit-btn" type="button" hidden title="Exit fullscreen">✕</button>
+      </div>
+      <div class="stage-foot">
+        <button class="btn small" id="nudgeToggleBtn" type="button">📐 Nudge Corners</button>
+        <button class="btn small" id="calibToggleBtn" type="button">🎯 Calibration Grid</button>
+        <button class="btn primary small" id="pushBtn" type="button">📡 Push to Projector</button>
+        <span class="spacer"></span>
+        <span class="hint" id="stageHint">This draft isn't on the wall — open an Output Window and Push when it's ready.</span>
+      </div>
+    </div>
+
+    <div class="inspector">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="quickfit" type="button">Quick Fit</button>
+        <button class="tab" data-tab="advanced" type="button">Advanced</button>
+      </div>
+
+      <div class="tab-panel" data-panel="quickfit">
+        <div class="field-label">Quick Fit</div>
+        <p class="hint">The fastest way to get something on the wall — no canvas photo, no setup. Point your projector, then:</p>
+        <div class="row">
+          <button class="btn primary" id="qfFullscreenBtn" type="button">⛶ 1. Fullscreen &amp; Fit Corners</button>
+        </div>
+        <p class="hint">Fills your screen with the Stage and drops in draggable amber corner handles right away — drag them to square the image to the real wall.</p>
+        <p class="hint"><b>2. Mask the shape.</b> Tap <b>✂️ Mask Shape</b> right on the Stage image above and drag directly on it to fit a window, doorway, or pillar — the same button stays put even in fullscreen. Tap <b>✓ Done Masking</b> when it looks right.</p>
+        <div class="field-label" style="margin-top:6px">3. Pick a look</div>
+        <div class="swatch-grid" id="qfSwatchGrid"></div>
+        <p class="hint">That's it — you're projecting. Multiple zones, multiple projectors, saved venues, and a reference photo for precise cropping live in <b>Advanced</b>, for when one shape and one projector isn't enough.</p>
+      </div>
+
+      <div class="tab-panel" data-panel="advanced" hidden>
+        <div class="subtabs" role="tablist">
+          <button class="subtab active" data-subtab="photo" type="button">Canvas Photo</button>
+          <button class="subtab" data-subtab="highlight" type="button">Highlight Target</button>
+          <button class="subtab" data-subtab="style" type="button">Visual Style</button>
+          <button class="subtab" data-subtab="outputs" type="button">Outputs</button>
+          <button class="subtab" data-subtab="nudge" type="button">Nudge Corners</button>
+          <button class="subtab" data-subtab="venues" type="button">Venues</button>
+          <button class="subtab" data-subtab="gallery" type="button">Gallery</button>
+          <button class="subtab" data-subtab="devices" type="button">Devices</button>
+        </div>
+
+        <div class="subtab-panel" data-subpanel="photo">
+          <div class="field-label">Load Canvas Photo</div>
+          <p class="hint">A photo of the physical surface you're projecting onto — picture frame, pillar, whatever the Zone Decks below are meant to sit on. Used as the reference for Highlight Target.</p>
+          <input type="file" id="photoInput" accept="image/*" style="display:none">
+          <button class="btn primary" id="photoPickBtn" type="button">🖼️ Choose Photo</button>
+          <div id="photoPreviewWrap" style="display:none">
+            <div class="photo-frame"><img id="photoPreviewImg" alt="Loaded canvas photo"></div>
+          </div>
+        </div>
+
+        <div class="subtab-panel" data-subpanel="highlight" hidden>
+          <div id="highlightBody"></div>
+        </div>
+
+        <div class="subtab-panel" data-subpanel="style" hidden>
+          <div id="styleBody"></div>
+        </div>
+
+        <div class="subtab-panel" data-subpanel="outputs" hidden>
+          <div class="field-label">Projector Outputs</div>
+          <p class="hint">Add one output per physical projector. Leave a projector's zones unchecked below to show everything (the same image on every projector); check specific zones to give that projector its own subset instead — a wall wash on one, a pillar on another.</p>
+          <div id="outputsList"></div>
+          <button class="btn small" id="addOutputBtn" type="button">＋ Add Projector</button>
+        </div>
+
+        <div class="subtab-panel" data-subpanel="nudge" hidden>
+          <div class="field-label">Corner points — <span id="nudgeOutputName">Projector 1</span></div>
+          <div class="row">
+            <select id="warpCountSelect">
+              <option value="4">4 points</option>
+              <option value="9">9 points</option>
+            </select>
+            <button class="btn small" id="warpResetBtn" type="button">Reset</button>
+          </div>
+          <p class="hint">Drag the amber handles directly on the Stage to correct keystoning if the projector shifts. Corrections blend in smoothly from each dragged point — you don't need to touch every handle. Switch which projector you're nudging from the Outputs tab.</p>
+          <div class="field-label">Max correction</div>
+          <div class="readout" id="warpReadout" style="font-size:13px">0.000</div>
+        </div>
+
+        <div class="subtab-panel" data-subpanel="venues" hidden>
+          <div class="field-label">Venue name</div>
+          <input type="text" id="venueNameInput" placeholder="e.g. Riverside Gala">
+          <div class="row">
+            <button class="btn primary small" id="venueSaveBtn" type="button">💾 Save Venue</button>
+          </div>
+          <div class="field-label" style="margin-top:6px">Saved on this device</div>
+          <div class="venue-list" id="venueList"></div>
+          <p class="hint">Venues save to this browser only — there's no cloud sync or file export in this build, so saving on one phone won't show up on another device.</p>
+        </div>
+
+        <div class="subtab-panel" data-subpanel="gallery" hidden>
+          <div class="field-label">Gallery</div>
+          <p class="hint">Every photo and video you add here syncs to your account — upload from your phone, use it on your laptop a minute later.</p>
+          <input type="file" id="galleryInput" accept="image/*,video/*" style="display:none">
+          <div class="gallery-toolbar">
+            <button class="btn primary small" id="galleryAddBtn" type="button" disabled>＋ Add to Gallery</button>
+            <input type="text" class="gallery-label-input" id="galleryLabelInput" placeholder="Label (optional)">
+            <span class="gallery-status" id="galleryStatus"><span class="dot idle"></span>Connecting…</span>
+          </div>
+          <div class="gallery-sections" id="gallerySections"><div class="gallery-empty">Connecting to your gallery…</div></div>
+        </div>
+
+        <div class="subtab-panel" data-subpanel="devices" hidden>
+          <div id="devicesUnsupported" hidden>
+            <div class="field-label">Device sync isn't available here</div>
+            <p class="hint">This connects your devices through the same synced storage your Gallery uses. It needs the published Project link opened directly — not a file downloaded to this device, and not opened inside another app's built-in browser (Messages, Gmail, Drive). Everything else here still works fine without it.</p>
+          </div>
+          <div id="devicesRoleNone">
+            <div class="field-label">Your name for this device</div>
+            <input type="text" id="deviceNameInput" placeholder="e.g. My Phone">
+            <div class="field-label" style="margin-top:14px">Connect Another Device</div>
+            <p class="hint">Every device signed into the same account, with this same Project open, finds the others automatically — nothing to copy or type.</p>
+            <div class="row"><button class="btn primary small" id="becomeHubBtn" type="button">☁️ Share This Device's Draft</button></div>
+            <p class="hint">Makes this device the Hub — the one holding the real show your other devices follow.</p>
+            <div class="field-label" style="margin-top:14px">Or connect to one already sharing</div>
+            <div id="hubDetectedRow"></div>
+            <p class="hint" id="noHubText">No device is sharing right now.</p>
+          </div>
+
+          <div id="devicesRoleHub" hidden>
+            <div class="field-label">This device is the Hub — <span id="hubDeviceNameLabel"></span></div>
+            <p class="hint">Your other devices see this automatically. Nothing to invite or share.</p>
+            <div class="row"><button class="btn small ghost" id="stopHubBtn" type="button">Stop Sharing</button></div>
+            <div class="field-label" style="margin-top:14px">Connected devices</div>
+            <div id="peerList"></div>
+          </div>
+
+          <div id="devicesRolePeer" hidden>
+            <div class="field-label">Connected to <span id="peerHubNameLabel"></span></div>
+            <div class="gallery-status" id="peerStatusLine" style="margin-bottom:10px"></div>
+            <div class="row"><button class="btn small ghost" id="leaveHubBtn" type="button">Disconnect</button></div>
+            <div id="peerOutputActive" hidden>
+              <p class="hint" id="peerOutputActiveText"></p>
+              <div class="row"><button class="btn small" id="exitOutputBtn" type="button">↩ Back to Remote Control</button></div>
+            </div>
+            <div id="peerRemotePanel" hidden>
+              <div class="field-label">Zones</div>
+              <div id="remoteZoneList"></div>
+              <div class="field-label" style="margin-top:10px">Projectors</div>
+              <div id="remoteOutputList"></div>
+            </div>
+            <p class="hint" id="peerWaitingText">Waiting for the hub to share its setup…</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="deck-head">
+      <h2>Zone Decks</h2>
+      <span class="sub" id="deckSub">Focus · Cutout · Mute</span>
+    </div>
+    <div class="deck" id="deck"></div>
+  </div>
+
+  <footer>Project runs entirely in this browser tab — Windows, Android, iPhone. Add it to your Home Screen from your browser's share menu for one-tap access.</footer>
+</div>
+
+<div class="toast-host" id="toastHost"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================== Constants ============================== */
+const STAGE_W = 1280, STAGE_H = 720;
+const GRID_N = 17;
+const CANON4 = [[0,0],[1,0],[0,1],[1,1]];
+const CANON9 = [[0,0],[0.5,0],[1,0],[0,0.5],[0.5,0.5],[1,0.5],[0,1],[0.5,1],[1,1]];
+const STYLES = [
+  {id:'black',  label:'Black'},
+  {id:'pulse',  label:'Pulse'},
+  {id:'plasma', label:'Plasma'},
+  {id:'scan',   label:'Scanlines'},
+  {id:'chroma', label:'Chroma Drift'},
+  {id:'sweep',  label:'Scan Sweep'},
+];
+const MODES = ['focus','cutout','mute'];
+// True on a phone/tablet driven by touch rather than a mouse — used to
+// steer the popup-window Output workflow (a desktop multi-monitor idea
+// that doesn't map to a single touchscreen) toward Fullscreen Stage and
+// the Devices tab instead.
+const isTouchPrimary = matchMedia('(pointer:coarse)').matches;
+
+let zoneSeq = 0;
+function makeZone(name, poly, style, color){
+  zoneSeq++;
+  return {
+    id:'z'+zoneSeq, name, mode:'focus',
+    poly, style, color,
+    mediaEl:null, mediaType:null,
+    // mediaSource is what actually gets pushed to an Output — a stable,
+    // cross-window reference. A direct file upload without the `assets`
+    // capability available only ever has a window-local blob: URL, which
+    // an Output popup (a different window/document) cannot resolve, so
+    // mediaSource stays null in that case and Push warns instead of
+    // silently sending a zone nothing will render.
+    mediaSource:null, // {assetId, contentType, mediaType} | null
+    colorCorrection:[1,1,1],
+    edgeGlow:false,     // Feature 4: neon edge boost, per zone
+    revealStart:null,   // Feature 2b: performance.now() timestamp while a reveal wipe is playing, else null
+    maskDirty:true, maskTex:null, contentTex:null,
+  };
+}
+
+let outputSeq = 0;
+function makeOutput(name){
+  outputSeq++;
+  return {
+    id:'o'+outputSeq,
+    name,
+    // null = every zone (same image on this projector as everywhere
+    // else); an array of zone ids = only those zones (a different image
+    // per projector, for covering separate surfaces at the same event).
+    zoneIds:null,
+    warp:{ count:4, points:CANON4.map(p=>p.slice()) },
+    // The last snapshot actually pushed to this output's window(s) — what
+    // the projector is really showing. null until the first Push: an
+    // Output window opens to a "waiting" placeholder, never to whatever
+    // the operator happens to be mid-edit on in the draft Stage.
+    live:null,
+  };
+}
+
+const state = {
+  zones:[
+    makeZone('Wall Deck',          [[0,0],[1,0],[1,1],[0,1]],                 'black', [0.95,0.68,0.24]),
+    makeZone('Picture Frame Deck', [[0.30,0.20],[0.62,0.20],[0.62,0.55],[0.30,0.55]], 'black', [0.27,0.83,0.88]),
+    makeZone('Pillar Deck',        [[0.72,0.10],[0.86,0.10],[0.86,0.92],[0.72,0.92]], 'black', [0.27,0.83,0.88]),
+  ],
+  outputs:[ makeOutput('Projector 1') ],
+  editingOutputId:null,   // which output's warp the draft Stage + Nudge Corners currently show
+  canvasPhoto:null,       // {img, w, h}
+  audio:{ enabled:false, ctx:null, analyser:null, data:null, bass:0, mids:0, treble:0 },
+  activeZoneId:null,
+  nudgeActive:false,
+  calibActive:false,
+  locked:false,
+  bc:null,
+};
+state.activeZoneId = state.zones[0].id;
+state.editingOutputId = state.outputs[0].id;
+
+function activeZone(){ return state.zones.find(z=>z.id===state.activeZoneId) || null; }
+function getOutput(id){ return state.outputs.find(o=>o.id===id) || null; }
+function editingOutput(){ return getOutput(state.editingOutputId) || state.outputs[0]; }
+function outputZoneList(output){
+  return output.zoneIds ? state.zones.filter(z=>output.zoneIds.includes(z.id)) : state.zones;
+}
+function zoneById(id){ return state.zones.find(z=>z.id===id) || null; }
+
+/* ============================== Toasts ============================== */
+function toast(msg){
+  const host = document.getElementById('toastHost');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  host.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transition='opacity .25s'; setTimeout(()=>el.remove(),250); }, 2400);
+}
+
+// Wraps a promise (a network upload, most commonly) so a stalled
+// connection surfaces as a clear failure instead of leaving whatever
+// triggered it looking permanently stuck with no explanation.
+function withTimeout(promise, ms, timeoutMessage){
+  return Promise.race([
+    promise,
+    new Promise((_, reject)=> setTimeout(()=> reject(new Error(timeoutMessage)), ms)),
+  ]);
+}
+
+// Immediate visible feedback the moment a button is tapped — disabled +
+// relabeled — instead of a click that looks like nothing happened while
+// an async step runs in the background. Returns a restore function; safe
+// to call on a null element.
+function setBtnBusy(btn, busyLabel){
+  if (!btn) return ()=>{};
+  const original = btn.textContent;
+  const wasDisabled = btn.disabled;
+  btn.disabled = true;
+  btn.textContent = busyLabel;
+  return ()=>{ btn.disabled = wasDisabled; btn.textContent = original; };
+}
+
+/* ============================== WebGL setup ============================== */
+const canvas = document.getElementById('stage');
+const gl = canvas.getContext('webgl2', {antialias:true, premultipliedAlpha:false});
+if (!gl){
+  toast('This browser lacks WebGL2 — Project needs a modern browser (Safari 15+, Chrome, Edge).');
+}
+
+function compileShader(type, src){
+  const sh = gl.createShader(type);
+  gl.shaderSource(sh, src);
+  gl.compileShader(sh);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)){
+    console.error('Shader compile error:', gl.getShaderInfoLog(sh));
+  }
+  return sh;
+}
+function linkProgram(vsSrc, fsSrc){
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vsSrc));
+  gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fsSrc));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)){
+    console.error('Program link error:', gl.getProgramInfoLog(prog));
+  }
+  return prog;
+}
+
+const QUAD_VERT = `#version 300 es
+layout(location=0) in vec2 a_pos;
+layout(location=1) in vec2 a_uv;
+out vec2 v_uv;
+void main(){ gl_Position = vec4(a_pos,0.0,1.0); v_uv = a_uv; }`;
+
+// Mirrors render_engine/shaders/mesh_warp.frag's composite logic (mask
+// multiply per mode, color correction gain, bass/mids/treble pulse), with
+// a handful of procedural Visual Styles standing in for a Media upload.
+const COMPOSITE_FRAG = `#version 300 es
+precision highp float;
+in vec2 v_uv;
+out vec4 outColor;
+uniform sampler2D u_content;
+uniform sampler2D u_mask;
+uniform bool u_hasContent;
+uniform int u_styleMode;   // 0 pulse, 1 plasma, 2 scan, 3 chroma, 4 black, 5 sweep
+uniform int u_mode;        // 0 focus, 1 cutout, 2 mute
+uniform vec3 u_styleColor;
+uniform vec3 u_colorCorrection;
+uniform float u_time;
+uniform float u_bass;
+uniform float u_mids;
+uniform float u_treble;
+uniform bool u_edgeGlow;   // Feature 4: neon edge — cheap single-pass boundary highlight
+uniform vec3 u_glowColor;
+uniform float u_reveal;    // Feature 2b: one-shot reveal wipe, -1 = not revealing, else 0..1 progress
+
+vec3 plasmaColor(vec2 uv, float t){
+  float v = sin(uv.x*10.0+t) + sin(uv.y*10.0-t) + sin((uv.x+uv.y)*10.0+t*1.3) + sin(distance(uv,vec2(0.5))*14.0 - t*2.0);
+  v *= 0.25;
+  return 0.5 + 0.5*cos(6.28318*(v + vec3(0.0,0.33,0.67)));
+}
+vec3 scanColor(vec2 uv, float t){
+  float s = sin((uv.y*160.0) - t*20.0)*0.5+0.5;
+  vec3 base = mix(vec3(0.03,0.05,0.06), vec3(0.20,0.85,0.90), s);
+  float flick = 0.88 + 0.12*sin(t*37.0);
+  return base*flick;
+}
+vec3 chromaColor(vec2 uv, float t){
+  float h = fract(uv.x*0.6 + uv.y*0.4 + t*0.06);
+  return 0.5 + 0.5*cos(6.28318*(h + vec3(0.0,0.33,0.67)));
+}
+// Feature 1/2: a traveling diagonal band — a laser-sweep look that doubles
+// as a spatial alignment check (you can watch it cross the real surface)
+// and, via u_reveal below, a one-shot reveal transition.
+vec3 sweepColor(vec2 uv, float t){
+  float diag = (uv.x + uv.y) * 0.5;
+  float pos = fract(t * 0.2);
+  float d = abs(diag - pos);
+  d = min(d, 1.0 - d);
+  float band = smoothstep(0.05, 0.0, d);
+  vec3 base = vec3(0.02, 0.03, 0.04);
+  vec3 bandColor = vec3(0.35, 0.95, 1.0);
+  return base + bandColor * band;
+}
+// Boundary highlight from a binary mask: average a small ring of samples
+// around this pixel — it's ~0 deep inside or outside the shape and peaks
+// right on the edge, no separate blur pass or FBO needed.
+float edgeGlowFactor(vec2 uv){
+  vec2 offsets[8] = vec2[8](
+    vec2(1.0,0.0), vec2(-1.0,0.0), vec2(0.0,1.0), vec2(0.0,-1.0),
+    vec2(0.7071,0.7071), vec2(-0.7071,0.7071), vec2(0.7071,-0.7071), vec2(-0.7071,-0.7071)
+  );
+  float radius = 0.012;
+  float sum = 0.0;
+  for (int i=0;i<8;i++){
+    sum += texture(u_mask, uv + offsets[i]*radius).r;
+  }
+  float avg = sum / 8.0;
+  return clamp(4.0 * avg * (1.0 - avg), 0.0, 1.0);
+}
+vec3 saturateBoost(vec3 c, float amt){
+  float l = dot(c, vec3(0.299, 0.587, 0.114));
+  return mix(vec3(l), c, 1.0 + amt);
+}
+
+void main(){
+  vec3 color; float srcAlpha = 1.0;
+  if (u_hasContent){
+    vec4 c = texture(u_content, v_uv);
+    color = c.rgb; srcAlpha = c.a;
+  } else if (u_styleMode == 0){
+    float pulse = 0.55 + 0.45*sin(u_time*3.0 + u_bass*6.0);
+    color = u_styleColor * (0.55 + u_bass*0.9) * pulse;
+  } else if (u_styleMode == 1){
+    color = plasmaColor(v_uv, u_time*(0.55+u_mids*1.6));
+  } else if (u_styleMode == 2){
+    color = scanColor(v_uv, u_time*(0.5+u_treble*2.2));
+  } else if (u_styleMode == 3){
+    color = chromaColor(v_uv, u_time*(0.4+u_mids*1.0));
+  } else if (u_styleMode == 4){
+    color = vec3(0.0); // Black — a deliberately blank zone, not an unfinished-looking placeholder
+  } else {
+    color = sweepColor(v_uv, u_time);
+  }
+
+  // Feature 2b: reveal wipe overrides whatever's about to be shown, growing
+  // a window onto the real content/style from one corner while a bright
+  // sweep line marks the current edge of the reveal.
+  if (u_reveal >= 0.0){
+    float wipeLine = (v_uv.x + v_uv.y) * 0.5;
+    float edge = u_reveal * 1.3 - 0.15;
+    float revealed = 1.0 - smoothstep(edge - 0.05, edge + 0.05, wipeLine);
+    float sweepBand = smoothstep(0.03, 0.0, abs(wipeLine - edge));
+    color = mix(sweepColor(v_uv, u_time), color, revealed) + sweepBand * vec3(1.0);
+  }
+
+  float rawMask = texture(u_mask, v_uv).r;
+  float effMask = (u_mode==0) ? rawMask : (u_mode==1 ? (1.0-rawMask) : 0.0);
+
+  vec3 corrected = clamp(color * u_colorCorrection, 0.0, 1.0);
+  if (u_edgeGlow) corrected = saturateBoost(corrected, 0.6) * 1.15;
+  float pulseGain = 1.0 + u_bass*0.35;
+  vec3 reactive = corrected * pulseGain;
+  reactive += vec3(u_treble*0.05, u_mids*0.02, 0.0);
+
+  if (u_edgeGlow && u_mode != 2){ // Mute stays fully dark — the glow shouldn't leak through it
+    float glow = edgeGlowFactor(v_uv);
+    reactive += u_glowColor * glow * 1.6;
+    effMask = max(effMask, glow * 0.9); // the glow ring should read even right at the mask boundary
+  }
+
+  outColor = vec4(reactive, srcAlpha * effMask);
+}`;
+
+const WARP_FRAG = `#version 300 es
+precision highp float;
+in vec2 v_uv;
+out vec4 outColor;
+uniform sampler2D u_tex;
+void main(){ outColor = texture(u_tex, v_uv); }`;
+
+const compositeProg = linkProgram(QUAD_VERT, COMPOSITE_FRAG);
+const warpProg = linkProgram(QUAD_VERT, WARP_FRAG);
+
+// Static fullscreen quad used for every zone's composite draw.
+const quadVAO = gl.createVertexArray();
+gl.bindVertexArray(quadVAO);
+const quadVBO = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, quadVBO);
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+  -1,-1, 0,1,   1,-1, 1,1,   -1,1, 0,0,
+  -1,1, 0,0,    1,-1, 1,1,    1,1, 1,0,
+]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
+gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+
+// Warp grid: rebuilt on the CPU whenever Nudge Corners handles move.
+const warpVAO = gl.createVertexArray();
+gl.bindVertexArray(warpVAO);
+const warpVBO = gl.createBuffer();
+const warpIBO = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, warpVBO);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
+gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+let warpIndexCount = 0;
+
+function idw(u, v, points, canon){
+  let sumW=0, dx=0, dy=0;
+  for (let i=0;i<points.length;i++){
+    const ddx = u-canon[i][0], ddy = v-canon[i][1];
+    const d2 = ddx*ddx+ddy*ddy;
+    if (d2 < 1e-8){ return {dx: points[i][0]-canon[i][0], dy: points[i][1]-canon[i][1]}; }
+    const w = 1/(d2*d2);
+    sumW += w; dx += w*(points[i][0]-canon[i][0]); dy += w*(points[i][1]-canon[i][1]);
+  }
+  return {dx:dx/sumW, dy:dy/sumW};
+}
+
+let maxDisplacement = 0;
+// `warp` is an explicit {count, points} argument (an output's own warp, or
+// null) rather than a global — this window might be rendering the draft
+// Stage (the editing output's warp) or an Output popup (whatever warp its
+// last Push carried), and those are never the same object.
+function rebuildWarpGrid(warp){
+  if (!warp){ warpIndexCount = 0; return; }
+  const canon = warp.count===4 ? CANON4 : CANON9;
+  const pts = warp.points;
+  const verts = new Float32Array(GRID_N*GRID_N*4);
+  maxDisplacement = 0;
+  let k=0;
+  for (let j=0;j<GRID_N;j++){
+    for (let i=0;i<GRID_N;i++){
+      const u = i/(GRID_N-1), v = j/(GRID_N-1);
+      const d = idw(u,v,pts,canon);
+      maxDisplacement = Math.max(maxDisplacement, Math.hypot(d.dx,d.dy));
+      const nx = u+d.dx, ny = v+d.dy;
+      verts[k++] = nx*2-1; verts[k++] = 1-ny*2; verts[k++] = u; verts[k++] = v;
+    }
+  }
+  const idx = new Uint16Array((GRID_N-1)*(GRID_N-1)*6);
+  let m=0;
+  for (let j=0;j<GRID_N-1;j++){
+    for (let i=0;i<GRID_N-1;i++){
+      const a=j*GRID_N+i, b=a+1, c=a+GRID_N, d2=c+1;
+      idx[m++]=a; idx[m++]=c; idx[m++]=b;
+      idx[m++]=b; idx[m++]=c; idx[m++]=d2;
+    }
+  }
+  warpIndexCount = idx.length;
+  gl.bindBuffer(gl.ARRAY_BUFFER, warpVBO);
+  gl.bufferData(gl.ARRAY_BUFFER, verts, gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, warpIBO);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.DYNAMIC_DRAW);
+  const readout = document.getElementById('warpReadout');
+  if (readout) readout.textContent = maxDisplacement.toFixed(3);
+}
+
+// Composite framebuffer: every zone draws into this, then the warp pass
+// samples it once onto the real canvas — same two-pass shape as
+// render_engine/host/renderer.py's ZoneCompositor + warp stage.
+const compositeTex = gl.createTexture();
+gl.bindTexture(gl.TEXTURE_2D, compositeTex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, STAGE_W, STAGE_H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+const compositeFBO = gl.createFramebuffer();
+gl.bindFramebuffer(gl.FRAMEBUFFER, compositeFBO);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, compositeTex, 0);
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+/* -------- Per-zone GL resources (mask + content textures) -------- */
+const maskCanvas = document.createElement('canvas');
+maskCanvas.width = 256; maskCanvas.height = 144;
+const maskCtx = maskCanvas.getContext('2d');
+
+function ensureZoneGL(zone){
+  if (!zone.maskTex){
+    zone.maskTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, zone.maskTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+  if (!zone.contentTex){
+    zone.contentTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, zone.contentTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+}
+function rasterizeMask(zone){
+  ensureZoneGL(zone);
+  maskCtx.fillStyle = '#000';
+  maskCtx.fillRect(0,0,maskCanvas.width,maskCanvas.height);
+  if (zone.poly.length >= 3){
+    maskCtx.fillStyle = '#fff';
+    maskCtx.beginPath();
+    zone.poly.forEach(([x,y],i)=>{
+      const px=x*maskCanvas.width, py=y*maskCanvas.height;
+      if (i===0) maskCtx.moveTo(px,py); else maskCtx.lineTo(px,py);
+    });
+    maskCtx.closePath(); maskCtx.fill();
+  } else {
+    maskCtx.fillStyle = '#fff';
+    maskCtx.fillRect(0,0,maskCanvas.width,maskCanvas.height);
+  }
+  gl.bindTexture(gl.TEXTURE_2D, zone.maskTex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, maskCanvas);
+  zone.maskDirty = false;
+}
+
+const styleIndex = {pulse:0, plasma:1, scan:2, chroma:3, black:4, sweep:5};
+const modeIndex = {focus:0, cutout:1, mute:2};
+const cLoc = {
+  u_content: gl.getUniformLocation(compositeProg,'u_content'),
+  u_mask: gl.getUniformLocation(compositeProg,'u_mask'),
+  u_hasContent: gl.getUniformLocation(compositeProg,'u_hasContent'),
+  u_styleMode: gl.getUniformLocation(compositeProg,'u_styleMode'),
+  u_mode: gl.getUniformLocation(compositeProg,'u_mode'),
+  u_styleColor: gl.getUniformLocation(compositeProg,'u_styleColor'),
+  u_colorCorrection: gl.getUniformLocation(compositeProg,'u_colorCorrection'),
+  u_time: gl.getUniformLocation(compositeProg,'u_time'),
+  u_bass: gl.getUniformLocation(compositeProg,'u_bass'),
+  u_mids: gl.getUniformLocation(compositeProg,'u_mids'),
+  u_treble: gl.getUniformLocation(compositeProg,'u_treble'),
+  u_edgeGlow: gl.getUniformLocation(compositeProg,'u_edgeGlow'),
+  u_glowColor: gl.getUniformLocation(compositeProg,'u_glowColor'),
+  u_reveal: gl.getUniformLocation(compositeProg,'u_reveal'),
+};
+const wLoc = { u_tex: gl.getUniformLocation(warpProg,'u_tex') };
+
+// Feature 2b: reveal wipes run ~1.1s then clear themselves — driven off
+// wall-clock time so it plays at the same real-world speed regardless of
+// frame rate, and self-heals if a frame gets skipped.
+const REVEAL_DURATION_MS = 1100;
+function revealProgressFor(zone){
+  if (zone.revealStart == null) return -1;
+  const elapsed = performance.now() - zone.revealStart;
+  if (elapsed >= REVEAL_DURATION_MS + 250){ zone.revealStart = null; return -1; }
+  return Math.min(1, elapsed / REVEAL_DURATION_MS);
+}
+
+function drawZone(zone, t){
+  if (zone.maskDirty) rasterizeMask(zone);
+  gl.useProgram(compositeProg);
+  gl.bindVertexArray(quadVAO);
+
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindTexture(gl.TEXTURE_2D, zone.contentTex);
+  gl.uniform1i(cLoc.u_content, 0);
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, zone.maskTex);
+  gl.uniform1i(cLoc.u_mask, 1);
+
+  gl.uniform1i(cLoc.u_hasContent, zone.mediaEl ? 1 : 0);
+  gl.uniform1i(cLoc.u_styleMode, styleIndex[zone.style] ?? 0);
+  gl.uniform1i(cLoc.u_mode, modeIndex[zone.mode] ?? 0);
+  gl.uniform3fv(cLoc.u_styleColor, zone.color);
+  gl.uniform3fv(cLoc.u_colorCorrection, zone.colorCorrection);
+  gl.uniform1f(cLoc.u_time, t);
+  gl.uniform1f(cLoc.u_bass, state.audio.bass);
+  gl.uniform1f(cLoc.u_mids, state.audio.mids);
+  gl.uniform1f(cLoc.u_treble, state.audio.treble);
+  gl.uniform1i(cLoc.u_edgeGlow, zone.edgeGlow ? 1 : 0);
+  gl.uniform3fv(cLoc.u_glowColor, zone.color);
+  gl.uniform1f(cLoc.u_reveal, revealProgressFor(zone));
+
+  gl.drawArrays(gl.TRIANGLES, 0, 6);
+}
+
+/* ============================== Render loop ============================== */
+// In the control window this is always the live-editing draft (`state.
+// zones`) — the thing the operator is looking at while they work. In an
+// Output popup window (same device, a `?stage=1` window) or a paired
+// device that's chosen to render an Output (a different physical device,
+// connected via synced storage — see the Devices section below) it starts `null`
+// (nothing pushed yet) and only ever becomes the zone list from the most
+// recent Push message.
+let outputZones = null;
+// True once this window/device is showing an Output rather than the
+// draft — set at boot from the `?stage=1` URL (same-device popup) or at
+// runtime when a paired device picks "View as Output" in the Devices tab
+// (cross-device). Both paths funnel through enterOutputViewingMode() below.
+let viewingAsOutput = false;
+let myOutputId = null;
+
+function renderFrame(tMs){
+  const t = tMs/1000;
+  // An Output window's audio levels come exclusively from the 'levels'
+  // broadcast (see the sync section below) — it has no mic of its own, so
+  // running the control window's local analysis/idle-drift here would
+  // just overwrite whatever the last broadcast set, every single frame.
+  if (!viewingAsOutput) updateAudioLevels();
+
+  const zonesToRender = viewingAsOutput ? outputZones : state.zones;
+  if (viewingAsOutput) updateWaitingOverlay();
+
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.viewport(0,0,canvas.width,canvas.height);
+
+  if (zonesToRender){
+    for (const z of zonesToRender){
+      if (z.mediaEl && z.mediaType==='video' && !z.mediaEl.paused && z.mediaEl.readyState>=2){
+        gl.bindTexture(gl.TEXTURE_2D, z.contentTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, z.mediaEl);
+      }
+    }
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, compositeFBO);
+    gl.viewport(0,0,STAGE_W,STAGE_H);
+    gl.disable(gl.SCISSOR_TEST);
+    gl.clearColor(0.02,0.02,0.035,1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    for (const z of zonesToRender) drawZone(z, t);
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0,0,canvas.width,canvas.height);
+    gl.disable(gl.BLEND);
+    gl.clearColor(0,0,0,1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    if (warpIndexCount>0){
+      gl.useProgram(warpProg);
+      gl.bindVertexArray(warpVAO);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, compositeTex);
+      gl.uniform1i(wLoc.u_tex, 0);
+      gl.drawElements(gl.TRIANGLES, warpIndexCount, gl.UNSIGNED_SHORT, 0);
+    }
+  } else {
+    gl.clearColor(0,0,0,1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+  }
+
+  broadcastLevels(tMs);
+  requestAnimationFrame(renderFrame);
+}
+if (gl) requestAnimationFrame(renderFrame);
+
+/* ============================== Audio-reactive engine ============================== */
+function updateAudioLevels(){
+  const a = state.audio;
+  if (a.enabled && a.analyser){
+    a.analyser.getByteFrequencyData(a.data);
+    const sr = a.ctx.sampleRate, n = a.data.length, binHz = sr/2/n;
+    const peak = (lo,hi)=>{
+      let m=0;
+      const i0=Math.max(0,Math.floor(lo/binHz)), i1=Math.min(n-1,Math.ceil(hi/binHz));
+      for (let i=i0;i<=i1;i++) m = Math.max(m, a.data[i]);
+      return m/255;
+    };
+    const target = { bass:peak(20,250), mids:peak(250,4000), treble:peak(4000,20000) };
+    a.bass  += (target.bass  - a.bass)  * (target.bass  > a.bass  ? 0.6 : 0.15);
+    a.mids  += (target.mids  - a.mids)  * (target.mids  > a.mids  ? 0.6 : 0.15);
+    a.treble+= (target.treble- a.treble)* (target.treble> a.treble? 0.6 : 0.15);
+  } else {
+    // Gentle idle drift so procedural styles stay alive before the
+    // operator grants microphone access.
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const amp = reduceMotion ? 0.04 : 0.18;
+    const t = performance.now()/1000;
+    a.bass = amp*(0.5+0.5*Math.sin(t*0.6));
+    a.mids = amp*(0.5+0.5*Math.sin(t*0.9+1.3));
+    a.treble = amp*(0.5+0.5*Math.sin(t*1.4+2.6));
+  }
+}
+async function toggleMic(){
+  const a = state.audio;
+  if (a.enabled){
+    a.enabled = false;
+    if (a.ctx) a.ctx.close();
+    a.ctx=null; a.analyser=null;
+    updateMicUI();
+    return;
+  }
+  const btn = document.getElementById('micToggleBtn');
+  btn.disabled = true;
+  btn.textContent = 'Requesting mic…';
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    a.ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const src = a.ctx.createMediaStreamSource(stream);
+    a.analyser = a.ctx.createAnalyser();
+    a.analyser.fftSize = 2048;
+    a.data = new Uint8Array(a.analyser.frequencyBinCount);
+    src.connect(a.analyser);
+    a.enabled = true;
+    toast('Microphone live — Visual Styles are now audio-reactive.');
+  } catch(err){
+    toast('Could not access the microphone: '+err.message);
+  } finally {
+    btn.disabled = false;
+    updateMicUI(); // reflects whatever state.audio.enabled ended up as, success or not
+  }
+}
+function updateMicUI(){
+  const dot = document.getElementById('micDot');
+  const label = document.getElementById('micReadout');
+  const btn = document.getElementById('micToggleBtn');
+  dot.className = 'dot ' + (state.audio.enabled ? 'live' : 'idle');
+  label.textContent = state.audio.enabled ? 'Mic live' : 'Mic off';
+  btn.textContent = state.audio.enabled ? '🎙️ Disable Mic' : '🎙️ Enable Mic';
+}
+document.getElementById('micToggleBtn').addEventListener('click', toggleMic);
+
+/* ============================== Output window / Draft-to-Live sync ============================== */
+// Three message shapes: same-device windows get them over BroadcastChannel
+// via sendToAllTransports below; other physical devices get the equivalent
+// state through the `db`-backed sync in the Devices section (hub_state,
+// outputs_live, commands) instead of a message stream.
+//  - 'levels': continuous (~10fps), audio bass/mids/treble only. Not
+//    gated on Push — it's the live audio signal, not a compositional
+//    choice being drafted, so it should keep flowing to anything already
+//    live between pushes.
+//  - 'push': sent only when the operator taps "Push to Projector" for a
+//    specific output. This is the ONLY thing that changes what an
+//    already-open Output window or paired device shows — editing masks,
+//    styles, corners, or zone assignment in the control window only ever
+//    touches the draft Stage here, however long the other side is open.
+//  - 'snapshot': a lightweight zones/outputs summary for the Devices tab's
+//    quick-remote panel on a paired device — see the Devices section.
+try { state.bc = new BroadcastChannel('project-sync'); } catch(e){ state.bc = null; }
+
+// Same-device windows only — cross-device sync goes through the `db`
+// capability instead (see the Devices section below), since it doesn't
+// need this to be called at all: pushHubState/pushOutputLiveToCloud write
+// straight to the shared store when this device is acting as Hub.
+function sendToAllTransports(msg){
+  if (state.bc) state.bc.postMessage(msg);
+}
+
+let lastLevelsBroadcast = 0;
+function broadcastLevels(tMs){
+  if (viewingAsOutput) return;
+  if (tMs - lastLevelsBroadcast < 100) return;
+  lastLevelsBroadcast = tMs;
+  sendToAllTransports({type:'levels', bass:state.audio.bass, mids:state.audio.mids, treble:state.audio.treble});
+  throttledPushHubState(tMs);
+}
+
+function serializeZonesForOutput(output){
+  return outputZoneList(output).map(z=>({
+    id:z.id, mode:z.mode, poly:z.poly, style:z.style, color:z.color,
+    colorCorrection:z.colorCorrection, edgeGlow:z.edgeGlow,
+    media: z.mediaSource ? {assetId:z.mediaSource.assetId, mediaType:z.mediaSource.mediaType} : null,
+  }));
+}
+
+function pushToOutput(output){
+  const missingMedia = outputZoneList(output).filter(z=>z.mediaEl && !z.mediaSource);
+  output.live = {
+    zones: serializeZonesForOutput(output),
+    warp: { count: output.warp.count, points: output.warp.points.map(p=>p.slice()) },
+    pushedAt: Date.now(),
+  };
+  sendToAllTransports({type:'push', outputId: output.id, payload: output.live});
+  pushOutputLiveToCloud(output);
+  if (missingMedia.length){
+    toast('Pushed to '+output.name+' — '+missingMedia.map(z=>z.name).join(', ')+" was uploaded outside the Gallery, so it won't appear on other windows or devices.");
+  } else {
+    toast('Pushed to '+output.name+'.');
+  }
+  renderOutputsTab();
+}
+
+function applyPush(payload){
+  rebuildWarpGrid(payload.warp);
+  outputZones = payload.zones.map(zj=>{
+    const zone = {
+      id:zj.id, mode:zj.mode, poly:zj.poly, style:zj.style, color:zj.color,
+      colorCorrection:zj.colorCorrection, edgeGlow:!!zj.edgeGlow, revealStart:null,
+      mediaEl:null, mediaType:null,
+      maskDirty:true, maskTex:null, contentTex:null,
+    };
+    if (zj.media) setZoneMediaFromUrl(zone, assetUrl(zj.media.assetId), zj.media.mediaType==='video');
+    else ensureZoneGL(zone);
+    return zone;
+  });
+}
+function updateWaitingOverlay(){
+  const el = document.getElementById('waitingOverlay');
+  if (el) el.hidden = !!outputZones;
+}
+
+if (state.bc){
+  state.bc.onmessage = (ev)=>{
+    if (!viewingAsOutput) return; // the draft window only ever sends on this channel
+    const msg = ev.data;
+    if (msg.outputId && msg.outputId !== myOutputId) return; // addressed to a different projector
+    if (msg.type === 'push') applyPush(msg.payload);
+    if (msg.type === 'levels'){ state.audio.bass=msg.bass; state.audio.mids=msg.mids; state.audio.treble=msg.treble; }
+  };
+}
+
+// Switches THIS window/device from editing the draft to rendering one
+// Output's pushed content — either a same-device `?stage=1` popup (at
+// boot, below) or a synced device choosing "View as Output" in the
+// Devices tab (at runtime). Both end up in exactly the same rendering
+// path (renderFrame's `viewingAsOutput` branch).
+function enterOutputViewingMode(outputId){
+  viewingAsOutput = true;
+  myOutputId = outputId;
+  outputZones = null;
+  document.getElementById('app').querySelectorAll('.statusbar, .workspace .inspector, .deck-head, .deck, footer').forEach(el=>el.style.display='none');
+  document.querySelector('.stage-panel-head').style.display='none';
+  document.querySelector('.stage-foot').style.display='none';
+  document.body.style.background = '#000';
+  const badge = document.getElementById('outputBadge');
+  if (badge){ badge.hidden = false; badge.textContent = outputId || 'Output'; }
+}
+
+if (new URLSearchParams(location.search).get('stage') === '1'){
+  enterOutputViewingMode(new URLSearchParams(location.search).get('output'));
+}
+
+function openOutputWindow(output){
+  // A second popup window only makes sense on a device with a second
+  // display to drag it onto (a laptop with a projector plugged in). A
+  // single touchscreen has nowhere to put it, so most phones/tablets
+  // either block it outright or open a useless background tab — steer
+  // those devices to the tools that actually work on one screen instead
+  // of letting them hit the same dead end repeatedly.
+  if (isTouchPrimary){
+    toast("This opens a second window for a laptop with a projector plugged in — there's no second screen to use it on here. Use ⛶ Fullscreen Stage to show this device's own screen, or the Devices tab to pair with a laptop Hub.");
+    return;
+  }
+  const url = location.href.split('#')[0].split('?')[0] + '?stage=1&output=' + encodeURIComponent(output.id);
+  const win = window.open(url, 'project-output-'+output.id, 'width=1280,height=720');
+  if (!win){
+    toast('Pop-up blocked — allow pop-ups for this page, or just use Fullscreen Stage instead.');
+    return;
+  }
+  if (output.live){
+    // This output was already pushed before this window existed to hear
+    // it — resend once the new window has had time to attach its own
+    // BroadcastChannel listener, so it catches up instead of sitting on
+    // "Waiting for a Push" for content that's technically already live.
+    setTimeout(()=>{
+      if (state.bc) state.bc.postMessage({type:'push', outputId: output.id, payload: output.live});
+    }, 800);
+    toast('Output window opened for '+output.name+' — catching it up to what’s already live.');
+  } else {
+    toast('Output window opened for '+output.name+' — drag it to that projector and make it fullscreen, then Push when ready.');
+  }
+}
+
+document.getElementById('fullscreenBtn').addEventListener('click', ()=>{
+  const wrap = document.getElementById('stageWrap');
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (wrap.requestFullscreen) wrap.requestFullscreen().catch(err=>toast('Fullscreen blocked: '+err.message));
+  else toast("Fullscreen isn't supported in this browser — try updating it, or opening this page in Chrome or Safari directly.");
+});
+document.getElementById('outputWinBtn').addEventListener('click', ()=> openOutputWindow(editingOutput()));
+
+// The in-header "⛶ Fullscreen Stage" button sits outside #stageWrap, so
+// once native fullscreen actually engages it's no longer part of what's
+// on screen — Escape is the only way out on desktop, and phones have no
+// Escape key at all. This floating button lives INSIDE #stageWrap so it
+// stays reachable the whole time the stage is fullscreen.
+document.getElementById('fullscreenExitBtn').addEventListener('click', ()=>{
+  if (document.fullscreenElement) document.exitFullscreen();
+});
+document.addEventListener('fullscreenchange', ()=>{
+  const wrap = document.getElementById('stageWrap');
+  document.getElementById('fullscreenExitBtn').hidden = document.fullscreenElement !== wrap;
+});
+
+/* ============================== Nudge Corners overlay ============================== */
+const nudgeLayer = document.getElementById('nudgeLayer');
+const nudgeToggleBtn = document.getElementById('nudgeToggleBtn');
+const warpCountSelect = document.getElementById('warpCountSelect');
+const warpResetBtn = document.getElementById('warpResetBtn');
+const calibLayer = document.getElementById('calibLayer');
+const calibToggleBtn = document.getElementById('calibToggleBtn');
+
+function renderNudgeHandles(){
+  nudgeLayer.querySelectorAll('.handle').forEach(h=>h.remove());
+  const wrap = document.getElementById('stageWrap');
+  const warp = editingOutput().warp;
+  warp.points.forEach((p,i)=>{
+    const h = document.createElement('div');
+    h.className = 'handle';
+    h.style.left = (p[0]*100)+'%';
+    h.style.top = (p[1]*100)+'%';
+    h.addEventListener('pointerdown', (ev)=>{
+      if (state.locked){ toastLocked(); return; }
+      ev.preventDefault();
+      h.setPointerCapture(ev.pointerId);
+      const move = (mv)=>{
+        const rect = wrap.getBoundingClientRect();
+        const nx = Math.min(1,Math.max(0,(mv.clientX-rect.left)/rect.width));
+        const ny = Math.min(1,Math.max(0,(mv.clientY-rect.top)/rect.height));
+        warp.points[i] = [nx,ny];
+        h.style.left = (nx*100)+'%'; h.style.top=(ny*100)+'%';
+        rebuildWarpGrid(warp);
+      };
+      const up = (uv)=>{ h.releasePointerCapture(uv.pointerId); h.removeEventListener('pointermove',move); h.removeEventListener('pointerup',up); };
+      h.addEventListener('pointermove', move);
+      h.addEventListener('pointerup', up);
+    });
+    nudgeLayer.appendChild(h);
+  });
+}
+function setNudgeActive(active){
+  state.nudgeActive = active;
+  nudgeLayer.classList.toggle('active', active);
+  nudgeToggleBtn.classList.toggle('primary', active);
+  document.getElementById('stageStatus').textContent = (active ? 'Nudge Corners active · ' : '') + state.zones.length+' zones · warp '+(maxDisplacement>0.001?'on':'off');
+  if (active){
+    warpCountSelect.value = String(editingOutput().warp.count);
+    renderNudgeHandles();
+  }
+}
+nudgeToggleBtn.addEventListener('click', ()=> setNudgeActive(!state.nudgeActive));
+warpCountSelect.addEventListener('change', ()=>{
+  if (state.locked){ toastLocked(); warpCountSelect.value = String(editingOutput().warp.count); return; }
+  const count = parseInt(warpCountSelect.value,10);
+  const warp = editingOutput().warp;
+  warp.count = count;
+  warp.points = (count===4?CANON4:CANON9).map(p=>p.slice());
+  rebuildWarpGrid(warp);
+  if (state.nudgeActive) renderNudgeHandles();
+});
+warpResetBtn.addEventListener('click', ()=>{
+  if (state.locked){ toastLocked(); return; }
+  const warp = editingOutput().warp;
+  warp.points = (warp.count===4?CANON4:CANON9).map(p=>p.slice());
+  rebuildWarpGrid(warp);
+  if (state.nudgeActive) renderNudgeHandles();
+  toast('Corners reset.');
+});
+
+/* ============================== Calibration Grid overlay ============================== */
+// Purely visual — a wireframe/crosshair reference laid over the live stage so an
+// operator can square a physical projector against real-world edges (a wall
+// corner, a doorframe) before trusting Nudge Corners to fine-tune it. It never
+// intercepts pointer input (see #calibLayer{pointer-events:none} in CSS), so it
+// can stay up while Nudge Corners handles underneath are still draggable.
+function renderCalibrationGrid(){
+  const lines = [25,50,75];
+  let s = '<rect x="0" y="0" width="100" height="100" fill="none" stroke="rgba(242,169,60,.55)" stroke-width=".4"/>';
+  lines.forEach(x=> s += `<line class="calib-grid" x1="${x}" y1="0" x2="${x}" y2="100"/>`);
+  lines.forEach(y=> s += `<line class="calib-grid" x1="0" y1="${y}" x2="100" y2="${y}"/>`);
+  s += '<line class="calib-cross" x1="46" y1="50" x2="54" y2="50"/>';
+  s += '<line class="calib-cross" x1="50" y1="46" x2="50" y2="54"/>';
+  [[0,0],[100,0],[0,100],[100,100]].forEach(([x,y])=>{
+    const anchor = x===0 ? 'start' : 'end';
+    const tx = x===0 ? x+2 : x-2;
+    const ty = y===0 ? y+5 : y-2;
+    s += `<text class="calib-label" x="${tx}" y="${ty}" text-anchor="${anchor}">${x},${y}</text>`;
+  });
+  s += '<text class="calib-label" x="50" y="44" text-anchor="middle">CENTER</text>';
+  calibLayer.innerHTML = s;
+}
+function setCalibActive(active){
+  state.calibActive = active;
+  // SVGElement doesn't reflect the .hidden IDL property to the content
+  // attribute the way HTMLElement does — set/removeAttribute directly so the
+  // CSS #calibLayer[hidden]{display:none} rule actually sees the change.
+  calibLayer.toggleAttribute('hidden', !active);
+  calibToggleBtn.classList.toggle('primary', active);
+  if (active) renderCalibrationGrid();
+}
+calibToggleBtn.addEventListener('click', ()=> setCalibActive(!state.calibActive));
+
+/* ============================== Performance / Layout Lock ============================== */
+// Freezes geometry — crop box, freeform points, warp corners, Add Zone — so
+// nothing shifts by accident mid-show, while every LIVE control (mode
+// buttons, Visual Style, color correction, mic, Push, Fullscreen, Outputs
+// zone-assignment checkboxes) keeps working. Each geometry-editing
+// pointerdown/click checks state.locked and bails out via toastLocked()
+// instead of disabling elements outright, so overlays stay visible for
+// reference while locked.
+const lockToggleBtn = document.getElementById('lockToggleBtn');
+function toastLocked(){
+  toast('Layout is locked — tap 🔒 Lock Layout in the header to unlock geometry editing.');
+}
+function setLocked(active){
+  state.locked = active;
+  lockToggleBtn.classList.toggle('locked', active);
+  lockToggleBtn.textContent = active ? '🔓 Unlock Layout' : '🔒 Lock Layout';
+  toast(active ? 'Layout locked — geometry is frozen, live controls still work.' : 'Layout unlocked.');
+}
+lockToggleBtn.addEventListener('click', ()=> setLocked(!state.locked));
+
+/* ============================== Quick Fit: mask directly on the live Stage ============================== */
+// The fast path — crop a zone's shape right on the Stage itself, with no
+// Canvas Photo required first. Mirrors Highlight Target's Rectangle crop
+// exactly (same drag-corner / drag-body interaction, same box-shadow dim
+// trick), just targeting #stageWrap — the thing actually being projected —
+// instead of a separately uploaded reference photo.
+const quickMaskLayer = document.getElementById('quickMaskLayer');
+const qfCropBox = document.getElementById('qfCropBox');
+const qfMaskToggleBtn = document.getElementById('qfMaskToggleBtn');
+const qfMaskDoneBtn = document.getElementById('qfMaskDoneBtn');
+let qfMaskActive = false;
+let qfDraftRect = {x0:0.1,y0:0.1,x1:0.9,y1:0.9};
+
+function qfDrawRect(){
+  const r = qfDraftRect;
+  qfCropBox.style.left = (r.x0*100)+'%';
+  qfCropBox.style.top = (r.y0*100)+'%';
+  qfCropBox.style.width = ((r.x1-r.x0)*100)+'%';
+  qfCropBox.style.height = ((r.y1-r.y0)*100)+'%';
+}
+function setQfMaskActive(active){
+  qfMaskActive = active;
+  quickMaskLayer.toggleAttribute('hidden', !active);
+  qfMaskDoneBtn.toggleAttribute('hidden', !active);
+  qfMaskToggleBtn.classList.toggle('primary', active);
+  if (active){
+    const zone = activeZone();
+    qfDraftRect = zone ? polyToRectBounds(zone.poly) : {x0:0.1,y0:0.1,x1:0.9,y1:0.9};
+    qfDrawRect();
+    // Avoid two sets of drag handles cluttering the Stage at once.
+    if (state.nudgeActive) setNudgeActive(false);
+  }
+}
+qfMaskToggleBtn.addEventListener('click', ()=> setQfMaskActive(!qfMaskActive));
+
+const QF_MIN_SIZE = 0.06;
+function qfClamp01(v){ return Math.min(1,Math.max(0,v)); }
+qfCropBox.querySelectorAll('.crop-handle').forEach(handle=>{
+  handle.addEventListener('pointerdown', (ev)=>{
+    if (state.locked){ toastLocked(); return; }
+    ev.preventDefault(); ev.stopPropagation();
+    handle.setPointerCapture(ev.pointerId);
+    const corner = handle.dataset.corner;
+    const fixed = {
+      nw:{x:qfDraftRect.x1,y:qfDraftRect.y1}, ne:{x:qfDraftRect.x0,y:qfDraftRect.y1},
+      se:{x:qfDraftRect.x0,y:qfDraftRect.y0}, sw:{x:qfDraftRect.x1,y:qfDraftRect.y0},
+    }[corner];
+    const move = (mv)=>{
+      const wrap = document.getElementById('stageWrap');
+      const rect = wrap.getBoundingClientRect();
+      let x = qfClamp01((mv.clientX-rect.left)/rect.width);
+      let y = qfClamp01((mv.clientY-rect.top)/rect.height);
+      if (Math.abs(x-fixed.x) < QF_MIN_SIZE) x = fixed.x + (x<fixed.x?-QF_MIN_SIZE:QF_MIN_SIZE);
+      if (Math.abs(y-fixed.y) < QF_MIN_SIZE) y = fixed.y + (y<fixed.y?-QF_MIN_SIZE:QF_MIN_SIZE);
+      x = qfClamp01(x); y = qfClamp01(y);
+      qfDraftRect = { x0:Math.min(x,fixed.x), y0:Math.min(y,fixed.y), x1:Math.max(x,fixed.x), y1:Math.max(y,fixed.y) };
+      qfDrawRect();
+    };
+    const up = (uv)=>{ handle.releasePointerCapture(uv.pointerId); handle.removeEventListener('pointermove',move); handle.removeEventListener('pointerup',up); };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+  });
+});
+qfCropBox.addEventListener('pointerdown', (ev)=>{
+  if (ev.target !== qfCropBox) return; // a handle's own listener already claimed it
+  if (state.locked){ toastLocked(); return; }
+  ev.preventDefault();
+  qfCropBox.setPointerCapture(ev.pointerId);
+  const wrap0 = document.getElementById('stageWrap');
+  const fr0 = wrap0.getBoundingClientRect();
+  const start = { x:(ev.clientX-fr0.left)/fr0.width, y:(ev.clientY-fr0.top)/fr0.height };
+  const orig = {...qfDraftRect};
+  const move = (mv)=>{
+    const wrap = document.getElementById('stageWrap');
+    const fr = wrap.getBoundingClientRect();
+    const dx = (mv.clientX-fr.left)/fr.width - start.x;
+    const dy = (mv.clientY-fr.top)/fr.height - start.y;
+    const w = orig.x1-orig.x0, h = orig.y1-orig.y0;
+    let x0 = orig.x0+dx, y0 = orig.y0+dy;
+    x0 = Math.min(Math.max(0,x0), 1-w);
+    y0 = Math.min(Math.max(0,y0), 1-h);
+    qfDraftRect = { x0, y0, x1:x0+w, y1:y0+h };
+    qfDrawRect();
+  };
+  const up = (uv)=>{ qfCropBox.releasePointerCapture(uv.pointerId); qfCropBox.removeEventListener('pointermove',move); qfCropBox.removeEventListener('pointerup',up); };
+  qfCropBox.addEventListener('pointermove', move);
+  qfCropBox.addEventListener('pointerup', up);
+});
+qfMaskDoneBtn.addEventListener('click', ()=>{
+  const zone = activeZone();
+  if (!zone) return;
+  zone.poly = rectToPoly(qfDraftRect);
+  zone.maskDirty = true;
+  toast(zone.name+' shape updated.');
+  renderDeck();
+  setQfMaskActive(false);
+});
+
+document.getElementById('qfFullscreenBtn').addEventListener('click', ()=>{
+  if (!document.fullscreenElement) document.getElementById('fullscreenBtn').click();
+  setNudgeActive(true);
+});
+
+function renderQuickFitTab(){
+  const zone = activeZone();
+  const grid = document.getElementById('qfSwatchGrid');
+  grid.innerHTML = '';
+  if (!zone) return;
+  STYLES.forEach(s=>{
+    const el = document.createElement('div');
+    el.className = 'swatch '+s.id+(zone.style===s.id && !zone.mediaEl ? ' active':'');
+    el.textContent = s.label;
+    el.addEventListener('click', ()=>{
+      zone.style = s.id;
+      zone.mediaEl = null; zone.mediaType = null;
+      renderQuickFitTab(); renderDeck();
+    });
+    grid.appendChild(el);
+  });
+}
+
+// Sets the draft Stage + Nudge Corners to reflect a specific output —
+// called on boot and whenever the operator switches which projector
+// they're editing in the Outputs tab.
+function setEditingOutput(outputId){
+  state.editingOutputId = outputId;
+  const output = editingOutput();
+  rebuildWarpGrid(output.warp);
+  const nameEl = document.getElementById('editingOutputName');
+  if (nameEl) nameEl.textContent = output.name;
+  const nudgeNameEl = document.getElementById('nudgeOutputName');
+  if (nudgeNameEl) nudgeNameEl.textContent = output.name;
+  if (state.nudgeActive) renderNudgeHandles();
+}
+if (!viewingAsOutput) setEditingOutput(state.editingOutputId);
+
+/* ============================== Load Canvas Photo ============================== */
+const photoInput = document.getElementById('photoInput');
+document.getElementById('photoPickBtn').addEventListener('click', ()=>photoInput.click());
+photoInput.addEventListener('change', ()=>{
+  const file = photoInput.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=> setCanvasPhotoFromSrc(reader.result);
+  reader.readAsDataURL(file);
+});
+
+// Shared by the file-input path above and Gallery's "Use as Canvas Photo" —
+// `src` is any browser-loadable image URL (a data: URL from a local file,
+// or a /_blob/<id> URL from the synced Gallery).
+function setCanvasPhotoFromSrc(src){
+  const img = new Image();
+  img.onload = ()=>{
+    state.canvasPhoto = {img, w:img.naturalWidth, h:img.naturalHeight};
+    document.getElementById('photoPreviewImg').src = src;
+    document.getElementById('photoPreviewWrap').style.display='block';
+    toast('Canvas photo loaded — open Highlight Target to draw a zone onto it.');
+    renderDeck(); // the deck's 👆 Highlight Target button is disabled until a photo exists
+    renderHighlightTab();
+    renderStyleTab();
+  };
+  img.src = src;
+}
+
+// Shared by the per-zone media upload in the Style tab and Gallery's
+// "Use in <Zone>" — `url` is any browser-loadable media URL.
+function setZoneMediaFromUrl(zone, url, isVideo){
+  ensureZoneGL(zone);
+  if (isVideo){
+    const v = document.createElement('video');
+    v.src = url; v.loop = true; v.muted = true; v.playsInline = true; v.autoplay = true;
+    v.play().catch(()=>{});
+    zone.mediaEl = v; zone.mediaType = 'video';
+  } else {
+    const img = new Image();
+    img.onload = ()=>{
+      gl.bindTexture(gl.TEXTURE_2D, zone.contentTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    };
+    img.src = url;
+    zone.mediaEl = img; zone.mediaType = 'image';
+  }
+}
+
+// Uploads a Visual Style file the same way the Gallery does — through
+// `assets` when it's available — so the result is a stable /_blob/ URL an
+// Output window (or another device) can actually load, not a window-local
+// blob: URL. Falls back to local-only playback when `assets` isn't
+// granted in this view, with a clear heads-up that Push won't reach it.
+async function assignZoneMedia(zone, file){
+  const isVideo = file.type.startsWith('video/');
+  if (!assetsApi){
+    setZoneMediaFromUrl(zone, URL.createObjectURL(file), isVideo);
+    zone.mediaSource = null;
+    toast(zone.name+' now playing your upload — local to this window only; use Gallery instead to reach an Output window or another device.');
+    renderStyleTab(); renderDeck();
+    return;
+  }
+  const restore = setBtnBusy(document.getElementById('mediaPickBtn'), 'Uploading…');
+  try{
+    const result = await withTimeout(assetsApi.upload(file), 30000, 'Upload timed out — check your connection and try again.');
+    zone.mediaSource = { assetId: result.id, mediaType: isVideo ? 'video' : 'image' };
+    setZoneMediaFromUrl(zone, assetUrl(result.id), isVideo);
+    toast(zone.name+' now playing your uploaded media.');
+  } catch(err){
+    toast('Could not upload that file: '+(err && err.message ? err.message : 'unknown error'));
+  } finally {
+    restore();
+  }
+  renderStyleTab(); renderDeck();
+}
+
+/* ============================== Highlight Target tab ============================== */
+let draftPoints = [];
+let draftRect = {x0:0.1,y0:0.1,x1:0.9,y1:0.9};
+// Rectangle is the default — a plain drag-the-corners crop, the same
+// interaction as a phone's built-in photo cropper. Freeform (the original
+// tap-out-each-point tracer) stays available for shapes a rectangle can't
+// follow, like an angled pillar or an oddly-cut frame.
+let highlightMode = 'rect';
+
+// A rectangle IS a 4-point polygon, so it needs no changes anywhere else
+// in the app — the mask/warp pipeline already just consumes zone.poly as
+// whatever shape it is.
+function rectToPoly(r){ return [[r.x0,r.y0],[r.x1,r.y0],[r.x1,r.y1],[r.x0,r.y1]]; }
+function polyToRectBounds(poly){
+  const xs = poly.map(p=>p[0]), ys = poly.map(p=>p[1]);
+  return { x0:Math.min(...xs), y0:Math.min(...ys), x1:Math.max(...xs), y1:Math.max(...ys) };
+}
+// A cheap, honest "find the interesting part of the photo" heuristic —
+// NOT object recognition. It can't know it's looking at a bed; it finds
+// the region with the most visual detail (edges/contrast) and assumes
+// that's the subject, the same way most auto-crop tools work without a
+// full ML model. Runs on a downscaled copy so it stays instant.
+function suggestCropRect(img){
+  const maxDim = 220;
+  const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.max(2, Math.round(img.naturalWidth*scale));
+  const h = Math.max(2, Math.round(img.naturalHeight*scale));
+  const cv = document.createElement('canvas'); cv.width=w; cv.height=h;
+  const ctx = cv.getContext('2d', {willReadFrequently:true});
+  ctx.drawImage(img,0,0,w,h);
+  const data = ctx.getImageData(0,0,w,h).data;
+  const gray = new Float32Array(w*h);
+  for (let i=0;i<w*h;i++){
+    gray[i] = 0.299*data[i*4] + 0.587*data[i*4+1] + 0.114*data[i*4+2];
+  }
+  const rowSum = new Float32Array(h), colSum = new Float32Array(w);
+  for (let y=1;y<h-1;y++){
+    for (let x=1;x<w-1;x++){
+      const i = y*w+x;
+      const gx = gray[i+1]-gray[i-1], gy = gray[i+w]-gray[i-w];
+      const e = Math.sqrt(gx*gx+gy*gy);
+      rowSum[y]+=e; colSum[x]+=e;
+    }
+  }
+  function trimAxis(sums, size){
+    const axisTotal = sums.reduce((a,b)=>a+b,0);
+    if (axisTotal < 1e-3) return [0.08,0.92]; // flat/blank image — fall back to a generous default
+    const thresh = axisTotal*0.075; // trim ~7.5% of energy off each end -> keeps the middle ~85%
+    let lo=0, acc=0;
+    while (lo<size-1 && acc<thresh){ acc+=sums[lo]; lo++; }
+    let hi=size-1; acc=0;
+    while (hi>0 && acc<thresh){ acc+=sums[hi]; hi--; }
+    if (hi<=lo) return [0.08,0.92];
+    return [lo/size,(hi+1)/size];
+  }
+  const [y0,y1] = trimAxis(rowSum, h);
+  const [x0,x1] = trimAxis(colSum, w);
+  const padX = (x1-x0)*0.06, padY = (y1-y0)*0.06;
+  return {
+    x0: Math.max(0,x0-padX), y0: Math.max(0,y0-padY),
+    x1: Math.min(1,x1+padX), y1: Math.min(1,y1+padY),
+  };
+}
+
+function renderHighlightTab(){
+  const body = document.getElementById('highlightBody');
+  const zone = activeZone();
+  if (!state.canvasPhoto){
+    body.innerHTML = `<div class="placeholder-tab"><div class="big">No canvas photo yet</div><p class="hint">Load a canvas photo first, then come back here to crop the target for <strong>${zone?zone.name:'a zone'}</strong>.</p></div>`;
+    return;
+  }
+  if (!zone){ body.innerHTML = '<p class="hint">Select a zone from the Zone Decks below.</p>'; return; }
+  draftPoints = zone.poly.slice();
+  draftRect = polyToRectBounds(zone.poly);
+  body.innerHTML = `
+    <div class="field-label">Target for ${zone.name}</div>
+    <div class="crop-mode-row">
+      <button class="btn small${highlightMode==='rect'?' active':''}" id="hlModeRectBtn" type="button">▭ Rectangle</button>
+      <button class="btn small${highlightMode==='freeform'?' active':''}" id="hlModeFreeBtn" type="button">✏️ Freeform</button>
+    </div>
+    <p class="hint" id="hlModeHint"></p>
+    <div class="photo-frame" id="hlFrame">
+      <img src="${document.getElementById('photoPreviewImg').src}" alt="">
+      <svg id="hlSvg"></svg>
+      <div id="hlCropBox" class="crop-box" hidden>
+        <div class="crop-handle nw" data-corner="nw"></div>
+        <div class="crop-handle ne" data-corner="ne"></div>
+        <div class="crop-handle se" data-corner="se"></div>
+        <div class="crop-handle sw" data-corner="sw"></div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn small" id="hlSuggestBtn" type="button">✨ Smart Suggest</button>
+      <button class="btn small" id="hlClearBtn" type="button">Reset</button>
+      <button class="btn primary small" id="hlDoneBtn" type="button">Done</button>
+    </div>`;
+  const frame = document.getElementById('hlFrame');
+  const svg = document.getElementById('hlSvg');
+  const cropBox = document.getElementById('hlCropBox');
+  const modeHint = document.getElementById('hlModeHint');
+
+  function updateModeUI(){
+    document.getElementById('hlModeRectBtn').classList.toggle('active', highlightMode==='rect');
+    document.getElementById('hlModeFreeBtn').classList.toggle('active', highlightMode==='freeform');
+    document.getElementById('hlSuggestBtn').hidden = highlightMode!=='rect';
+    cropBox.hidden = highlightMode!=='rect';
+    svg.style.display = highlightMode==='freeform' ? '' : 'none';
+    modeHint.textContent = highlightMode==='rect'
+      ? 'Drag the corners to fit the surface — just like cropping a photo. For anything not rectangular (a pillar, an angled frame), switch to Freeform.'
+      : 'Tap points around the object in the photo. Tap Done to close the shape.';
+  }
+
+  function drawRect(){
+    const r = draftRect;
+    cropBox.style.left = (r.x0*100)+'%';
+    cropBox.style.top = (r.y0*100)+'%';
+    cropBox.style.width = ((r.x1-r.x0)*100)+'%';
+    cropBox.style.height = ((r.y1-r.y0)*100)+'%';
+  }
+  drawRect();
+
+  const MIN_SIZE = 0.06;
+  function clamp01(v){ return Math.min(1,Math.max(0,v)); }
+  cropBox.querySelectorAll('.crop-handle').forEach(handle=>{
+    handle.addEventListener('pointerdown', (ev)=>{
+      if (state.locked){ toastLocked(); return; }
+      ev.preventDefault(); ev.stopPropagation();
+      handle.setPointerCapture(ev.pointerId);
+      const corner = handle.dataset.corner;
+      // Whichever corner is opposite the one being dragged stays fixed.
+      const fixed = {
+        nw:{x:draftRect.x1,y:draftRect.y1}, ne:{x:draftRect.x0,y:draftRect.y1},
+        se:{x:draftRect.x0,y:draftRect.y0}, sw:{x:draftRect.x1,y:draftRect.y0},
+      }[corner];
+      const move = (mv)=>{
+        const fr = frame.getBoundingClientRect();
+        let x = clamp01((mv.clientX-fr.left)/fr.width);
+        let y = clamp01((mv.clientY-fr.top)/fr.height);
+        if (Math.abs(x-fixed.x) < MIN_SIZE) x = fixed.x + (x<fixed.x?-MIN_SIZE:MIN_SIZE);
+        if (Math.abs(y-fixed.y) < MIN_SIZE) y = fixed.y + (y<fixed.y?-MIN_SIZE:MIN_SIZE);
+        x = clamp01(x); y = clamp01(y);
+        draftRect = { x0:Math.min(x,fixed.x), y0:Math.min(y,fixed.y), x1:Math.max(x,fixed.x), y1:Math.max(y,fixed.y) };
+        drawRect();
+      };
+      const up = (uv)=>{ handle.releasePointerCapture(uv.pointerId); handle.removeEventListener('pointermove',move); handle.removeEventListener('pointerup',up); };
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', up);
+    });
+  });
+  cropBox.addEventListener('pointerdown', (ev)=>{
+    if (ev.target !== cropBox) return; // a handle's own listener already claimed it
+    if (state.locked){ toastLocked(); return; }
+    ev.preventDefault();
+    cropBox.setPointerCapture(ev.pointerId);
+    const fr0 = frame.getBoundingClientRect();
+    const start = { x:(ev.clientX-fr0.left)/fr0.width, y:(ev.clientY-fr0.top)/fr0.height };
+    const orig = {...draftRect};
+    const move = (mv)=>{
+      const fr = frame.getBoundingClientRect();
+      const dx = (mv.clientX-fr.left)/fr.width - start.x;
+      const dy = (mv.clientY-fr.top)/fr.height - start.y;
+      const w = orig.x1-orig.x0, h = orig.y1-orig.y0;
+      let x0 = orig.x0+dx, y0 = orig.y0+dy;
+      x0 = Math.min(Math.max(0,x0), 1-w);
+      y0 = Math.min(Math.max(0,y0), 1-h);
+      draftRect = { x0, y0, x1:x0+w, y1:y0+h };
+      drawRect();
+    };
+    const up = (uv)=>{ cropBox.releasePointerCapture(uv.pointerId); cropBox.removeEventListener('pointermove',move); cropBox.removeEventListener('pointerup',up); };
+    cropBox.addEventListener('pointermove', move);
+    cropBox.addEventListener('pointerup', up);
+  });
+
+  function drawFree(){
+    svg.innerHTML='';
+    if (draftPoints.length){
+      const pts = draftPoints.map(([x,y])=>`${x*100},${y*100}`).join(' ');
+      const poly = document.createElementNS('http://www.w3.org/2000/svg','polygon');
+      poly.setAttribute('points', pts);
+      poly.setAttribute('fill','rgba(242,169,60,0.28)');
+      poly.setAttribute('stroke','#f2a93c');
+      poly.setAttribute('stroke-width','0.6');
+      svg.appendChild(poly);
+      draftPoints.forEach(([x,y])=>{
+        const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+        c.setAttribute('cx',x*100); c.setAttribute('cy',y*100); c.setAttribute('r','1.1');
+        c.setAttribute('fill','#fff'); c.setAttribute('stroke','#f2a93c'); c.setAttribute('stroke-width','0.5');
+        svg.appendChild(c);
+      });
+    }
+  }
+  svg.setAttribute('viewBox','0 0 100 100');
+  svg.setAttribute('preserveAspectRatio','none');
+  drawFree();
+  frame.addEventListener('pointerdown', (ev)=>{
+    if (highlightMode!=='freeform') return;
+    if (state.locked){ toastLocked(); return; }
+    const rect = frame.getBoundingClientRect();
+    const x = (ev.clientX-rect.left)/rect.width, y=(ev.clientY-rect.top)/rect.height;
+    draftPoints.push([Math.min(1,Math.max(0,x)), Math.min(1,Math.max(0,y))]);
+    drawFree();
+  });
+
+  document.getElementById('hlModeRectBtn').addEventListener('click', ()=>{
+    if (highlightMode==='rect') return;
+    if (state.locked){ toastLocked(); return; }
+    // Coming from Freeform — start the rectangle at whatever was traced.
+    if (draftPoints.length>=3) draftRect = polyToRectBounds(draftPoints);
+    highlightMode = 'rect'; updateModeUI(); drawRect();
+  });
+  document.getElementById('hlModeFreeBtn').addEventListener('click', ()=>{
+    if (highlightMode==='freeform') return;
+    if (state.locked){ toastLocked(); return; }
+    draftPoints = rectToPoly(draftRect);
+    highlightMode = 'freeform'; updateModeUI(); drawFree();
+  });
+  document.getElementById('hlSuggestBtn').addEventListener('click', ()=>{
+    if (state.locked){ toastLocked(); return; }
+    draftRect = suggestCropRect(state.canvasPhoto.img);
+    drawRect();
+    toast('Suggested a crop based on the most detailed part of the photo — drag the corners to fine-tune it.');
+  });
+  document.getElementById('hlClearBtn').addEventListener('click', ()=>{
+    if (state.locked){ toastLocked(); return; }
+    if (highlightMode==='rect'){ draftRect = {x0:0.1,y0:0.1,x1:0.9,y1:0.9}; drawRect(); }
+    else { draftPoints=[]; drawFree(); }
+  });
+  document.getElementById('hlDoneBtn').addEventListener('click', ()=>{
+    if (highlightMode==='rect'){
+      zone.poly = rectToPoly(draftRect);
+    } else {
+      if (draftPoints.length<3){ toast('Tap at least 3 points to define a target.'); return; }
+      zone.poly = draftPoints.slice();
+    }
+    zone.maskDirty = true;
+    toast(zone.name+' target updated.');
+    renderDeck();
+  });
+
+  updateModeUI();
+}
+
+/* ============================== Visual Style tab ============================== */
+function renderStyleTab(){
+  const body = document.getElementById('styleBody');
+  const zone = activeZone();
+  if (!zone){ body.innerHTML = '<p class="hint">Select a zone from the Zone Decks below.</p>'; return; }
+  body.innerHTML = `
+    <div class="field-label">Visual Style for ${zone.name}</div>
+    <p class="hint">Every zone starts on <b>Black</b> — plain and off, not a placeholder animation — until you pick a look below or upload your own photo/video. That's what actually reaches the projector once you Push.</p>
+    <div class="swatch-grid" id="swatchGrid"></div>
+    <div class="field-label" style="margin-top:6px">Or use your own media</div>
+    <input type="file" id="mediaInput" accept="video/*,image/*" style="display:none">
+    <div class="row">
+      <button class="btn small" id="mediaPickBtn" type="button">📁 Upload Video / Image</button>
+      ${zone.mediaEl ? '<button class="btn small ghost" id="mediaClearBtn" type="button">Remove Media</button>' : ''}
+    </div>
+    <div class="field-label" style="margin-top:6px">Ambient wall color correction</div>
+    <div class="row">
+      <button class="btn small" id="colorCorrectBtn" type="button" ${state.canvasPhoto?'':'disabled'}>🎯 Auto Color Correct</button>
+      <button class="btn small ghost" id="colorResetBtn" type="button">Reset</button>
+    </div>
+    <p class="hint">${state.canvasPhoto ? 'Samples the loaded canvas photo under the selected target and balances the gain so the projected color reads true on that surface.' : 'Load a canvas photo to enable automatic color correction.'}</p>
+    <div class="field-label" style="margin-top:6px">Neon edge</div>
+    <div class="row">
+      <button class="btn small${zone.edgeGlow?' primary':''}" id="edgeGlowBtn" type="button">✨ ${zone.edgeGlow?'Neon Edge On':'Neon Edge Off'}</button>
+    </div>
+    <p class="hint">Boosts saturation and adds a glowing outline right at this zone's edge — built to read against exterior surfaces and low light, not indoors on a white wall.</p>
+    <div class="field-label" style="margin-top:6px">Reveal</div>
+    <div class="row">
+      <button class="btn small" id="revealBtn" type="button">🔦 Reveal Sweep</button>
+    </div>
+    <p class="hint">Un-mutes this zone with a one-shot animated sweep instead of just popping on — built for a live reveal moment.</p>`;
+
+  const grid = document.getElementById('swatchGrid');
+  STYLES.forEach(s=>{
+    const el = document.createElement('div');
+    el.className = 'swatch '+s.id+(zone.style===s.id && !zone.mediaEl ? ' active':'');
+    el.textContent = s.label;
+    el.addEventListener('click', ()=>{
+      zone.style = s.id;
+      zone.mediaEl = null; zone.mediaType = null;
+      renderStyleTab(); renderDeck();
+    });
+    grid.appendChild(el);
+  });
+
+  document.getElementById('mediaPickBtn').addEventListener('click', ()=>document.getElementById('mediaInput').click());
+  document.getElementById('mediaInput').addEventListener('change', (ev)=>{
+    const file = ev.target.files[0];
+    if (!file) return;
+    assignZoneMedia(zone, file);
+  });
+  const clearBtn = document.getElementById('mediaClearBtn');
+  if (clearBtn) clearBtn.addEventListener('click', ()=>{ zone.mediaEl=null; zone.mediaType=null; zone.mediaSource=null; renderStyleTab(); renderDeck(); });
+
+  document.getElementById('colorCorrectBtn').addEventListener('click', ()=>{
+    if (!state.canvasPhoto) return;
+    const cc = sampleAverageColorCorrection(state.canvasPhoto.img, zone.poly);
+    zone.colorCorrection = cc;
+    toast('Color correction set for '+zone.name+'.');
+  });
+  document.getElementById('colorResetBtn').addEventListener('click', ()=>{
+    zone.colorCorrection = [1,1,1];
+    toast('Color correction reset.');
+  });
+
+  document.getElementById('edgeGlowBtn').addEventListener('click', ()=>{
+    zone.edgeGlow = !zone.edgeGlow;
+    renderStyleTab();
+  });
+  document.getElementById('revealBtn').addEventListener('click', ()=>{
+    zone.mode = 'focus';
+    zone.revealStart = performance.now();
+    renderDeck();
+    toast(zone.name+' revealing…');
+  });
+}
+function sampleAverageColorCorrection(img, poly){
+  const w=64,h=36;
+  const c = document.createElement('canvas'); c.width=w; c.height=h;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img,0,0,w,h);
+  const maskC = document.createElement('canvas'); maskC.width=w; maskC.height=h;
+  const mctx = maskC.getContext('2d');
+  mctx.fillStyle='#000'; mctx.fillRect(0,0,w,h);
+  if (poly.length>=3){
+    mctx.fillStyle='#fff'; mctx.beginPath();
+    poly.forEach(([x,y],i)=>{ const px=x*w, py=y*h; i===0?mctx.moveTo(px,py):mctx.lineTo(px,py); });
+    mctx.closePath(); mctx.fill();
+  } else { mctx.fillStyle='#fff'; mctx.fillRect(0,0,w,h); }
+  const data = ctx.getImageData(0,0,w,h).data;
+  const mdata = mctx.getImageData(0,0,w,h).data;
+  let r=0,g=0,b=0,n=0;
+  for (let i=0;i<data.length;i+=4){
+    if (mdata[i] > 128){ r+=data[i]; g+=data[i+1]; b+=data[i+2]; n++; }
+  }
+  if (!n) return [1,1,1];
+  r/=n*255; g/=n*255; b/=n*255;
+  const target = 0.5;
+  const clampGain = v => Math.min(1.8, Math.max(0.6, target/Math.max(v,0.03)));
+  return [clampGain(r), clampGain(g), clampGain(b)];
+}
+
+/* ============================== Venues (localStorage) ============================== */
+const VENUE_INDEX_KEY = 'beamline.venues';
+function loadVenueIndex(){ try{ return JSON.parse(localStorage.getItem(VENUE_INDEX_KEY)||'[]'); }catch(e){ return []; } }
+function saveVenueIndex(list){ localStorage.setItem(VENUE_INDEX_KEY, JSON.stringify(list)); }
+function renderVenueList(){
+  const list = document.getElementById('venueList');
+  const names = loadVenueIndex();
+  if (!names.length){ list.innerHTML = '<div class="empty-state">No saved venues yet.</div>'; return; }
+  list.innerHTML = '';
+  names.forEach(name=>{
+    const row = document.createElement('div');
+    row.className = 'venue-row';
+    row.innerHTML = `<span class="name">${name}</span>`;
+    const loadBtn = document.createElement('button'); loadBtn.className='btn small'; loadBtn.textContent='Load';
+    const delBtn = document.createElement('button'); delBtn.className='btn small ghost'; delBtn.textContent='Delete';
+    loadBtn.addEventListener('click', ()=>loadVenue(name));
+    delBtn.addEventListener('click', ()=>{
+      saveVenueIndex(loadVenueIndex().filter(n=>n!==name));
+      localStorage.removeItem('beamline.venue.'+name);
+      renderVenueList();
+      toast('Deleted "'+name+'".');
+    });
+    row.appendChild(loadBtn); row.appendChild(delBtn);
+    list.appendChild(row);
+  });
+}
+function saveVenue(){
+  const name = document.getElementById('venueNameInput').value.trim();
+  if (!name){ toast('Name the venue first.'); return; }
+  const payload = {
+    zones: state.zones.map(z=>({
+      id:z.id, name:z.name, mode:z.mode, poly:z.poly, style:z.style, color:z.color,
+      colorCorrection:z.colorCorrection, mediaSource:z.mediaSource, edgeGlow:z.edgeGlow,
+    })),
+    outputs: state.outputs.map(o=>({
+      id:o.id, name:o.name, zoneIds:o.zoneIds,
+      warp:{count:o.warp.count, points:o.warp.points.map(p=>p.slice())},
+    })),
+  };
+  localStorage.setItem('beamline.venue.'+name, JSON.stringify(payload));
+  const idx = loadVenueIndex();
+  if (!idx.includes(name)){ idx.push(name); saveVenueIndex(idx); }
+  renderVenueList();
+  toast('Saved "'+name+'".');
+}
+function loadVenue(name){
+  const raw = localStorage.getItem('beamline.venue.'+name);
+  if (!raw){ toast('Could not find "'+name+'".'); return; }
+  const payload = JSON.parse(raw);
+  state.zones = payload.zones.map(zj=>{
+    const z = makeZone(zj.name, zj.poly, zj.style, zj.color);
+    z.id = zj.id; z.mode = zj.mode; z.colorCorrection = zj.colorCorrection||[1,1,1];
+    z.edgeGlow = !!zj.edgeGlow;
+    if (zj.mediaSource){
+      z.mediaSource = zj.mediaSource;
+      setZoneMediaFromUrl(z, assetUrl(zj.mediaSource.assetId), zj.mediaSource.mediaType==='video');
+    }
+    return z;
+  });
+  if (payload.outputs){
+    state.outputs = payload.outputs.map(oj=>{
+      const o = makeOutput(oj.name);
+      o.id = oj.id; o.zoneIds = oj.zoneIds;
+      o.warp = { count:oj.warp.count, points:oj.warp.points.map(p=>p.slice()) };
+      return o;
+    });
+  } else if (payload.warp){
+    // A venue saved before multi-projector support — fold its single
+    // warp into one default output rather than losing it.
+    const o = makeOutput('Projector 1');
+    o.warp = payload.warp;
+    state.outputs = [o];
+  }
+  state.editingOutputId = state.outputs[0] ? state.outputs[0].id : null;
+  state.activeZoneId = state.zones[0] ? state.zones[0].id : null;
+  setEditingOutput(state.editingOutputId);
+  renderDeck(); renderHighlightTab(); renderStyleTab(); renderOutputsTab();
+  document.getElementById('venueNameInput').value = name;
+  toast('Loaded "'+name+'".');
+}
+document.getElementById('venueSaveBtn').addEventListener('click', saveVenue);
+
+/* ============================== Outputs (multi-projector) ============================== */
+// Compares an output's live snapshot against what a fresh Push would send
+// right now, purely to drive the status pill — "Live · matches draft" vs
+// "Draft changed — push to update". Cheap enough at this scale (a handful
+// of zones, JSON.stringify) and only runs when the Outputs tab is open.
+function outputStatusInfo(output){
+  if (!output.live) return {cls:'none', text:'Not pushed yet'};
+  const wouldSend = serializeZonesForOutput(output);
+  const isCurrent = JSON.stringify(wouldSend)===JSON.stringify(output.live.zones)
+    && JSON.stringify(output.warp)===JSON.stringify(output.live.warp);
+  return isCurrent ? {cls:'live', text:'Live · matches draft'} : {cls:'pending', text:'Draft changed — push to update'};
+}
+
+function renderOutputsTab(){
+  const list = document.getElementById('outputsList');
+  if (!list) return;
+  list.innerHTML = '';
+  state.outputs.forEach(output=>{
+    const card = document.createElement('div');
+    card.className = 'output-card' + (output.id===state.editingOutputId ? ' editing' : '');
+
+    const head = document.createElement('div');
+    head.className = 'output-card-head';
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text'; nameInput.className = 'output-name-input'; nameInput.value = output.name;
+    nameInput.addEventListener('change', ()=>{
+      output.name = nameInput.value.trim() || output.name;
+      if (output.id===state.editingOutputId) setEditingOutput(output.id);
+      renderOutputsTab();
+    });
+    head.appendChild(nameInput);
+    const status = outputStatusInfo(output);
+    const statusEl = document.createElement('span');
+    statusEl.className = 'output-status '+status.cls;
+    statusEl.textContent = status.text;
+    head.appendChild(statusEl);
+    card.appendChild(head);
+
+    const zonesWrap = document.createElement('div');
+    zonesWrap.className = 'output-zones';
+    state.zones.forEach(zone=>{
+      const label = document.createElement('label');
+      label.className = 'output-zone-chip';
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = !output.zoneIds || output.zoneIds.includes(zone.id);
+      checkbox.addEventListener('change', ()=>{
+        const allZoneIds = state.zones.map(z=>z.id);
+        let current = output.zoneIds ? output.zoneIds.slice() : allZoneIds.slice();
+        if (checkbox.checked){ if (!current.includes(zone.id)) current.push(zone.id); }
+        else { current = current.filter(id=>id!==zone.id); }
+        // Every zone checked collapses back to null ("same image
+        // everywhere") rather than an explicit list that just happens to
+        // name every zone — keeps the common case simple to reason about.
+        output.zoneIds = (current.length===allZoneIds.length) ? null : current;
+        renderOutputsTab();
+      });
+      label.appendChild(checkbox);
+      label.appendChild(document.createTextNode(zone.name));
+      zonesWrap.appendChild(label);
+    });
+    card.appendChild(zonesWrap);
+
+    const actions = document.createElement('div');
+    actions.className = 'output-card-actions';
+
+    const editBtn = document.createElement('button');
+    editBtn.type='button'; editBtn.className='btn small';
+    editBtn.textContent = output.id===state.editingOutputId ? '✓ Editing' : 'Edit Corners';
+    editBtn.addEventListener('click', ()=>{ setEditingOutput(output.id); renderOutputsTab(); });
+    actions.appendChild(editBtn);
+
+    const openBtn = document.createElement('button');
+    openBtn.type='button'; openBtn.className='btn small';
+    openBtn.textContent = '↗ Open Window';
+    openBtn.addEventListener('click', ()=> openOutputWindow(output));
+    actions.appendChild(openBtn);
+
+    const pushBtnEl = document.createElement('button');
+    pushBtnEl.type='button'; pushBtnEl.className='btn primary small';
+    pushBtnEl.textContent = '📡 Push';
+    pushBtnEl.addEventListener('click', ()=> pushToOutput(output));
+    actions.appendChild(pushBtnEl);
+
+    if (state.outputs.length>1){
+      const removeBtn = document.createElement('button');
+      removeBtn.type='button'; removeBtn.className='btn small ghost';
+      removeBtn.textContent = 'Remove';
+      removeBtn.addEventListener('click', ()=>{
+        state.outputs = state.outputs.filter(o=>o.id!==output.id);
+        if (state.editingOutputId===output.id) setEditingOutput(state.outputs[0].id);
+        renderOutputsTab();
+      });
+      actions.appendChild(removeBtn);
+    }
+
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+  pushHubState(); // output list/names feed remote devices' quick-control panels too
+}
+document.getElementById('addOutputBtn').addEventListener('click', ()=>{
+  const output = makeOutput('Projector '+(state.outputs.length+1));
+  state.outputs.push(output);
+  renderOutputsTab();
+  toast('Added '+output.name+'.');
+});
+document.getElementById('pushBtn').addEventListener('click', ()=> pushToOutput(editingOutput()));
+
+/* ============================== Devices (cross-device sync via db) ============================== */
+// Same-device Output windows already sync instantly over BroadcastChannel
+// (above). For actual separate devices — a phone driving one projector, a
+// laptop driving another — this reuses the exact same `db` capability the
+// Gallery already relies on: a handful of shared documents, written by
+// whichever device is acting as Hub and read live by every other device
+// with this same Project open. No manual codes and no direct
+// device-to-device connection to negotiate — a device that can already
+// sync its Gallery can sync here too, the same requirement either way
+// (the published link opened directly, not a downloaded file and not
+// another app's in-app browser).
+const STALE_MS = 20000;   // a hub/peer/presence doc this old is treated as gone
+const HEARTBEAT_MS = 8000;
+
+const deviceId = (function(){
+  let id = localStorage.getItem('project.deviceId');
+  if (!id){
+    id = 'dev_' + Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+    localStorage.setItem('project.deviceId', id);
+  }
+  return id;
+})();
+function guessDeviceName(){
+  const ua = navigator.userAgent || '';
+  if (/iPhone/.test(ua)) return 'iPhone';
+  if (/iPad/.test(ua)) return 'iPad';
+  if (/Android/.test(ua)) return isTouchPrimary ? 'Android Phone' : 'Android Device';
+  if (/Macintosh/.test(ua)) return 'Mac';
+  if (/Windows/.test(ua)) return 'Windows PC';
+  return 'Device';
+}
+let deviceName = localStorage.getItem('project.deviceName') || guessDeviceName();
+
+const sync = {
+  role: 'none',           // 'none' | 'hub' | 'peer'
+  unsubs: [],              // active onSnapshot unsubscribe fns for the current role
+  detectedHub: null,       // {hubDeviceId, hubName, updatedAt} seen while role==='none'
+  hubSnapshot: null,       // peer-side: latest {zones, outputs} from hub_state/live
+  peers: new Map(),        // hub-side: deviceId -> {name, role, viewingOutputId, lastSeen}
+  lastCommandSeq: {},      // hub-side: deviceId -> last seq already applied
+  commandSeq: 0,           // peer-side: outgoing seq counter
+  outputSubs: new Map(),   // peer-side: outputId -> unsubscribe (viewing-as-output listener)
+};
+
+function dbAvailable(){ return !!db; }
+
+function stopAllSyncSubs(){
+  sync.unsubs.forEach(u=>{ try{ u(); }catch(e){} });
+  sync.unsubs = [];
+}
+function stopViewingOutputSync(){
+  sync.outputSubs.forEach(u=>{ try{ u(); }catch(e){} });
+  sync.outputSubs.clear();
+}
+
+function writePresence(){
+  if (!db) return;
+  db.doc('presence/'+deviceId).set({
+    name: deviceName, role: sync.role,
+    viewingOutputId: (sync.role==='peer' && viewingAsOutput) ? myOutputId : null,
+    lastSeen: Date.now(),
+  }).catch(()=>{});
+}
+let presenceTimer = null;
+function startPresenceHeartbeat(){
+  stopPresenceHeartbeat();
+  writePresence();
+  presenceTimer = setInterval(writePresence, HEARTBEAT_MS);
+}
+function stopPresenceHeartbeat(){
+  if (presenceTimer){ clearInterval(presenceTimer); presenceTimer = null; }
+  if (db) db.doc('presence/'+deviceId).delete().catch(()=>{});
+}
+
+/* ---------- "none" role: watch for an active hub ---------- */
+function watchForHub(){
+  if (!db) return;
+  const unsub = db.doc('hub_state/live').onSnapshot(snap=>{
+    if (sync.role !== 'none') return; // only relevant while undecided
+    const data = snap.data();
+    if (data && Date.now() - data.updatedAt < STALE_MS && data.hubDeviceId !== deviceId){
+      sync.detectedHub = { hubDeviceId: data.hubDeviceId, hubName: data.hubName, updatedAt: data.updatedAt };
+    } else {
+      sync.detectedHub = null;
+    }
+    renderDevicesTab();
+  }, ()=>{ sync.detectedHub = null; renderDevicesTab(); });
+  sync.unsubs.push(unsub);
+}
+
+/* ---------- Hub side ---------- */
+function becomeHub(){
+  if (!db){ toast('Device sync needs the published link opened directly.'); return; }
+  stopAllSyncSubs();
+  sync.role = 'hub';
+  sync.peers.clear();
+  sync.lastCommandSeq = {};
+  pushHubState();
+  startPresenceHeartbeat();
+  // Pick up remote-control commands from any connected peer.
+  const unsubCmds = db.collection('commands').onSnapshot(snap=>{
+    snap.docChanges().forEach(ch=>{
+      if (ch.type === 'removed') return;
+      const d = ch.doc.data();
+      if (!d) return;
+      const peerId = ch.doc.id;
+      if ((sync.lastCommandSeq[peerId]||0) >= d.seq) return;
+      sync.lastCommandSeq[peerId] = d.seq;
+      applyRemoteCommand(peerId, d);
+    });
+  }, ()=>{});
+  sync.unsubs.push(unsubCmds);
+  // Who's connected — feeds the "Connected devices" list.
+  const unsubPresence = db.collection('presence').onSnapshot(snap=>{
+    sync.peers.clear();
+    snap.docs.forEach(doc=>{
+      if (doc.id === deviceId) return;
+      const d = doc.data();
+      if (d && Date.now() - d.lastSeen < STALE_MS) sync.peers.set(doc.id, d);
+    });
+    renderDevicesTab();
+  }, ()=>{});
+  sync.unsubs.push(unsubPresence);
+  renderDevicesTab();
+  toast("Sharing this device's draft — your other devices will find it automatically.");
+}
+
+function stopHub(){
+  if (db){
+    db.doc('hub_state/live').get().then(snap=>{
+      const d = snap.data();
+      if (d && d.hubDeviceId === deviceId) db.doc('hub_state/live').delete().catch(()=>{});
+    }).catch(()=>{});
+  }
+  stopAllSyncSubs();
+  stopPresenceHeartbeat();
+  sync.role = 'none';
+  sync.peers.clear();
+  watchForHub();
+  renderDevicesTab();
+}
+
+function pushHubState(){
+  if (!db || sync.role !== 'hub') return;
+  db.doc('hub_state/live').set({
+    hubDeviceId: deviceId, hubName: deviceName,
+    zones: state.zones.map(z=>({id:z.id, name:z.name, mode:z.mode})),
+    outputs: state.outputs.map(o=>({id:o.id, name:o.name})),
+    audio: { bass: state.audio.bass, mids: state.audio.mids, treble: state.audio.treble },
+    updatedAt: Date.now(),
+  }).catch(()=>{});
+}
+let lastHubStateSync = 0;
+function throttledPushHubState(tMs){
+  if (sync.role !== 'hub') return;
+  // db is a document store, not a 60fps stream — a half-second cadence
+  // keeps audio-reactive sync close on a paired device without hammering
+  // per-viewer write limits the way per-frame WebRTC updates did.
+  if (tMs - lastHubStateSync < 500) return;
+  lastHubStateSync = tMs;
+  pushHubState();
+}
+function pushOutputLiveToCloud(output){
+  if (!db || !output.live) return;
+  db.doc('outputs_live/'+output.id).set({ payload: output.live, updatedAt: Date.now() }).catch(()=>{});
+}
+
+function applyRemoteCommand(peerId, msg){
+  if (msg.action === 'setZoneMode'){
+    const zone = zoneById(msg.zoneId);
+    if (zone && MODES.includes(msg.mode)){ zone.mode = msg.mode; renderDeck(); }
+  } else if (msg.action === 'pushOutput'){
+    const output = getOutput(msg.outputId);
+    if (output) pushToOutput(output);
+  } else if (msg.action === 'requestPush'){
+    const output = getOutput(msg.outputId);
+    if (output && output.live) pushOutputLiveToCloud(output);
+  }
+}
+
+/* ---------- Peer side ---------- */
+function becomePeer(){
+  if (!sync.detectedHub){ toast('No hub detected yet.'); return; }
+  stopAllSyncSubs();
+  sync.role = 'peer';
+  sync.hubSnapshot = null;
+  const unsub = db.doc('hub_state/live').onSnapshot(snap=>{
+    const d = snap.data();
+    if (d) sync.hubSnapshot = d;
+    renderDevicesTab();
+  }, ()=>{});
+  sync.unsubs.push(unsub);
+  startPresenceHeartbeat();
+  renderDevicesTab();
+}
+
+function leaveHub(){
+  if (viewingAsOutput) exitOutputViewingMode();
+  stopAllSyncSubs();
+  stopPresenceHeartbeat();
+  sync.role = 'none';
+  sync.hubSnapshot = null;
+  watchForHub();
+  renderDevicesTab();
+}
+
+function sendCommandToHub(action, extra){
+  if (!db || sync.role !== 'peer'){ toast('Not connected to a hub.'); return; }
+  sync.commandSeq += 1;
+  db.doc('commands/'+deviceId).set(Object.assign({ action, seq: sync.commandSeq, ts: Date.now() }, extra))
+    .catch(()=>{ toast('Could not reach the hub — check your connection.'); });
+}
+
+function peerViewAsOutput(outputId){
+  enterOutputViewingMode(outputId);
+  writePresence();
+  const unsub = db.doc('outputs_live/'+outputId).onSnapshot(snap=>{
+    const d = snap.data();
+    if (d && d.payload) applyPush(d.payload);
+  }, ()=>{});
+  sync.outputSubs.set(outputId, unsub);
+  sendCommandToHub('requestPush', {outputId});
+  renderDevicesTab();
+}
+function exitOutputViewingMode(){
+  stopViewingOutputSync();
+  viewingAsOutput = false;
+  myOutputId = null;
+  outputZones = null;
+  document.getElementById('app').querySelectorAll('.statusbar, .workspace .inspector, .deck-head, .deck, footer').forEach(el=>el.style.display='');
+  document.querySelector('.stage-panel-head').style.display='';
+  document.querySelector('.stage-foot').style.display='';
+  document.body.style.background = '';
+  const badge = document.getElementById('outputBadge');
+  if (badge) badge.hidden = true;
+  writePresence();
+  renderDevicesTab();
+}
+
+/* ---------- Devices tab rendering ---------- */
+function renderDevicesTab(){
+  const noneEl = document.getElementById('devicesRoleNone');
+  if (!noneEl) return;
+  const unsupportedEl = document.getElementById('devicesUnsupported');
+  const supported = dbAvailable();
+  unsupportedEl.hidden = supported;
+  if (!supported){
+    document.getElementById('devicesRoleHub').hidden = true;
+    document.getElementById('devicesRolePeer').hidden = true;
+    noneEl.hidden = true;
+    return;
+  }
+  document.getElementById('devicesRoleHub').hidden = sync.role !== 'hub';
+  document.getElementById('devicesRolePeer').hidden = sync.role !== 'peer';
+  noneEl.hidden = sync.role !== 'none';
+
+  if (sync.role === 'none') renderNoneDevicesPanel();
+  if (sync.role === 'hub') renderHubDevicesPanel();
+  if (sync.role === 'peer') renderPeerDevicesPanel();
+}
+
+function renderNoneDevicesPanel(){
+  const row = document.getElementById('hubDetectedRow');
+  const noHubText = document.getElementById('noHubText');
+  if (sync.detectedHub){
+    noHubText.hidden = true;
+    row.innerHTML = '';
+    const el = document.createElement('div');
+    el.className = 'venue-row';
+    const dot = document.createElement('span'); dot.className = 'dot live';
+    const name = document.createElement('span'); name.className = 'name'; name.textContent = sync.detectedHub.hubName + ' is sharing';
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'btn primary small'; btn.textContent = 'Connect';
+    btn.addEventListener('click', becomePeer);
+    el.appendChild(dot); el.appendChild(name); el.appendChild(btn);
+    row.appendChild(el);
+  } else {
+    row.innerHTML = '';
+    noHubText.hidden = false;
+  }
+}
+
+function renderHubDevicesPanel(){
+  document.getElementById('hubDeviceNameLabel').textContent = deviceName;
+  const list = document.getElementById('peerList');
+  list.innerHTML = '';
+  if (!sync.peers.size){
+    list.innerHTML = '<div class="empty-state">No devices connected yet.</div>';
+    return;
+  }
+  sync.peers.forEach((peer)=>{
+    const row = document.createElement('div');
+    row.className = 'venue-row';
+    const dot = document.createElement('span'); dot.className = 'dot live';
+    const name = document.createElement('span'); name.className='name';
+    name.textContent = peer.name + (peer.viewingOutputId ? ' · viewing an output' : ' · remote');
+    row.appendChild(dot); row.appendChild(name);
+    list.appendChild(row);
+  });
+}
+
+function renderPeerDevicesPanel(){
+  const hub = sync.hubSnapshot;
+  document.getElementById('peerHubNameLabel').textContent = sync.detectedHub ? sync.detectedHub.hubName : (hub ? hub.hubName : 'hub');
+  const fresh = hub && Date.now() - hub.updatedAt < STALE_MS;
+  document.getElementById('peerStatusLine').innerHTML =
+    '<span class="dot '+(fresh?'live':'idle')+'"></span>'+(fresh?'Connected':'Waiting for the hub…');
+
+  document.getElementById('peerOutputActive').hidden = !viewingAsOutput;
+  document.getElementById('peerRemotePanel').hidden = viewingAsOutput || !hub;
+  document.getElementById('peerWaitingText').hidden = viewingAsOutput || !!hub;
+
+  if (viewingAsOutput){
+    const known = hub && hub.outputs.find(o=>o.id===myOutputId);
+    document.getElementById('peerOutputActiveText').textContent =
+      'Showing "'+(known?known.name:myOutputId)+'" for the hub. Drag this window to that projector and make it fullscreen.';
+    return;
+  }
+  if (!hub) return;
+
+  const zoneList = document.getElementById('remoteZoneList');
+  zoneList.innerHTML = '';
+  hub.zones.forEach(z=>{
+    const row = document.createElement('div');
+    row.className = 'output-card';
+    const label = document.createElement('div');
+    label.className = 'output-name-input'; label.style.padding = '4px 0'; label.textContent = z.name;
+    row.appendChild(label);
+    const modeRow = document.createElement('div');
+    modeRow.className = 'mode-row';
+    MODES.forEach(mode=>{
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mode-btn'+(z.mode===mode?' active':'');
+      btn.dataset.mode = mode;
+      btn.textContent = mode.charAt(0).toUpperCase()+mode.slice(1);
+      btn.addEventListener('click', ()=> sendCommandToHub('setZoneMode', {zoneId:z.id, mode}));
+      modeRow.appendChild(btn);
+    });
+    row.appendChild(modeRow);
+    zoneList.appendChild(row);
+  });
+
+  const outputList = document.getElementById('remoteOutputList');
+  outputList.innerHTML = '';
+  hub.outputs.forEach(o=>{
+    const row = document.createElement('div');
+    row.className = 'venue-row';
+    const name = document.createElement('span'); name.className='name'; name.textContent = o.name;
+    row.appendChild(name);
+    const pushBtnEl = document.createElement('button');
+    pushBtnEl.type='button'; pushBtnEl.className='btn primary small'; pushBtnEl.textContent='📡 Push';
+    pushBtnEl.addEventListener('click', ()=> sendCommandToHub('pushOutput', {outputId:o.id}));
+    row.appendChild(pushBtnEl);
+    const viewBtnEl = document.createElement('button');
+    viewBtnEl.type='button'; viewBtnEl.className='btn small'; viewBtnEl.textContent='View here';
+    viewBtnEl.addEventListener('click', ()=> peerViewAsOutput(o.id));
+    row.appendChild(viewBtnEl);
+    outputList.appendChild(row);
+  });
+}
+
+const deviceNameInput = document.getElementById('deviceNameInput');
+deviceNameInput.value = deviceName;
+deviceNameInput.addEventListener('change', ()=>{
+  deviceName = deviceNameInput.value.trim() || guessDeviceName();
+  deviceNameInput.value = deviceName;
+  localStorage.setItem('project.deviceName', deviceName);
+  if (sync.role !== 'none') writePresence();
+  if (sync.role === 'hub') pushHubState();
+});
+document.getElementById('becomeHubBtn').addEventListener('click', becomeHub);
+document.getElementById('stopHubBtn').addEventListener('click', stopHub);
+document.getElementById('leaveHubBtn').addEventListener('click', leaveHub);
+document.getElementById('exitOutputBtn').addEventListener('click', exitOutputViewingMode);
+
+/* ============================== Gallery (cross-device) ============================== */
+// Backed by the platform's `db` + `assets` capabilities: `db` holds one
+// document per gallery item (metadata + an asset id), `assets` holds the
+// actual photo/video bytes. Every device signed into the same account and
+// viewing this published page sees the same gallery, live — upload from a
+// phone, it shows up on a laptop within the `db` subscription below, no
+// separate sync step. Read access degrades gracefully if either
+// capability isn't granted in a given view (see the two `.then()` blocks);
+// write access (`assets`) is writer-only by platform rule, so a read-only
+// viewer can browse and use existing items but not add or delete.
+let db = null;
+let assetsApi = null;
+const galleryStatusEl = document.getElementById('galleryStatus');
+const galleryAddBtn = document.getElementById('galleryAddBtn');
+const galleryInput = document.getElementById('galleryInput');
+const galleryLabelInput = document.getElementById('galleryLabelInput');
+const gallerySectionsEl = document.getElementById('gallerySections');
+
+function setGalleryStatus(text, live){
+  galleryStatusEl.innerHTML = '<span class="dot '+(live?'live':'idle')+'"></span>'+text;
+}
+function assetUrl(id){ return '/_blob/'+id; }
+
+function formatSectionLabel(d){
+  const now = new Date();
+  const startOf = x => new Date(x.getFullYear(), x.getMonth(), x.getDate());
+  const days = Math.round((startOf(now)-startOf(d))/86400000);
+  if (days===0) return 'Today';
+  if (days===1) return 'Yesterday';
+  const opts = {weekday:'short', month:'short', day:'numeric'};
+  if (d.getFullYear() !== now.getFullYear()) opts.year = 'numeric';
+  return d.toLocaleDateString(undefined, opts);
+}
+
+function buildGalleryTile(item){
+  const tile = document.createElement('div');
+  tile.className = 'gallery-tile';
+  const url = assetUrl(item.assetId);
+
+  const thumb = document.createElement('div');
+  thumb.className = 'gallery-thumb';
+  if (item.type==='video'){
+    const v = document.createElement('video');
+    v.src = url; v.muted = true; v.playsInline = true; v.preload = 'metadata';
+    thumb.appendChild(v);
+  } else {
+    const img = document.createElement('img');
+    img.src = url; img.alt = item.label || item.filename || 'Gallery photo';
+    thumb.appendChild(img);
+  }
+  const kind = document.createElement('span');
+  kind.className = 'kind'; kind.textContent = item.type;
+  thumb.appendChild(kind);
+  if (item.label){
+    const lbl = document.createElement('span');
+    lbl.className = 'label'; lbl.textContent = item.label;
+    thumb.appendChild(lbl);
+  }
+  tile.appendChild(thumb);
+
+  const actions = document.createElement('div');
+  actions.className = 'gallery-actions';
+
+  if (item.type==='photo'){
+    const useWallBtn = document.createElement('button');
+    useWallBtn.type = 'button';
+    useWallBtn.textContent = 'Canvas Photo';
+    useWallBtn.addEventListener('click', ()=> setCanvasPhotoFromSrc(url));
+    actions.appendChild(useWallBtn);
+  }
+
+  const useZoneBtn = document.createElement('button');
+  useZoneBtn.type = 'button';
+  const currentZone = activeZone();
+  useZoneBtn.textContent = currentZone ? ('In '+currentZone.name) : 'Use in zone';
+  useZoneBtn.title = 'Uses this in the currently selected Zone Deck';
+  useZoneBtn.addEventListener('click', ()=>{
+    const zone = activeZone();
+    if (!zone){ toast('Select a zone from the Zone Decks first.'); return; }
+    zone.mediaSource = { assetId: item.assetId, mediaType: item.type };
+    setZoneMediaFromUrl(zone, url, item.type==='video');
+    toast(zone.name+' now playing "'+(item.label||item.filename||'this')+'".');
+    renderStyleTab(); renderDeck();
+  });
+  actions.appendChild(useZoneBtn);
+
+  if (assetsApi){
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'danger';
+    delBtn.textContent = 'Delete';
+    let confirming = false, confirmTimer = null;
+    delBtn.addEventListener('click', ()=>{
+      if (!confirming){
+        confirming = true; delBtn.textContent = 'Confirm?';
+        confirmTimer = setTimeout(()=>{ confirming=false; delBtn.textContent='Delete'; }, 2500);
+        return;
+      }
+      clearTimeout(confirmTimer);
+      deleteGalleryItem(item.id, item.assetId);
+    });
+    actions.appendChild(delBtn);
+  }
+
+  tile.appendChild(actions);
+  return tile;
+}
+
+function renderGallery(snapshot){
+  const docs = snapshot.docs;
+  if (!docs.length){
+    gallerySectionsEl.innerHTML = `<div class="gallery-empty">Nothing here yet — add a photo or video and it'll sync to every device you open this on.</div>`;
+    return;
+  }
+  const groups = new Map();
+  docs.forEach(d=>{
+    const data = d.data();
+    if (!data) return;
+    const created = new Date(data.createdAt || 0);
+    const key = created.toDateString();
+    if (!groups.has(key)) groups.set(key, {date:created, items:[]});
+    groups.get(key).items.push(Object.assign({id:d.id}, data));
+  });
+  const sections = Array.from(groups.values()).sort((a,b)=>b.date-a.date);
+  gallerySectionsEl.innerHTML = '';
+  sections.forEach(section=>{
+    const wrap = document.createElement('div');
+    const heading = document.createElement('div');
+    heading.className = 'gallery-date';
+    heading.textContent = formatSectionLabel(section.date);
+    wrap.appendChild(heading);
+    const grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+    section.items.forEach(item=>grid.appendChild(buildGalleryTile(item)));
+    wrap.appendChild(grid);
+    gallerySectionsEl.appendChild(wrap);
+  });
+}
+
+function galleryUploadErrorMessage(err){
+  const code = err && err.code;
+  if (code === 'too_large') return 'That file is too big for the gallery — videos are capped at 20 MB.';
+  if (code === 'unsupported_type') return "That file type isn't supported — try JPG, PNG, MP4, or WebM.";
+  if (code === 'quota_or_state') return 'Gallery storage is full — delete something old to make room.';
+  if (code === 'rate_limited') return 'Slow down a little and try again.';
+  if (code === 'not_granted') return "This view can't upload to the gallery.";
+  return 'Could not add that to the gallery: ' + (err && err.message ? err.message : 'unknown error');
+}
+
+async function addToGallery(file){
+  if (!assetsApi){ toast('Gallery uploads need the synced, published view.'); return; }
+  const isVideo = file.type.startsWith('video/');
+  const isPhoto = file.type.startsWith('image/');
+  if (!isVideo && !isPhoto){ toast('Add a photo or video file.'); return; }
+
+  galleryAddBtn.disabled = true;
+  const originalLabel = galleryAddBtn.textContent;
+  galleryAddBtn.textContent = 'Uploading…';
+  try{
+    const result = await withTimeout(assetsApi.upload(file), 30000, 'Upload timed out — check your connection and try again.');
+    await db.collection('gallery').add({
+      type: isVideo ? 'video' : 'photo',
+      assetId: result.id,
+      contentType: result.contentType,
+      filename: file.name,
+      sizeBytes: result.sizeBytes,
+      createdAt: new Date().toISOString(),
+      label: galleryLabelInput.value.trim() || null,
+    });
+    galleryLabelInput.value = '';
+    toast('Added to your gallery.');
+  } catch(err){
+    toast(galleryUploadErrorMessage(err));
+  } finally {
+    galleryAddBtn.disabled = false;
+    galleryAddBtn.textContent = originalLabel;
+  }
+}
+async function deleteGalleryItem(docId, assetId){
+  if (!db) return;
+  try{
+    await db.doc('gallery/'+docId).delete();
+    if (assetsApi) await assetsApi.delete(assetId);
+    toast('Removed from gallery.');
+  } catch(err){
+    toast('Could not delete: '+(err && err.message ? err.message : 'unknown error'));
+  }
+}
+
+galleryAddBtn.addEventListener('click', ()=>galleryInput.click());
+galleryInput.addEventListener('change', ()=>{
+  const file = galleryInput.files[0];
+  if (file) addToGallery(file);
+  galleryInput.value = '';
+});
+
+if (window.claude && typeof window.claude.use === 'function'){
+  setGalleryStatus('Connecting…');
+  window.claude.use('db').then(ns=>{
+    db = ns;
+    if (!db){
+      setGalleryStatus('Gallery unavailable in this view');
+      gallerySectionsEl.innerHTML = `<div class="gallery-empty">This view can't reach the synced gallery. Open Project directly (not embedded) to use it.</div>`;
+      renderDevicesTab();
+      return;
+    }
+    db.collection('gallery').orderBy('createdAt','desc').limit(300).onSnapshot(
+      renderGallery,
+      (err)=> setGalleryStatus('Gallery error: '+err.code)
+    );
+    watchForHub();
+    renderDevicesTab();
+  }).catch(()=>{ setGalleryStatus('Gallery unavailable in this view'); renderDevicesTab(); });
+
+  window.claude.use('assets').then(ns=>{
+    assetsApi = ns;
+    if (assetsApi){
+      galleryAddBtn.disabled = false;
+      setGalleryStatus('Synced to your account', true);
+    } else {
+      setGalleryStatus('Read-only in this view', false);
+    }
+  }).catch(()=>{});
+  renderDevicesTab();
+} else {
+  setGalleryStatus('Open the published link to sync a gallery');
+  renderDevicesTab();
+}
+
+/* ============================== Zone Deck ============================== */
+const deckEl = document.getElementById('deck');
+const thumbCanvases = new Map();
+function renderDeck(){
+  deckEl.innerHTML = '';
+  state.zones.forEach(zone=>{
+    const card = document.createElement('div');
+    card.className = 'zone-card' + (zone.id===state.activeZoneId ? ' selected' : '');
+    card.innerHTML = `
+      <div class="zone-thumb">
+        <canvas width="160" height="90"></canvas>
+        <button class="touch" title="${state.canvasPhoto?'Highlight Target':'Load Canvas Photo first'}" ${state.canvasPhoto?'':'disabled'}>👆</button>
+        <span class="style-tag">${zone.mediaEl ? zone.mediaType : zone.style}</span>
+      </div>
+      <div class="zone-body">
+        <div class="zone-name">${zone.name}</div>
+        <div class="mode-row">
+          <button class="mode-btn" data-mode="focus">Focus</button>
+          <button class="mode-btn" data-mode="cutout">Cutout</button>
+          <button class="mode-btn" data-mode="mute">Mute</button>
+        </div>
+        <div class="zone-actions">
+          <button class="btn small" data-act="style">Visual Style</button>
+        </div>
+      </div>`;
+    card.querySelectorAll('.mode-btn').forEach(btn=>{
+      btn.classList.toggle('active', btn.dataset.mode===zone.mode);
+      btn.addEventListener('click', ()=>{ zone.mode = btn.dataset.mode; renderDeck(); });
+    });
+    card.querySelector('[data-act="style"]').addEventListener('click', ()=>{
+      state.activeZoneId = zone.id; selectAdvancedSubTab('style'); renderDeck();
+    });
+    card.querySelector('.touch').addEventListener('click', ()=>{
+      state.activeZoneId = zone.id; selectAdvancedSubTab('highlight'); renderDeck();
+    });
+    card.addEventListener('click', (ev)=>{
+      if (ev.target.closest('button')) return;
+      state.activeZoneId = zone.id; renderDeck();
+    });
+    deckEl.appendChild(card);
+    thumbCanvases.set(zone.id, card.querySelector('canvas'));
+  });
+  const add = document.createElement('button');
+  add.className = 'add-zone';
+  add.innerHTML = '<span style="font-size:22px">+</span><span>Add Zone</span>';
+  add.addEventListener('click', ()=>{
+    if (state.locked){ toastLocked(); return; }
+    const z = makeZone('Zone '+(state.zones.length+1), [[0.4,0.4],[0.6,0.4],[0.6,0.6],[0.4,0.6]], 'black', [0.95,0.68,0.24]);
+    state.zones.push(z);
+    state.activeZoneId = z.id;
+    renderDeck();
+  });
+  deckEl.appendChild(add);
+  document.getElementById('deckSub').textContent = state.zones.length+' zone'+(state.zones.length===1?'':'s')+' · Focus · Cutout · Mute';
+  renderOutputsTab(); // zone checkboxes per output need to stay in sync with the deck
+  pushHubState(); // remote devices' quick-control panels need current names/modes
+  const qfTab = document.querySelector('.tab[data-tab="quickfit"]');
+  if (qfTab && qfTab.classList.contains('active')) renderQuickFitTab();
+}
+function updateThumbnails(){
+  const tctx2d = {};
+  thumbCanvases.forEach((cv, id)=>{
+    const ctx = cv.getContext('2d');
+    ctx.drawImage(canvas, 0,0,cv.width,cv.height);
+  });
+  requestAnimationFrame(updateThumbnails);
+}
+requestAnimationFrame(updateThumbnails);
+
+/* ============================== Tabs ============================== */
+function selectTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab===name));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.hidden = p.dataset.panel!==name);
+  if (name==='quickfit') renderQuickFitTab();
+}
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    selectTab(tab.dataset.tab);
+    // Leaving Quick Fit's fullscreen-fit flow — the drag handles would
+    // otherwise sit active-but-unseen over the Stage while browsing
+    // Advanced's unrelated sub-tabs.
+    if (tab.dataset.tab==='advanced' && state.nudgeActive) setNudgeActive(false);
+  });
+});
+
+/* ---- Advanced sub-tabs: the 8 original tabs, tucked one level in ---- */
+function selectSubTab(name){
+  document.querySelectorAll('.subtab').forEach(t=>t.classList.toggle('active', t.dataset.subtab===name));
+  document.querySelectorAll('.subtab-panel').forEach(p=>p.hidden = p.dataset.subpanel!==name);
+  if (name==='highlight') renderHighlightTab();
+  if (name==='style') renderStyleTab();
+  if (name==='venues') renderVenueList();
+  if (name==='outputs') renderOutputsTab();
+  if (name==='devices') renderDevicesTab();
+}
+document.querySelectorAll('.subtab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    selectSubTab(tab.dataset.subtab);
+    if (tab.dataset.subtab==='nudge') setNudgeActive(true);
+    else if (state.nudgeActive) setNudgeActive(false);
+  });
+});
+// Jumps straight into a specific Advanced sub-tab from elsewhere in the UI
+// (e.g. a Zone Deck card's own shortcut buttons) without the operator
+// having to click into Advanced first themselves.
+function selectAdvancedSubTab(name){
+  selectTab('advanced');
+  selectSubTab(name);
+}
+
+/* ============================== Boot ============================== */
+renderDeck();
+renderQuickFitTab();
+renderVenueList();
+renderDevicesTab();
+updateMicUI();
+if (viewingAsOutput) toast('Output mode — mirroring the control window.');
+
+})();
+</script>
+
+
+<style>
+#pjHelp{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9998;background:#111;color:#fff;border:0;border-radius:999px;min-height:48px;padding:0 18px;font:700 15px -apple-system,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#pjGuide{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+#pjGuide .box{background:#fff;color:#111;max-width:560px;width:100%;max-height:90vh;overflow:auto;border-radius:18px;padding:20px;font:16px/1.5 -apple-system,sans-serif}
+#pjGuide h3{margin:0 0 8px;font-size:22px}#pjGuide ol{padding-left:20px;margin:8px 0}#pjGuide li{margin-bottom:8px}
+#pjGuide button{min-height:48px;width:100%;border:0;border-radius:12px;background:#111;color:#fff;font:700 16px -apple-system,sans-serif;margin-top:8px}
+:fullscreen #pjHelp,:fullscreen ~ #pjHelp{display:none}
+</style>
+<button id="pjHelp" type="button">Phone → projector</button>
+<div id="pjGuide" role="dialog" aria-label="Use your phone or tablet with a projector"><div class="box">
+<h3>Run Project from a phone or tablet</h3>
+<ol>
+<li><b>Connect to the projector:</b> a USB-C to HDMI adapter (most Android phones, iPad Pro/Air, iPhone 15+), a Lightning to HDMI adapter (older iPhones/iPads), or wireless screen mirroring (Chromecast, Smart View, AirPlay to Apple TV).</li>
+<li><b>Turn the phone sideways</b> and turn screen rotation lock off.</li>
+<li><b>Set it up here:</b> pick your visuals, fit the corners and masks to the stage with your finger.</li>
+<li><b>Tap Fullscreen.</b> The screen stays awake while it runs. Set brightness to max and turn on Do Not Disturb so pop-ups don't show on the wall.</li>
+<li><b>No internet at the venue?</b> Open this page once while online and use your browser's "Add to Home screen". It then opens offline.</li>
+</ol>
+<button type="button" id="pjClose">Got it</button>
+</div></div>
+<script>
+{
+const g=document.getElementById('pjGuide');
+document.getElementById('pjHelp').addEventListener('click',()=>{g.style.display='flex'});
+document.getElementById('pjClose').addEventListener('click',()=>{g.style.display='none'});
+g.addEventListener('click',e=>{if(e.target===g)g.style.display='none'});
+// Keep the phone awake while projecting
+let lock=null;
+async function wake(on){try{if(on&&'wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}else if(!on&&lock){await lock.release();lock=null}}catch(e){}}
+const fs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+document.addEventListener('fullscreenchange',()=>{wake(fs());document.getElementById('pjHelp').style.display=fs()?'none':''});
+document.addEventListener('webkitfullscreenchange',()=>wake(fs()));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&fs())wake(true)});
+// Try to hold landscape while fullscreen (Android); ignored where unsupported
+document.addEventListener('fullscreenchange',()=>{try{if(fs())screen.orientation?.lock?.('landscape').catch(()=>{});else screen.orientation?.unlock?.()}catch(e){}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
