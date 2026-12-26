@@ -65,6 +65,8 @@ jobs:
           JAPK="New folder/LocalAI/android/app/build/outputs/apk/jarvis/release/app-jarvis-release.apk"
           "$BT/aapt2" dump xmltree --file AndroidManifest.xml "$JAPK" | grep -q "TabletAgentService" || { echo "::error::Jarvis build is missing the tablet agent"; exit 1; }
           if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "$APK" | grep -q "TabletAgentService"; then echo "::error::Friday build must not contain the tablet agent"; exit 1; fi
+          "$BT/apksigner" verify --print-certs "$JAPK" | grep -q "BC:9E:00:20:3E:34:08:D9:B8:8E:CA:65:7E:A2:21:15:43:5C:E6:BD:4E:9A:24:C4:5F:A1:7D:0A:8B:FA:81:4B\|bc9e00203e3408d9b88eca657ea22115435ce6bd4e9a24c45fa17d0a8bfa814b" \
+            || { echo "::error::Jarvis.apk isn't signed with the key of the Jarvis app already installed"; "$BT/apksigner" verify --print-certs "$JAPK"; exit 1; }
           cp "$JAPK" Jarvis.apk
 
       - uses: actions/upload-artifact@v4
@@ -76,6 +78,21 @@ jobs:
         with:
           name: jarvis-android-update
           path: New folder/LocalAI/android/app/build/outputs/apk/jarvis/release/app-jarvis-release.apk
+
+      - name: Publish Jarvis.apk (updates the Jarvis app already on the phone and tablet)
+        if: github.ref == 'refs/heads/friday-apps'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > jarvis-notes.md <<NOTES
+          **Jarvis for Android** (version 2.0.${GITHUB_RUN_NUMBER})
+
+          Tap **Jarvis.apk** below, then Open, and allow installing from your browser if asked. It installs over the Jarvis app you already have and keeps your settings.
+
+          New: the **Jarvis Agent** icon. Tell Jarvis what to do and he uses the tablet for you, with Claude as his brain (your own API key, no PC needed). He can fill in passwords and cards you save in the app (you tap Allow each time; Claude never sees them).
+          NOTES
+          gh release edit jarvis-android --title "Jarvis for Android" --notes-file jarvis-notes.md
+          gh release upload jarvis-android Jarvis.apk --clobber
 
       - name: Publish Friday.apk
         if: steps.key.outputs.signed == 'true'
@@ -95,4 +112,4 @@ jobs:
           NOTES
           gh release view friday-android >/dev/null 2>&1 || gh release create friday-android --title "Friday for Android" --notes-file notes.md
           gh release edit friday-android --title "Friday for Android" --notes-file notes.md --prerelease=false
-          gh release upload friday-android Friday.apk Jarvis.apk --clobber
+          gh release upload friday-android Friday.apk --clobber

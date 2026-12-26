@@ -83,3 +83,24 @@ android {
         }
     }
 }
+
+// The Jarvis app on Elliot's phone and tablet was installed from the "jarvis-android" release, signed with this
+// key (committed on purpose; it guards nothing secret). Signing the jarvis build with it means each new Jarvis.apk
+// installs over the one already there and keeps its settings. Friday keeps its own release key.
+android {
+    signingConfigs {
+        jarvisUpdate {
+            storeFile file('jarvis-update.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    productFlavors {
+        jarvis { signingConfig signingConfigs.jarvisUpdate }
+        friday { signingConfig haveReleaseKey ? signingConfigs.release : signingConfigs.debug }
+    }
+    buildTypes {
+        release { signingConfig null }   // each flavor brings its own key (above)
+    }
+}
