@@ -29,6 +29,7 @@ public final class OpenAiBrain implements JarvisBrain {
 
     private final String base, key, label;
     private String model;
+    private List<String> candidates = new ArrayList<>();   // Gemini models to fall back to, best first
     private final int readTimeoutMs;
     private final AgentBrain.Hands hands;
     private final AgentBrain.Listener listener;
@@ -62,7 +63,10 @@ public final class OpenAiBrain implements JarvisBrain {
     @Override
     public void run(String task) {
         try {
-            if (model == null) model = pickGeminiModel();
+            if (model == null) {
+                candidates = geminiModels();
+                model = candidates.remove(0);
+            }
             JSONArray messages = new JSONArray();
             messages.put(new JSONObject().put("role", "system").put("content", AgentBrain.SYSTEM));
             List<String> secrets = hands.secretNames();
@@ -73,7 +77,7 @@ public final class OpenAiBrain implements JarvisBrain {
             for (int step = 1; step <= AgentBrain.MAX_STEPS; step++) {
                 if (listener.stopped()) { listener.finished("Stopped, sir."); return; }
                 listener.status(step == 1 ? "Thinking…" : "Step " + step + "…");
-                JSONObject reply = chat(messages);
+                JSONObject reply = firstChat(messages, step == 1);
                 JSONObject msg = reply.getJSONArray("choices").getJSONObject(0).getJSONObject("message");
                 messages.put(msg);   // kept as it came (Gemini's thought signatures ride along in it)
 
@@ -87,7 +91,14 @@ public final class OpenAiBrain implements JarvisBrain {
                     JSONObject call = calls.getJSONObject(i);
                     JSONObject fn = call.getJSONObject("function");
                     String name = fn.getString("name");
-                    Map<String, Object> in = toMap(parseArgs(fn.opt("arguments")));
+                    Map<String, Object> in;
+                    try {
+                        in = toMap(parseArgs(fn.opt("arguments")));
+                    } catch (Exception bad) {   // a garbled call: tell the brain and let it try again
+                        messages.put(new JSONObject().put("role", "tool").put("tool_call_id", call.optString("id", "call_" + i))
+                                .put("content", "Those arguments weren't valid JSON. Call " + name + " again with valid arguments."));
+                        continue;
+                    }
                     if (name.equals("done")) { listener.finished(AgentBrain.str(in, "summary")); return; }
                     if (listener.stopped()) { listener.finished("Stopped, sir."); return; }
                     String outcome = AgentBrain.act(hands, listener, name, in);
@@ -114,6 +125,22 @@ public final class OpenAiBrain implements JarvisBrain {
         return new JSONObject().put("role", "user").put("content", content);
     }
 
+    /** On the first step, if this key can't use the picked Gemini model (no free quota, or not offered), try the next one. */
+    private JSONObject firstChat(JSONArray messages, boolean first) throws Exception {
+        while (true) {
+            try {
+                return chat(messages);
+            } catch (HttpError e) {
+                String m = e.getMessage() == null ? "" : e.getMessage().toLowerCase();
+                boolean modelProblem = e.code == 404 || ((e.code == 429 || e.code == 403 || e.code == 400)
+                        && (m.contains("limit: 0") || m.contains("not found") || m.contains("not supported") || m.contains("free tier")));
+                if (!first || candidates.isEmpty() || !modelProblem) throw e;
+                listener.status("trying another Gemini model…");
+                model = candidates.remove(0);
+            }
+        }
+    }
+
     private JSONObject chat(JSONArray messages) throws Exception {
         JSONObject body = new JSONObject().put("model", model).put("messages", messages)
                 .put("tools", tools()).put("tool_choice", "auto").put("stream", false);
@@ -131,25 +158,28 @@ public final class OpenAiBrain implements JarvisBrain {
         return out;
     }
 
-    /** The newest Gemini Flash model this key can use (Flash models are on the free tier). */
-    private String pickGeminiModel() {
+    /** Gemini Flash models this key lists, newest first, stable before preview (Flash is on the free tier). */
+    private List<String> geminiModels() {
+        List<String> out = new ArrayList<>();
         try {
             JSONArray data = new JSONObject(get(base + "/models")).getJSONArray("data");
             Pattern p = Pattern.compile("gemini-(\\d+(?:\\.\\d+)?)-flash(-preview)?");
-            String best = null;
-            double bestV = -1;
+            List<double[]> rank = new ArrayList<>();
+            List<String> ids = new ArrayList<>();
             for (int i = 0; i < data.length(); i++) {
                 String id = data.getJSONObject(i).optString("id").replaceFirst("^models/", "");
                 if (id.matches(".*(lite|image|tts|live|audio|embedding|thinking-exp).*")) continue;
                 Matcher m = p.matcher(id);
                 if (!m.matches()) continue;
-                double v = Double.parseDouble(m.group(1)) - (m.group(2) != null ? 0.01 : 0);   // stable beats preview
-                if (v > bestV) { bestV = v; best = id; }
+                ids.add(id);
+                rank.add(new double[]{Double.parseDouble(m.group(1)) - (m.group(2) != null ? 0.01 : 0), ids.size() - 1});
             }
-            return best != null ? best : GEMINI_FALLBACK_MODEL;
-        } catch (Exception e) {
-            return GEMINI_FALLBACK_MODEL;
+            rank.sort((a, b) -> Double.compare(b[0], a[0]));
+            for (double[] r : rank) out.add(ids.get((int) r[1]));
+        } catch (Exception ignored) {
         }
+        if (!out.contains(GEMINI_FALLBACK_MODEL)) out.add(GEMINI_FALLBACK_MODEL);
+        return out;
     }
 
     private String post(String url, String json) throws Exception {

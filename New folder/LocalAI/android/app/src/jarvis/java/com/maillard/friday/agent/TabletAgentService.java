@@ -16,6 +16,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
+import android.util.Log;
 import android.view.Display;
 import android.view.Gravity;
 import android.view.View;
@@ -44,6 +45,9 @@ import java.util.concurrent.atomic.AtomicReference;
  */
 public class TabletAgentService extends AccessibilityService implements AgentBrain.Hands, AgentBrain.Listener {
     static volatile TabletAgentService instance;
+    static final String TAG = "JarvisAgent";
+    /** Tests only (the debug build's TestHook): answer every Ask/Allow card with this instead of waiting for a tap. */
+    static volatile String testAnswer;
     private static final int MAX_EDGE = 1280;      // screenshots sent at most 1280 px on the long edge
     private static final int MAX_ELEMENTS = 80;
 
@@ -60,6 +64,7 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
     @Override
     protected void onServiceConnected() {
         instance = this;
+        Log.i(TAG, "tablet control connected");
         wm = (WindowManager) getSystemService(WINDOW_SERVICE);
     }
 
@@ -69,7 +74,7 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
 
     @Override
     public void onInterrupt() {
-        stop.set(true);
+        // Android calls this to silence spoken feedback; it isn't a request to stop Jarvis's task.
     }
 
     @Override
@@ -90,13 +95,21 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
 
     /** Start a task Elliot typed or said, with the brain he picked on the Jarvis Agent screen. */
     void start(String task) {
+        start(task, null);
+    }
+
+    /** brain: null for the one Elliot picked; tests pass their own. */
+    void start(String task, JarvisBrain chosen) {
         if (!running.compareAndSet(false, true)) return;
+        Log.i(TAG, "task: " + task);
         stop.set(false);
         filled.clear();
         main.post(this::showBar);
         new Thread(() -> {
             try {
-                brain().run(task);
+                (chosen != null ? chosen : brain()).run(task);
+            } catch (Exception e) {
+                finished("Something went wrong, sir: " + e.getMessage());
             } finally {
                 running.set(false);
             }
@@ -115,6 +128,7 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
 
     @Override
     public void status(String text) {
+        Log.i(TAG, "status: " + text);
         main.post(() -> { if (barText != null) barText.setText("Jarvis: " + text); });
     }
 
@@ -125,6 +139,7 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
 
     @Override
     public void finished(String summary) {
+        Log.i(TAG, "FINISHED: " + summary);
         AgentPrefs.saveLast(this, summary);
         main.post(() -> {
             if (barText != null) barText.setText("Jarvis: " + summary);
@@ -144,6 +159,8 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
 
     /** Show a card and wait for Elliot (or Stop). With typing: returns his answer; without: "yes" or null. */
     private String prompt(String message, boolean typing) {
+        Log.i(TAG, (typing ? "ask: " : "confirm: ") + message.replace('\n', ' '));
+        if (testAnswer != null) return typing ? testAnswer : ("yes".equals(testAnswer) ? "yes" : null);
         CountDownLatch done = new CountDownLatch(1);
         AtomicReference<String> answer = new AtomicReference<>();
         AtomicReference<View> card = new AtomicReference<>();
@@ -214,10 +231,19 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
         }
     }
 
-    /** Hide Jarvis's own bar while looking or touching, so it's never in the way. */
+    /** Hide Jarvis's own bar while looking or touching, so it's never in a screenshot or under a tap. */
     private void barVisible(boolean on) {
         CountDownLatch l = new CountDownLatch(1);
-        main.post(() -> { if (bar != null) bar.setVisibility(on ? View.VISIBLE : View.INVISIBLE); l.countDown(); });
+        main.post(() -> {
+            if (bar != null) {
+                bar.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+                WindowManager.LayoutParams lp = (WindowManager.LayoutParams) bar.getLayoutParams();
+                if (on) lp.flags &= ~WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;   // an invisible window still catches taps
+                else lp.flags |= WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE;
+                wm.updateViewLayout(bar, lp);
+            }
+            l.countDown();
+        });
         try {
             l.await(1, TimeUnit.SECONDS);
             if (!on) Thread.sleep(120);
@@ -243,8 +269,11 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
                 ByteArrayOutputStream out = new ByteArrayOutputStream();
                 small.compress(Bitmap.CompressFormat.JPEG, 72, out);
                 jpeg = Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+                if (small != shot) small.recycle();
+                shot.recycle();   // full-size screenshots are big: free them every step
             } else {
-                int sw = getResources().getDisplayMetrics().widthPixels, sh = getResources().getDisplayMetrics().heightPixels;
+                Rect full = screenBounds();   // the whole screen, like a screenshot (bars included)
+                int sw = full.width(), sh = full.height();
                 scale = Math.min(1f, MAX_EDGE / (float) Math.max(sw, sh));
                 w = Math.round(sw * scale);
                 h = Math.round(sh * scale);
@@ -260,6 +289,13 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
         } finally {
             barVisible(true);
         }
+    }
+
+    private Rect screenBounds() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) return wm.getMaximumWindowMetrics().getBounds();
+        android.util.DisplayMetrics m = new android.util.DisplayMetrics();
+        wm.getDefaultDisplay().getRealMetrics(m);
+        return new Rect(0, 0, m.widthPixels, m.heightPixels);
     }
 
     private Bitmap screenshot() throws InterruptedException {

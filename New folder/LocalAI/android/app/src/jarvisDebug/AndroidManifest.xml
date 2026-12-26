@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug build only (never in the Jarvis.apk you install): lets the automated emulator test start a task -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver android:name="com.maillard.friday.agent.TestHook" android:exported="true">
+            <intent-filter>
+                <action android:name="com.maillard.jarvis.TEST_TASK" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

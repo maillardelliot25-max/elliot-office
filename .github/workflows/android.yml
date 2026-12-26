@@ -49,7 +49,22 @@ jobs:
 
       - name: Build and lint the release app
         working-directory: New folder/LocalAI/android
-        run: gradle assembleRelease lintFridayRelease --no-daemon --stacktrace
+        run: gradle assembleRelease lintFridayRelease lintJarvisRelease --no-daemon --stacktrace
+
+      - name: Show Android lint problems in the Jarvis app (errors only)
+        working-directory: New folder/LocalAI/android/app/build/reports
+        run: |
+          f=$(ls lint-results-jarvisRelease.xml 2>/dev/null || true)
+          [ -n "$f" ] || { echo "no lint report"; exit 0; }
+          python3 - "$f" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          bad = [i for i in ET.parse(sys.argv[1]).getroot() if i.get("severity") in ("Error", "Fatal")]
+          for i in bad:
+              loc = i.find("location")
+              where = f'{loc.get("file","").split("/src/")[-1]}:{loc.get("line","?")}' if loc is not None else "?"
+              print(f'::warning::lint {i.get("id")} {where}: {i.get("message")}')
+          print(f"{len(bad)} lint errors in the Jarvis app")
+          PY
 
       - name: Check the APK (package, permissions, signature)
         run: |
