@@ -279,6 +279,10 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
                 h = Math.round(sh * scale);
             }
             List<AccessibilityNodeInfo> roots = roots();
+            for (int wait = 0; wait < 6 && !hasAppWindow(); wait++) {   // a screen is still opening: give it a moment
+                Thread.sleep(400);
+                roots = roots();
+            }
             AccessibilityNodeInfo top = roots.isEmpty() ? null : roots.get(0);
             String app = top != null && top.getPackageName() != null ? top.getPackageName().toString() : "unknown";
             String items = elements(roots);
@@ -367,7 +371,29 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
     }
 
     /** The text box to type into: the selected one, else the first text box on screen (which then gets selected). */
+    private boolean hasAppWindow() {
+        for (android.view.accessibility.AccessibilityWindowInfo w : getWindows()) {
+            if (w.getType() == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION && w.getRoot() != null
+                    && !getPackageName().contentEquals(String.valueOf(w.getRoot().getPackageName()))) return true;
+        }
+        return false;
+    }
+
+    /** Like findTextBox, but waits up to 2 seconds for a screen that is still opening. */
     private AccessibilityNodeInfo textBox() {
+        for (int attempt = 0; attempt < 5; attempt++) {
+            AccessibilityNodeInfo box = findTextBox();
+            if (box != null) return box;
+            try {
+                Thread.sleep(400);
+            } catch (InterruptedException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private AccessibilityNodeInfo findTextBox() {
         AccessibilityNodeInfo box = findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
         if (box != null && box.isEditable()) return box;
         for (AccessibilityNodeInfo r : roots()) {
@@ -520,6 +546,15 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
             PackageManager pm = getPackageManager();
             app = pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
         } catch (PackageManager.NameNotFoundException ignored) {
+        }
+        if (app.equals(pkg)) {   // Android hides some apps' names: use the window's title instead
+            for (android.view.accessibility.AccessibilityWindowInfo w : getWindows()) {
+                if (w.getType() == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION && w.getTitle() != null
+                        && w.getRoot() != null && pkg.contentEquals(String.valueOf(w.getRoot().getPackageName()))) {
+                    app = w.getTitle() + " (" + pkg + ")";
+                    break;
+                }
+            }
         }
         String url = findUrl(root);
         return app + (url.isEmpty() ? "" : " (" + url + ")");
