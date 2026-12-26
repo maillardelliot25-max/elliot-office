@@ -69,3 +69,17 @@ android {
         checkReleaseBuilds true
     }
 }
+
+dependencies {
+    // Only the Jarvis build gets the tablet agent and its Claude brain; Friday stays small.
+    jarvisImplementation 'com.anthropic:anthropic-java:3.24.0'
+}
+
+android {
+    packaging {
+        resources {
+            excludes += ['META-INF/versions/**/OSGI-INF/**', 'META-INF/DEPENDENCIES', 'META-INF/LICENSE*',
+                         'META-INF/NOTICE*', 'META-INF/*.kotlin_module']
+        }
+    }
+}

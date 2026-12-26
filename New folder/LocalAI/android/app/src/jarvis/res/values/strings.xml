@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Jarvis</string>
+    <string name="agent_name">Jarvis Agent</string>
+    <string name="tablet_agent_description">Lets Jarvis use this tablet for you: it looks at the screen and taps, swipes and types to carry out a task you start from the Jarvis Agent app. It only acts while a task you started is running, shows a Stop bar the whole time, never types passwords or payment details, and asks before sending, buying, deleting or changing settings. Screenshots are sent to Claude (Anthropic) using your own API key while a task runs.</string>
 </resources>

@@ -61,6 +61,11 @@ jobs:
           fi
           "$BT/apksigner" verify --print-certs "$APK"
           cp "$APK" Friday.apk
+          # Jarvis build: the tablet agent lives only here (Friday must never carry it)
+          JAPK="New folder/LocalAI/android/app/build/outputs/apk/jarvis/release/app-jarvis-release.apk"
+          "$BT/aapt2" dump xmltree --file AndroidManifest.xml "$JAPK" | grep -q "TabletAgentService" || { echo "::error::Jarvis build is missing the tablet agent"; exit 1; }
+          if "$BT/aapt2" dump xmltree --file AndroidManifest.xml "$APK" | grep -q "TabletAgentService"; then echo "::error::Friday build must not contain the tablet agent"; exit 1; fi
+          cp "$JAPK" Jarvis.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -85,7 +90,9 @@ jobs:
           3. Open Friday, tap **Find my PC automatically**, then follow steps 2–4 on the setup screen.
 
           Future builds install over this one, so there's no need to uninstall again.
+
+          **Jarvis.apk** updates the Jarvis app on your tablet or phone and adds **Jarvis Agent**: tell Jarvis what to do and he uses the tablet for you, with Claude as his brain (your own API key, no PC needed).
           NOTES
           gh release view friday-android >/dev/null 2>&1 || gh release create friday-android --title "Friday for Android" --notes-file notes.md
           gh release edit friday-android --title "Friday for Android" --notes-file notes.md --prerelease=false
-          gh release upload friday-android Friday.apk --clobber
+          gh release upload friday-android Friday.apk Jarvis.apk --clobber
