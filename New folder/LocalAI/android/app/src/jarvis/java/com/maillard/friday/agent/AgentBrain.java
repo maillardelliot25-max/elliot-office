@@ -27,7 +27,7 @@ import java.util.Map;
  * and the tablet (Hands) carries it out. No PC needed: it calls the Claude API directly with Elliot's key.
  * Pure Java (no Android classes) so it can be compiled and tested off the tablet.
  */
-public final class AgentBrain {
+public final class AgentBrain implements JarvisBrain {
 
     /** What the tablet can do. Implemented by the accessibility service. */
     public interface Hands {
@@ -169,8 +169,12 @@ public final class AgentBrain {
         return b.build();
     }
 
-    /** Run one action on the tablet and say how it went. */
     String act(String name, Map<?, ?> in) {
+        return act(hands, listener, name, in);
+    }
+
+    /** Run one action on the tablet and say how it went. Shared by every brain. */
+    static String act(Hands hands, Listener listener, String name, Map<?, ?> in) {
         try {
             switch (name) {
                 case "tap": return hands.tap(num(in, "x"), num(in, "y"));
@@ -223,16 +227,37 @@ public final class AgentBrain {
         return sb.toString().trim();
     }
 
-    private static int num(Map<?, ?> in, String k) {
+    static int num(Map<?, ?> in, String k) {
         return ((Number) in.get(k)).intValue();
     }
 
-    private static String str(Map<?, ?> in, String k) {
+    static String str(Map<?, ?> in, String k) {
         Object v = in.get(k);
         return v == null ? "" : v.toString();
     }
 
-    private static BetaTool tool(String name, String description, Map<String, Object> props, List<String> required) {
+    /** A tool in a neutral form, turned into Claude's or the OpenAI-style format by each brain. */
+    static final class Spec {
+        final String name, description;
+        final Map<String, Object> props;
+        final List<String> required;
+
+        Spec(String name, String description, Map<String, Object> props, List<String> required) {
+            this.name = name;
+            this.description = description;
+            this.props = props;
+            this.required = required;
+        }
+    }
+
+    private static Spec tool(String name, String description, Map<String, Object> props, List<String> required) {
+        return new Spec(name, description, props, required);
+    }
+
+    private static BetaTool toClaude(Spec t) {
+        String name = t.name, description = t.description;
+        Map<String, Object> props = t.props;
+        List<String> required = t.required;
         return BetaTool.builder().name(name).description(description)
                 .inputSchema(BetaTool.InputSchema.builder()
                         .properties(JsonValue.from(props))
@@ -242,7 +267,7 @@ public final class AgentBrain {
 
     private static final Map<String, Object> INT = Map.of("type", "integer");
 
-    static final List<BetaTool> TOOLS = List.of(
+    static final List<Spec> SPECS = List.of(
             tool("tap", "Tap a point on the screen, in screenshot pixels.", Map.of("x", INT, "y", INT), List.of("x", "y")),
             tool("tap_element", "Tap a numbered item from the on-screen list.", Map.of("n", INT), List.of("n")),
             tool("long_press", "Press and hold a point (screenshot pixels).", Map.of("x", INT, "y", INT), List.of("x", "y")),
@@ -262,4 +287,6 @@ public final class AgentBrain {
             tool("confirm", "Ask Elliot to approve an action before you do it (sending, posting, buying, deleting, changing settings).",
                     Map.of("action", Map.of("type", "string")), List.of("action")),
             tool("done", "Finish the task with a short summary for Elliot.", Map.of("summary", Map.of("type", "string")), List.of("summary")));
+
+    static final List<BetaTool> TOOLS = SPECS.stream().map(AgentBrain::toClaude).collect(java.util.stream.Collectors.toList());
 }

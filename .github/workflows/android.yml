@@ -89,7 +89,7 @@ jobs:
 
           Tap **Jarvis.apk** below, then Open, and allow installing from your browser if asked. It installs over the Jarvis app you already have and keeps your settings.
 
-          New: the **Jarvis Agent** icon. Tell Jarvis what to do and he uses the tablet for you, with Claude as his brain (your own API key, no PC needed). He can fill in passwords and cards you save in the app (you tap Allow each time; Claude never sees them).
+          New: the **Jarvis Agent** icon. Tell Jarvis what to do and he uses the tablet for you. Pick his brain: **Gemini** (free key from aistudio.google.com/apikey), **Claude** (paid key), or **Friday on your PC** (no key). He can fill in passwords and cards you save in the app (you tap Allow each time; the AI never sees them).
           NOTES
           gh release edit jarvis-android --title "Jarvis for Android" --notes-file jarvis-notes.md
           gh release upload jarvis-android Jarvis.apk --clobber

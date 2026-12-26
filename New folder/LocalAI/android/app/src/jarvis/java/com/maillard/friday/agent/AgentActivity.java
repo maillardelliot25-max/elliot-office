@@ -25,7 +25,8 @@ import java.util.ArrayList;
  */
 public class AgentActivity extends Activity {
     private static final int VOICE = 7;
-    private EditText key, task, secretName, secretValue;
+    private EditText key, geminiKey, task, secretName, secretValue;
+    private android.widget.RadioGroup brains;
     private LinearLayout secretList;
     private TextView controlStatus, last;
     private float dp;
@@ -41,16 +42,47 @@ public class AgentActivity extends Activity {
 
         col.addView(text("Jarvis Agent", 28, R.color.accent, true));
         col.addView(text("Tell Jarvis what to do on this tablet and he'll do it: open apps, tap, type and scroll, step by step. "
-                + "No PC needed. He can fill in your saved passwords and cards (you tap Allow each time), asks before "
+                + "He can fill in your saved passwords and cards (you tap Allow each time), asks before "
                 + "sending, buying, deleting or changing settings, and you can press Stop at any time.", 15, R.color.dim, false));
 
-        col.addView(heading("1. Claude key"));
-        col.addView(text("Jarvis thinks with Claude using your own API key (console.anthropic.com → API keys). It stays on this "
-                + "tablet. While a task runs, screenshots of the tablet are sent to Claude.", 14, R.color.dim, false));
+        col.addView(heading("1. Jarvis's brain"));
+        col.addView(text("Pick what Jarvis thinks with. Keys stay on this tablet. While a task runs, screenshots of the tablet go "
+                + "to the brain you pick (with Friday they stay at home).", 14, R.color.dim, false));
+        brains = new android.widget.RadioGroup(this);
+        String[][] choices = {
+                {"gemini", "Gemini: free key, no PC needed"},
+                {"claude", "Claude: paid key, the smartest, no PC needed"},
+                {"friday", "Friday on my PC: no key, private (the PC must be on)"}};
+        for (int i = 0; i < choices.length; i++) {
+            android.widget.RadioButton rb = new android.widget.RadioButton(this);
+            rb.setId(i + 1);
+            rb.setText(choices[i][1]);
+            rb.setTextColor(getColor(R.color.text));
+            rb.setTag(choices[i][0]);
+            brains.addView(rb);
+            if (choices[i][0].equals(AgentPrefs.brain(this))) rb.setChecked(true);
+        }
+        brains.setOnCheckedChangeListener((g, id) -> {
+            AgentPrefs.saveBrain(this, (String) g.findViewById(id).getTag());
+            last.setText("Brain: " + ((android.widget.RadioButton) g.findViewById(id)).getText());
+        });
+        col.addView(brains);
+
+        col.addView(text("Gemini key (free): aistudio.google.com/apikey → Create API key. Google's free tier may use what it "
+                + "sees to improve its products.", 14, R.color.dim, false));
+        geminiKey = field("AIza…", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        if (!AgentPrefs.geminiKey(this).isEmpty()) geminiKey.setHint("Saved ✓ (paste a new key to replace it)");
+        col.addView(geminiKey);
+        col.addView(button("Save Gemini key", v -> saveGeminiKey()));
+
+        col.addView(text("Claude key (paid): console.anthropic.com → API keys.", 14, R.color.dim, false));
         key = field("sk-ant-…", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         if (!AgentPrefs.key(this).isEmpty()) key.setHint("Saved ✓ (paste a new key to replace it)");
         col.addView(key);
-        col.addView(button("Save key", v -> saveKey()));
+        col.addView(button("Save Claude key", v -> saveKey()));
+
+        col.addView(text("Friday on my PC uses the PC address and pairing code from the Jarvis app's main screen. "
+                + "It thinks with the PC's offline brain, so it's slower and makes more mistakes on long tasks.", 14, R.color.dim, false));
 
         col.addView(heading("2. Let Jarvis use the tablet"));
         col.addView(text("Accessibility → Installed apps → Jarvis Agent → On. If Android says it's a restricted setting: "
@@ -66,7 +98,7 @@ public class AgentActivity extends Activity {
 
         col.addView(heading("3. Passwords and cards (optional)"));
         col.addView(text("Save details Jarvis may fill in for you, e.g. \"Gmail password\", \"Visa card number\", \"Visa expiry\", "
-                + "\"Visa security code\". They're encrypted on this tablet; Claude only sees the names, never the values. "
+                + "\"Visa security code\". They're encrypted on this tablet; the brain only sees the names, never the values. "
                 + "Jarvis shows you the app and website and waits for Allow before each fill.", 14, R.color.dim, false));
         secretName = field("Name, e.g. Gmail password", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         secretValue = field("The password or card detail", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
@@ -133,6 +165,15 @@ public class AgentActivity extends Activity {
         }
     }
 
+    private void saveGeminiKey() {
+        String k = geminiKey.getText().toString().trim();
+        if (k.length() < 20) { last.setText("That doesn't look like a Gemini key (they start with AIza)."); return; }
+        AgentPrefs.saveGeminiKey(this, k);
+        geminiKey.setText("");
+        geminiKey.setHint("Saved ✓ (paste a new key to replace it)");
+        last.setText("Gemini key saved.");
+    }
+
     private void saveKey() {
         String k = key.getText().toString().trim();
         if (!k.startsWith("sk-ant-")) {
@@ -148,11 +189,17 @@ public class AgentActivity extends Activity {
     private void startTask() {
         String t = task.getText().toString().trim();
         if (t.isEmpty()) { last.setText("Type or say what Jarvis should do."); return; }
-        if (AgentPrefs.key(this).isEmpty()) { last.setText("Save your Claude key first (step 1)."); return; }
+        String brain = AgentPrefs.brain(this);
+        if (brain.equals("gemini") && AgentPrefs.geminiKey(this).isEmpty()) { last.setText("Save your free Gemini key first (step 1)."); return; }
+        if (brain.equals("claude") && AgentPrefs.key(this).isEmpty()) { last.setText("Save your Claude key first (step 1)."); return; }
+        if (brain.equals("friday") && !com.maillard.friday.PcLink.configured(this)) {
+            last.setText("Connect the Jarvis app to your PC first (its main screen), or pick another brain.");
+            return;
+        }
         TabletAgentService service = TabletAgentService.instance;
         if (service == null) { last.setText("Turn on tablet control first (step 2)."); return; }
         if (service.busy()) { last.setText("Jarvis is already working on a task. Press Stop on the bar first."); return; }
-        service.start(t, AgentPrefs.key(this));
+        service.start(t);
         moveTaskToBack(true);   // get out of the way so Jarvis sees and uses the tablet
     }
 

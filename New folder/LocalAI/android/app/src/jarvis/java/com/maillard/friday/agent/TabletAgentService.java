@@ -88,19 +88,27 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
         return running.get();
     }
 
-    /** Start a task Elliot typed or said. */
-    void start(String task, String apiKey) {
+    /** Start a task Elliot typed or said, with the brain he picked on the Jarvis Agent screen. */
+    void start(String task) {
         if (!running.compareAndSet(false, true)) return;
         stop.set(false);
         filled.clear();
         main.post(this::showBar);
         new Thread(() -> {
             try {
-                new AgentBrain(apiKey, this, this).run(task);
+                brain().run(task);
             } finally {
                 running.set(false);
             }
         }, "jarvis-agent").start();
+    }
+
+    private JarvisBrain brain() {
+        switch (AgentPrefs.brain(this)) {
+            case "claude": return new AgentBrain(AgentPrefs.key(this), this, this);
+            case "friday": return OpenAiBrain.friday(com.maillard.friday.PcLink.server(this), com.maillard.friday.PcLink.token(this), this, this);
+            default: return OpenAiBrain.gemini(AgentPrefs.geminiKey(this), this, this);
+        }
     }
 
     // ── Listener: what Elliot sees ─────────────────────────────────────────
