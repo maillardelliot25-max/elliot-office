@@ -21,3 +21,12 @@
 -dontwarn com.google.errorprone.**
 -dontwarn java.beans.**
 -dontwarn javax.lang.model.**
+# Optional SDK extras Jarvis doesn't use (tracing, schemas from Java classes): referenced but not on Android
+-dontwarn com.google.auto.value.**
+-dontwarn io.opentelemetry.**
+-dontwarn com.github.victools.**
+-dontwarn java.lang.reflect.AnnotatedType
+-dontwarn java.lang.reflect.AnnotatedParameterizedType
+-dontwarn java.lang.reflect.AnnotatedArrayType
+-dontwarn java.lang.reflect.AnnotatedWildcardType
+-dontwarn java.lang.reflect.AnnotatedTypeVariable
