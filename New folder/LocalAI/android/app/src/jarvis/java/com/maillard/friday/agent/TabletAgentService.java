@@ -328,20 +328,32 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
     }
 
     /**
-     * Every window on screen except Jarvis's own (the app, a dialog, the keyboard…), the active one first.
-     * Android sometimes reports no active window while the screen changes, so the others still count.
+     * Every window on screen except Jarvis's own: apps first (the active one first, so it names the screen), then
+     * the keyboard, then system windows (status bar, notifications). Android sometimes reports no active window while
+     * the screen changes, and a notification can briefly be "active", so apps are never pushed behind it.
      */
     private List<AccessibilityNodeInfo> roots() {
-        List<AccessibilityNodeInfo> out = new ArrayList<>();
-        AccessibilityNodeInfo active = getRootInActiveWindow();
-        if (active != null && !getPackageName().contentEquals(String.valueOf(active.getPackageName()))) out.add(active);
+        List<AccessibilityNodeInfo> apps = new ArrayList<>(), keyboard = new ArrayList<>(), system = new ArrayList<>();
         for (android.view.accessibility.AccessibilityWindowInfo w : getWindows()) {
-            if (w.getType() == android.view.accessibility.AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) continue;
+            int type = w.getType();
+            if (type == android.view.accessibility.AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) continue;
             AccessibilityNodeInfo r = w.getRoot();
-            if (r == null || (active != null && r.equals(active))) continue;
-            if (getPackageName().contentEquals(String.valueOf(r.getPackageName()))) continue;   // Jarvis's own screens
-            if (w.isActive() || w.isFocused()) out.add(0, r); else out.add(r);
+            if (r == null || getPackageName().contentEquals(String.valueOf(r.getPackageName()))) continue;   // Jarvis's own
+            if (type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION) {
+                if (w.isActive() || w.isFocused()) apps.add(0, r); else apps.add(r);
+            } else if (type == android.view.accessibility.AccessibilityWindowInfo.TYPE_INPUT_METHOD) {
+                keyboard.add(r);
+            } else {
+                system.add(r);
+            }
         }
+        if (apps.isEmpty()) {   // no window list (rare): fall back to the active window
+            AccessibilityNodeInfo active = getRootInActiveWindow();
+            if (active != null && !getPackageName().contentEquals(String.valueOf(active.getPackageName()))) apps.add(active);
+        }
+        List<AccessibilityNodeInfo> out = new ArrayList<>(apps);
+        out.addAll(keyboard);
+        out.addAll(system);
         return out;
     }
 
@@ -541,6 +553,10 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
         if (i == null) return "That app can't be opened directly.";
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(i);
+        try {
+            Thread.sleep(1500);   // give the app time to open before Jarvis looks
+        } catch (InterruptedException ignored) {
+        }
         return "Opened " + best.loadLabel(pm) + ".";
     }
 
