@@ -25,7 +25,8 @@ import java.util.ArrayList;
  */
 public class AgentActivity extends Activity {
     private static final int VOICE = 7;
-    private EditText key, task;
+    private EditText key, task, secretName, secretValue;
+    private LinearLayout secretList;
     private TextView controlStatus, last;
     private float dp;
 
@@ -40,8 +41,8 @@ public class AgentActivity extends Activity {
 
         col.addView(text("Jarvis Agent", 28, R.color.accent, true));
         col.addView(text("Tell Jarvis what to do on this tablet and he'll do it: open apps, tap, type and scroll, step by step. "
-                + "No PC needed. He asks before sending, buying, deleting or changing settings, never types passwords or "
-                + "payment details, and you can press Stop at any time.", 15, R.color.dim, false));
+                + "No PC needed. He can fill in your saved passwords and cards (you tap Allow each time), asks before "
+                + "sending, buying, deleting or changing settings, and you can press Stop at any time.", 15, R.color.dim, false));
 
         col.addView(heading("1. Claude key"));
         col.addView(text("Jarvis thinks with Claude using your own API key (console.anthropic.com → API keys). It stays on this "
@@ -63,7 +64,20 @@ public class AgentActivity extends Activity {
         controlStatus = text("", 14, R.color.dim, false);
         col.addView(controlStatus);
 
-        col.addView(heading("3. What should Jarvis do?"));
+        col.addView(heading("3. Passwords and cards (optional)"));
+        col.addView(text("Save details Jarvis may fill in for you, e.g. \"Gmail password\", \"Visa card number\", \"Visa expiry\", "
+                + "\"Visa security code\". They're encrypted on this tablet; Claude only sees the names, never the values. "
+                + "Jarvis shows you the app and website and waits for Allow before each fill.", 14, R.color.dim, false));
+        secretName = field("Name, e.g. Gmail password", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        secretValue = field("The password or card detail", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        col.addView(secretName);
+        col.addView(secretValue);
+        col.addView(button("Save detail", v -> saveSecret()));
+        secretList = new LinearLayout(this);
+        secretList.setOrientation(LinearLayout.VERTICAL);
+        col.addView(secretList);
+
+        col.addView(heading("4. What should Jarvis do?"));
         task = field("e.g. Open Gmail and draft a reply to the latest email from Sam", InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         task.setSingleLine(false);
@@ -87,6 +101,36 @@ public class AgentActivity extends Activity {
         controlStatus.setText(TabletAgentService.isOn() ? "✓ Jarvis can use the tablet." : "Tablet control is off.");
         String l = AgentPrefs.last(this);
         last.setText(l.isEmpty() ? "" : "Last result: " + l);
+        showSecrets();
+    }
+
+    private void saveSecret() {
+        String name = secretName.getText().toString().trim(), value = secretValue.getText().toString();
+        if (name.isEmpty() || value.isEmpty()) { last.setText("Give the detail a name and a value."); return; }
+        try {
+            SecretVault.save(this, name, value);
+            secretName.setText("");
+            secretValue.setText("");
+            last.setText("Saved \"" + name + "\".");
+            showSecrets();
+        } catch (Exception e) {
+            last.setText("Couldn't save it: " + e.getMessage());
+        }
+    }
+
+    private void showSecrets() {
+        secretList.removeAllViews();
+        for (String name : SecretVault.names(this)) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.addView(text("• " + name, 15, R.color.text, false), new LinearLayout.LayoutParams(0, -2, 1));
+            Button del = new Button(this);
+            del.setText("Delete");
+            del.setAllCaps(false);
+            del.setOnClickListener(v -> { SecretVault.delete(this, name); showSecrets(); });
+            row.addView(del);
+            secretList.addView(row);
+        }
     }
 
     private void saveKey() {

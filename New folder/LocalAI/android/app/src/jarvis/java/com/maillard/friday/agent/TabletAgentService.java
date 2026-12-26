@@ -39,7 +39,8 @@ import java.util.concurrent.atomic.AtomicReference;
 /**
  * Jarvis's hands on the tablet. Elliot turns it on in Accessibility settings and starts each task himself from
  * the Jarvis Agent screen. While a task runs, a bar at the top says what Jarvis is doing, with a Stop button.
- * Jarvis never types into password boxes, and asks before sending, buying, deleting or changing settings.
+ * Saved passwords and cards are filled in by name (Claude never sees them), each after Elliot taps Allow; Jarvis asks
+ * before sending, buying, deleting or changing settings.
  */
 public class TabletAgentService extends AccessibilityService implements AgentBrain.Hands, AgentBrain.Listener {
     static volatile TabletAgentService instance;
@@ -49,6 +50,8 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
     private final Handler main = new Handler(Looper.getMainLooper());
     private final AtomicBoolean stop = new AtomicBoolean(), running = new AtomicBoolean();
     private final List<AccessibilityNodeInfo> lastElements = new ArrayList<>();
+    private final List<String> filled = new ArrayList<>();   // secret values typed this task: hidden from Claude
+    private boolean secretOnScreen;
     private float scale = 1f;                        // screenshot pixels = screen pixels * scale
     private WindowManager wm;
     private LinearLayout bar;
@@ -89,6 +92,7 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
     void start(String task, String apiKey) {
         if (!running.compareAndSet(false, true)) return;
         stop.set(false);
+        filled.clear();
         main.post(this::showBar);
         new Thread(() -> {
             try {
@@ -239,7 +243,12 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
             }
             AccessibilityNodeInfo root = getRootInActiveWindow();
             String app = root != null && root.getPackageName() != null ? root.getPackageName().toString() : "unknown";
-            return new AgentBrain.Screen(jpeg, w, h, elements(root), app);
+            String items = elements(root);
+            if (secretOnScreen) {   // a private detail Jarvis filled is visible: Claude gets the item list only
+                jpeg = null;
+                items = "(Screenshot hidden while a private detail is on screen.)\n" + items;
+            }
+            return new AgentBrain.Screen(jpeg, w, h, items, app);
         } finally {
             barVisible(true);
         }
@@ -275,6 +284,7 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
 
     private String elements(AccessibilityNodeInfo root) {
         lastElements.clear();
+        secretOnScreen = false;
         StringBuilder sb = new StringBuilder();
         walk(root, sb);
         return sb.toString();
@@ -284,13 +294,19 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
         if (n == null || lastElements.size() >= MAX_ELEMENTS) return;
         if (n.isVisibleToUser()) {
             String label = labelOf(n);
+            for (String secret : filled) {
+                if (!secret.isEmpty() && label.contains(secret)) {
+                    label = label.replace(secret, "•••• (private)");
+                    secretOnScreen = true;
+                }
+            }
             boolean useful = n.isClickable() || n.isEditable() || n.isCheckable() || n.isScrollable() || !label.isEmpty();
             if (useful) {
                 Rect r = new Rect();
                 n.getBoundsInScreen(r);
                 if (r.width() > 0 && r.height() > 0) {
                     lastElements.add(n);
-                    String kind = n.isPassword() ? "password box (never type here)" : n.isEditable() ? "text box"
+                    String kind = n.isPassword() ? "password box" : n.isEditable() ? "text box"
                             : n.isCheckable() ? (n.isChecked() ? "on" : "off") : n.isScrollable() ? "scrollable"
                             : n.isClickable() ? "button" : "text";
                     sb.append(lastElements.size()).append(". ").append(kind)
@@ -346,7 +362,6 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
     public String type(String text, boolean submit) {
         AccessibilityNodeInfo box = findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
         if (box == null || !box.isEditable()) return "No text box is selected. Tap one first.";
-        if (box.isPassword()) return "That's a password box, so I won't type in it. Ask Elliot to fill it in.";
         Bundle args = new Bundle();
         args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text);
         if (!box.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) return "The box didn't accept the text.";
@@ -369,6 +384,56 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
             }
             default: return "Unknown key " + key + ".";
         }
+    }
+
+    @Override
+    public List<String> secretNames() {
+        return SecretVault.names(this);
+    }
+
+    @Override
+    public String fillSecret(String name) {
+        String saved = SecretVault.match(this, name);
+        if (saved == null) return "There's no saved detail called \"" + name + "\". Saved: " + String.join(", ", SecretVault.names(this));
+        AccessibilityNodeInfo box = findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
+        if (box == null || !box.isEditable()) return "No text box is selected. Tap the box first.";
+        String where = whereAmI();
+        if (!confirm("Fill your \"" + saved + "\" into " + where + "?")) return "Elliot didn't allow filling " + saved + " here.";
+        String value = SecretVault.get(this, saved);
+        if (value == null) return "That saved detail couldn't be opened on this tablet. Ask Elliot to save it again.";
+        box.refresh();
+        Bundle args = new Bundle();
+        args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, value);
+        if (!box.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) return "The box didn't accept it.";
+        if (!filled.contains(value)) filled.add(value);
+        return "Filled " + saved + ".";
+    }
+
+    /** The app's name and, in a browser, the web address: shown to Elliot before a private detail is filled in. */
+    private String whereAmI() {
+        AccessibilityNodeInfo root = getRootInActiveWindow();
+        if (root == null || root.getPackageName() == null) return "this screen";
+        String pkg = root.getPackageName().toString();
+        String app = pkg;
+        try {
+            PackageManager pm = getPackageManager();
+            app = pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString();
+        } catch (PackageManager.NameNotFoundException ignored) {
+        }
+        String url = findUrl(root);
+        return app + (url.isEmpty() ? "" : " (" + url + ")");
+    }
+
+    private static String findUrl(AccessibilityNodeInfo n) {
+        if (n == null) return "";
+        String id = n.getViewIdResourceName();
+        if (id != null && (id.endsWith("url_bar") || id.endsWith("location_bar_edit_text") || id.endsWith("url_field"))
+                && n.getText() != null) return n.getText().toString();
+        for (int i = 0; i < n.getChildCount(); i++) {
+            String u = findUrl(n.getChild(i));
+            if (!u.isEmpty()) return u;
+        }
+        return "";
     }
 
     @Override

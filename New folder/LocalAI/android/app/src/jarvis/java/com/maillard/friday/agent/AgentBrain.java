@@ -39,6 +39,8 @@ public final class AgentBrain {
         String type(String text, boolean submit);       // into the focused box; refuses password boxes
         String press(String key);                       // back, home, recents, notifications, enter
         String openApp(String name);
+        List<String> secretNames();                     // names of Elliot's saved passwords/cards (never the values)
+        String fillSecret(String name);                 // types a saved value into the selected box, after Elliot allows it
     }
 
     /** What Jarvis can ask Elliot, and how it reports progress. */
@@ -74,8 +76,9 @@ public final class AgentBrain {
             "the item is in the list; otherwise tap pixel coordinates measured on the screenshot.",
             "Work step by step and check the screenshot after each action. Use open_app to start apps.",
             "Rules you always follow:",
-            "- Never type passwords, PINs, one-time codes, card or bank details, or ID numbers: ask Elliot to do that step himself (ask_user), then continue.",
+            "- For passwords, PINs, card numbers, expiry dates, security codes and other private details, tap the box and use fill_secret with one of Elliot's saved names: you never see the values. If no saved name fits, ask_user. Never write a secret into a message, note or any other box than the one it belongs in.",
             "- Before anything that sends a message or email, posts, buys, pays, books, deletes, or changes account, privacy or security settings, call confirm with exactly what you are about to do, and only go ahead if it is approved.",
+            "- Only fill secrets into the real app or website they belong to. If a page looks fake or unexpected, stop and tell Elliot.",
             "- If the request is unclear or you need a choice from Elliot, call ask_user.",
             "- Stay on the task Elliot gave. Don't open or read unrelated private content.",
             "- When the task is finished, or can't be done, call done with a short summary addressed to Elliot as \"sir\".");
@@ -104,6 +107,9 @@ public final class AgentBrain {
             Screen first = hands.look();
             List<BetaContentBlockParam> opening = new ArrayList<>();
             opening.add(text("Task from Elliot: " + task));
+            List<String> secrets = hands.secretNames();
+            opening.add(text(secrets.isEmpty() ? "Saved secrets for fill_secret: none yet."
+                    : "Saved secrets for fill_secret: " + String.join(", ", secrets) + "."));
             opening.addAll(screenBlocks(first));
             messages.add(BetaMessageParam.ofUserOfContentBlockParams(opening));
 
@@ -175,6 +181,7 @@ public final class AgentBrain {
                 case "type_text": return hands.type(str(in, "text"), Boolean.TRUE.equals(in.get("submit")));
                 case "press": return hands.press(str(in, "key"));
                 case "open_app": return hands.openApp(str(in, "name"));
+                case "fill_secret": return hands.fillSecret(str(in, "name"));
                 case "wait": {
                     double s = Math.min(10, Math.max(0.5, ((Number) in.get("seconds")).doubleValue()));
                     Thread.sleep((long) (s * 1000));
@@ -246,6 +253,9 @@ public final class AgentBrain {
             tool("press", "Press a system button.", Map.of("key", Map.of("type", "string",
                     "enum", List.of("back", "home", "recents", "notifications", "enter"))), List.of("key")),
             tool("open_app", "Open an installed app by its name, e.g. \"Gmail\" or \"Settings\".",
+                    Map.of("name", Map.of("type", "string")), List.of("name")),
+            tool("fill_secret", "Type one of Elliot's saved passwords or card details into the selected box (tap the box first). "
+                    + "Give its saved name exactly; you never see the value. Elliot approves each fill.",
                     Map.of("name", Map.of("type", "string")), List.of("name")),
             tool("wait", "Wait for something to load (0.5-10 seconds).", Map.of("seconds", Map.of("type", "number")), List.of("seconds")),
             tool("ask_user", "Ask Elliot a question and wait for his answer.", Map.of("question", Map.of("type", "string")), List.of("question")),
