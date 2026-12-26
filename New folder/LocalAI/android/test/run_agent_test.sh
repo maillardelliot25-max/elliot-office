@@ -16,7 +16,7 @@ for i in $(seq 1 30); do adb logcat -d -s JarvisAgent | grep -q "tablet control 
 adb shell input keyevent KEYCODE_HOME
 sleep 2
 adb shell am broadcast --include-stopped-packages -n "$PKG/com.maillard.friday.agent.TestHook" -a "$PKG.TEST_TASK" \
-  --es base "http://10.0.2.2:8979/v1" --es task "Open Settings, search for wifi, then go back" --es answer yes
+  --es base "http://10.0.2.2:8979/v1" --es task "'Open Settings, search for wifi, then go back'" --es answer yes
 
 for i in $(seq 1 150); do adb logcat -d -s JarvisAgent | grep -q "FINISHED:" && break; sleep 2; done
 adb exec-out screencap -p > final-screen.png || true

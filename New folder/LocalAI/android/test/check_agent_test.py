@@ -37,6 +37,8 @@ last = reqs[-1] if reqs else {"messages": []}
 results = tool_results(last)
 print("      tool results:", results)
 shots = screens(last)
+for i, (t, img) in enumerate(shots):   # what Jarvis saw at each step, for the record
+    print(f"      screen {i} ({'with' if img else 'no'} screenshot): " + t[:600].replace("\n", " | "))
 
 check(any(r.startswith("Opened Settings") for r in results), "open_app opened Settings")
 check(any("com.android.settings" in t for t, _ in shots[1:]), "the next screen came from the Settings app")
@@ -55,6 +57,7 @@ check(with_images >= len(shots) // 2, f"screenshots were really sent ({with_imag
 check(all(t.count(" at (") >= 1 for t, _ in shots), "every screen listed on-screen items with coordinates")
 check(all(r["auth"] == "Bearer test-key" for r in reqs), "the key was sent to the brain")
 check("FINISHED: test complete" in log, "the task finished with the brain's summary")
+check("task: Open Settings, search for wifi, then go back" in log, "the whole task text arrived")
 check("tablet control connected" in log, "the accessibility service connected")
 check("confirm: May I do this, sir? Fill your \"Test secret\"" in log, "Jarvis asked for permission before filling the secret")
 

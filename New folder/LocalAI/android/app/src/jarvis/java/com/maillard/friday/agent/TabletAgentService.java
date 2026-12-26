@@ -278,9 +278,10 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
                 w = Math.round(sw * scale);
                 h = Math.round(sh * scale);
             }
-            AccessibilityNodeInfo root = getRootInActiveWindow();
-            String app = root != null && root.getPackageName() != null ? root.getPackageName().toString() : "unknown";
-            String items = elements(root);
+            List<AccessibilityNodeInfo> roots = roots();
+            AccessibilityNodeInfo top = roots.isEmpty() ? null : roots.get(0);
+            String app = top != null && top.getPackageName() != null ? top.getPackageName().toString() : "unknown";
+            String items = elements(roots);
             if (secretOnScreen) {   // a private detail Jarvis filled is visible: Claude gets the item list only
                 jpeg = null;
                 items = "(Screenshot hidden while a private detail is on screen.)\n" + items;
@@ -326,12 +327,56 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
         return null;
     }
 
-    private String elements(AccessibilityNodeInfo root) {
+    /**
+     * Every window on screen except Jarvis's own (the app, a dialog, the keyboard…), the active one first.
+     * Android sometimes reports no active window while the screen changes, so the others still count.
+     */
+    private List<AccessibilityNodeInfo> roots() {
+        List<AccessibilityNodeInfo> out = new ArrayList<>();
+        AccessibilityNodeInfo active = getRootInActiveWindow();
+        if (active != null && !getPackageName().contentEquals(String.valueOf(active.getPackageName()))) out.add(active);
+        for (android.view.accessibility.AccessibilityWindowInfo w : getWindows()) {
+            if (w.getType() == android.view.accessibility.AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) continue;
+            AccessibilityNodeInfo r = w.getRoot();
+            if (r == null || (active != null && r.equals(active))) continue;
+            if (getPackageName().contentEquals(String.valueOf(r.getPackageName()))) continue;   // Jarvis's own screens
+            if (w.isActive() || w.isFocused()) out.add(0, r); else out.add(r);
+        }
+        return out;
+    }
+
+    private String elements(List<AccessibilityNodeInfo> roots) {
         lastElements.clear();
         secretOnScreen = false;
         StringBuilder sb = new StringBuilder();
-        walk(root, sb);
+        for (AccessibilityNodeInfo r : roots) walk(r, sb);
+        Log.i(TAG, "screen: " + roots.size() + " windows, " + lastElements.size() + " items");
         return sb.toString();
+    }
+
+    /** The text box to type into: the selected one, else the first text box on screen (which then gets selected). */
+    private AccessibilityNodeInfo textBox() {
+        AccessibilityNodeInfo box = findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
+        if (box != null && box.isEditable()) return box;
+        for (AccessibilityNodeInfo r : roots()) {
+            AccessibilityNodeInfo found = firstEditable(r);
+            if (found != null) {
+                found.performAction(AccessibilityNodeInfo.ACTION_FOCUS);
+                found.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+                return found;
+            }
+        }
+        return null;
+    }
+
+    private static AccessibilityNodeInfo firstEditable(AccessibilityNodeInfo n) {
+        if (n == null) return null;
+        if (n.isEditable() && n.isVisibleToUser()) return n;
+        for (int i = 0; i < n.getChildCount(); i++) {
+            AccessibilityNodeInfo f = firstEditable(n.getChild(i));
+            if (f != null) return f;
+        }
+        return null;
     }
 
     private void walk(AccessibilityNodeInfo n, StringBuilder sb) {
@@ -404,8 +449,8 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
 
     @Override
     public String type(String text, boolean submit) {
-        AccessibilityNodeInfo box = findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
-        if (box == null || !box.isEditable()) return "No text box is selected. Tap one first.";
+        AccessibilityNodeInfo box = textBox();
+        if (box == null) return "There's no text box on this screen. Tap the box (or the search icon) first.";
         Bundle args = new Bundle();
         args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text);
         if (!box.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) return "The box didn't accept the text.";
@@ -439,8 +484,8 @@ public class TabletAgentService extends AccessibilityService implements AgentBra
     public String fillSecret(String name) {
         String saved = SecretVault.match(this, name);
         if (saved == null) return "There's no saved detail called \"" + name + "\". Saved: " + String.join(", ", SecretVault.names(this));
-        AccessibilityNodeInfo box = findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
-        if (box == null || !box.isEditable()) return "No text box is selected. Tap the box first.";
+        AccessibilityNodeInfo box = textBox();
+        if (box == null) return "There's no text box on this screen. Tap the box first.";
         String where = whereAmI();
         if (!confirm("Fill your \"" + saved + "\" into " + where + "?")) return "Elliot didn't allow filling " + saved + " here.";
         String value = SecretVault.get(this, saved);
