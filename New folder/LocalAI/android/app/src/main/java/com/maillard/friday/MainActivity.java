@@ -25,7 +25,9 @@ import java.util.concurrent.Executors;
 /** Setup: connect to Friday on your PC, make Friday the phone's assistant, allow the microphone. */
 public class MainActivity extends Activity {
     private EditText server, code;
-    private TextView status, assistantStatus;
+    private TextView status, assistantStatus, linked;
+    private LinearLayout setup;
+    private Button change;
     private float dp;
 
     @Override
@@ -42,6 +44,18 @@ public class MainActivity extends Activity {
         col.addView(text("Swipe up from a bottom corner (or hold the side button) in any app, and Friday looks at your screen so you can ask about it.", 15, R.color.dim, false));
 
         col.addView(heading("1. Connect to Friday on your PC"));
+        linked = text("", 15, R.color.text, false);
+        col.addView(linked);
+        change = button("Change connection", v -> showSetup(true));
+        col.addView(change);
+        status = text("", 14, R.color.dim, false);
+        col.addView(status);
+        setup = new LinearLayout(this);   // the address/code form: only when not connected, or on "Change connection"
+        setup.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout outer = col;
+        col = setup;
+        col.addView(text("Easiest: open your connect link (Friday on the PC → ⚙ Settings → \"Friday on your phone\" → Phone link) on this "
+                + "device and tap \"Set up\". Or type the address and code below.", 14, R.color.dim, false));
         col.addView(text("On the PC: open Friday → ⚙ Settings → \"Friday on your phone\", turn on phone access, restart the app, then copy the address and pairing code shown there. Phone and PC must be on the same Wi-Fi.", 14, R.color.dim, false));
         col.addView(text("Away from home: install Tailscale on the PC and the phone (same account), then use the PC's Tailscale address instead: 100.x.x.x:8765, or the secure https://….ts.net address shown in Friday's Settings on the PC.", 13, R.color.dim, false));
         server = field("PC address, e.g. 192.168.1.20:8765", InputType.TYPE_TEXT_VARIATION_URI);
@@ -56,8 +70,8 @@ public class MainActivity extends Activity {
                 + "(Settings → Connections → Mobile Hotspot and Tethering → USB tethering), or turn on your phone's hotspot "
                 + "with mobile data off and join it from the PC and tablet. Then tap \"Find my PC automatically\". "
                 + "No internet is needed, and Friday switches between Wi-Fi, USB and hotspot by itself.", 13, R.color.dim, false));
-        status = text("", 14, R.color.dim, false);
-        col.addView(status);
+        col = outer;
+        col.addView(setup);
 
         col.addView(heading("2. Make Friday your assistant"));
         col.addView(text("Samsung: Settings → Apps → Choose default apps → Digital assistant app → Device assistance app → Friday.\n"
@@ -83,6 +97,41 @@ public class MainActivity extends Activity {
         scroll.setFitsSystemWindows(true);   // keep clear of the status and navigation bars
         scroll.addView(col);
         setContentView(scroll);
+        useLink(getIntent());
+        showSetup(!Prefs.configured(this));
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        if (useLink(intent)) showSetup(false);
+    }
+
+    /** friday://connect?server=…&code=… (or jarvis://…): whoever opens the link is set up, no typing. */
+    private boolean useLink(Intent intent) {
+        android.net.Uri u = intent == null ? null : intent.getData();
+        if (u == null || !"connect".equals(u.getHost())) return false;
+        String srv = u.getQueryParameter("server"), key = u.getQueryParameter("code");
+        if (srv == null || srv.isEmpty() || key == null || key.isEmpty()) {
+            status.setText("That connect link is incomplete. Copy it again from Friday's Settings on the PC.");
+            return false;
+        }
+        Prefs.save(this, srv, key);
+        server.setText(Prefs.server(this));
+        code.setText(Prefs.token(this));
+        status.setText("");
+        connect();
+        return true;
+    }
+
+    /** Connected: just say so (the form hides behind "Change connection"). Not connected: show the form. */
+    private void showSetup(boolean open) {
+        boolean configured = Prefs.configured(this);
+        setup.setVisibility(open || !configured ? View.VISIBLE : View.GONE);
+        change.setVisibility(configured && !open ? View.VISIBLE : View.GONE);
+        linked.setVisibility(configured ? View.VISIBLE : View.GONE);
+        linked.setText(configured ? "Connected to your PC at " + Prefs.server(this).replaceFirst("^https?://", "") : "");
     }
 
     @Override
@@ -130,7 +179,10 @@ public class MainActivity extends Activity {
                         : e.getMessage());
             }
             String finalMsg = msg;
-            main.post(() -> status.setText(finalMsg));
+            main.post(() -> {
+                status.setText(finalMsg);
+                if (finalMsg.startsWith("✓")) showSetup(false);   // connected: tuck the form away
+            });
         });
     }
 

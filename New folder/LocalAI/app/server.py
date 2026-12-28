@@ -1249,7 +1249,7 @@ class Handler(BaseHTTPRequestHandler):
         url = urllib.parse.urlparse(self.path)
         if url.path.startswith("/vendor/") and self.command == "GET":
             return True   # public open-source libraries; previews in sandboxed frames can't send the cookie
-        key = urllib.parse.parse_qs(url.query).get("key", [""])[0] if url.path in ("/", "/index.html", "/station") else ""
+        key = urllib.parse.parse_qs(url.query).get("key", [""])[0] if url.path in ("/", "/index.html", "/station", "/connect") else ""
         cookie = SimpleCookie(self.headers.get("Cookie") or "")
         presented = self.presented_code() or key or next((cookie[k].value for k in ("friday_key", "jarvis_key") if k in cookie), "")
         if not hmac.compare_digest(presented, s["chrome_token"]):
@@ -1267,7 +1267,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         url = urllib.parse.urlparse(self.path)
         try:
-            if url.path in ("/", "/index.html", "/station"):
+            if url.path == "/connect":   # the phone link: one tap sets up the Jarvis / Friday app
+                self.send_bytes(connect_page(self.headers).encode(), "text/html; charset=utf-8")
+            elif url.path in ("/", "/index.html", "/station"):
                 name = "station.html" if url.path == "/station" else "index.html"   # /station: the home-station dashboard
                 page = (APP_DIR / name).read_text("utf-8").replace("__FRIDAY_TOKEN__", load_settings()["chrome_token"])
                 self.send_bytes(page.encode(), "text/html; charset=utf-8")
@@ -1825,6 +1827,29 @@ def tailscale_serve():
     if r.returncode != 0:
         raise ValueError(out[-600:] or "tailscale serve failed")
     return {"ok": True, "output": out[-600:], **tailscale_info()}
+
+
+def connect_page(headers):
+    """Opened from the phone link (http://<PC>:8765/connect?key=…): buttons that set up the Jarvis and Friday apps
+    with this PC's address and the pairing code, so nothing has to be typed. Whoever has the link is let in."""
+    host = (headers.get("Host") or f"localhost:{PORT}").strip()
+    https = host.split(":")[0].endswith(".ts.net") or (headers.get("X-Forwarded-Proto") or "") == "https"
+    server = f"{'https' if https else 'http'}://{host}"
+    code = load_settings()["chrome_token"]
+    q = urllib.parse.urlencode({"server": server, "code": code})
+    name = html.escape(load_settings().get("assistant_name") or "Friday")
+    return f"""<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect to {name}</title><style>
+body{{margin:0;background:#070B14;color:#E6EDF9;font:16px/1.5 system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}}
+main{{max-width:420px;padding:28px}} h1{{font-size:26px;margin:0 0 6px}} p{{color:#8A99B8;margin:0 0 22px}}
+a{{display:block;text-align:center;padding:16px;margin:12px 0;border-radius:18px;background:#16203A;color:#E6EDF9;text-decoration:none;font-weight:600}}
+a.main{{background:#3E91FF;color:#fff}} small{{color:#8A99B8}}</style></head><body><main>
+<h1>Connect to {name}</h1><p>Tap the app you use on this phone or tablet. It sets itself up with this PC: nothing to type.</p>
+<a class="main" href="jarvis://connect?{q}">Set up the Jarvis app</a>
+<a href="friday://connect?{q}">Set up the Friday app</a>
+<a href="/?key={urllib.parse.quote(code)}">Open {name} here in the browser</a>
+<small>Anyone with this link can use {name} on your PC, so keep it to yourself.</small>
+</main></body></html>"""
 
 
 def lan_addresses():

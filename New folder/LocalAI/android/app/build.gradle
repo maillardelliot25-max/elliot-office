@@ -97,8 +97,14 @@ android {
         }
     }
     productFlavors {
-        jarvis { signingConfig signingConfigs.jarvisUpdate }
-        friday { signingConfig haveReleaseKey ? signingConfigs.release : signingConfigs.debug }
+        jarvis {
+            signingConfig signingConfigs.jarvisUpdate
+            manifestPlaceholders = [linkScheme: 'jarvis']   // jarvis://connect?… opens this app
+        }
+        friday {
+            signingConfig haveReleaseKey ? signingConfigs.release : signingConfigs.debug
+            manifestPlaceholders = [linkScheme: 'friday']   // friday://connect?… opens this app
+        }
     }
     buildTypes {
         release { signingConfig null }   // each flavor brings its own key (above)
